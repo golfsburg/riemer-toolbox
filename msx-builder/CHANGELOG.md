@@ -4,6 +4,15 @@
 Start: index.html im Browser öffnen (Chrome/Edge/Firefox) oder auf GitHub Pages ablegen.
 Ein neues Projekt startet mit einer leeren Zeichnung (ab V5.9.9 ohne Beispielzeichnung).
 
+## V5.10.5 · 30.11.2026 · DEV
+**Neu**
+- **Einfügepunkt beim Stahlträger wählbar:** Im Werkzeug „+ Stahlträger“ steht neben der Größe ein kleines I-Symbol mit sieben Punkten – die **vier Außenecken** der Flansche, **Flanschmitte oben**, **Flanschmitte unten** und **Stegmitte** (Mitte). Der gewählte Punkt sitzt beim Klick genau am Mauszeiger bzw. am Fangpunkt. So hängst du einen Träger z. B. mit der Flanschmitte oben direkt an die Deckenunterkante oder setzt ihn mit einer Außenecke an eine Wandecke. Die Vorschau zeigt den Träger schon an der richtigen Stelle.
+- Wechseln: Punkt im I-Symbol anklicken, mit den Pfeiltasten im Symbol, oder **Tab / Shift+Tab**, solange die Maus über der Zeichnung ist. Der Name des Punkts steht daneben; die Wahl bleibt beim nächsten Öffnen erhalten.
+
+**Hinweis**
+- In der MSX ist die Lage des Trägers wie bisher seine Mitte – der Einfügepunkt gilt nur beim Setzen.
+- Weitere Größen (IPE 80, IPE 360–600, HEA/HEB 320–1000) bekommen ihre PROFIS-IDs, sobald die PROFIS-MSX dazu vorliegt.
+
 ## V5.10.4 · 30.11.2026 · DEV
 **Neu**
 - **Stahlträger in allen Größen** (I-024, Schritt 2): Reihen **IPE, HEA und HEB** mit allen Größen nach EN 10365 (IPE 80–600, HEA/HEB 100–1000). Im Werkzeug „+ Stahlträger“ wählst du zuerst die Reihe, dann die Größe; im Auswahl-Fenster „Trägerprofil“ sind die Größen nach Reihe gruppiert.
