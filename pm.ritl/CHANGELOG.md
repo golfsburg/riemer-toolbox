@@ -3,6 +3,14 @@
 Projektmanagement: Projekt-Portfolio mit Gewerken, Anwendungen und Businesses (Lead › Spezifikation Opportunity › Spezifikation › Opportunity), Umsatzplan, Dashboard und Zeitplan · #ritl_pm
 Neueste Version oben. Versionen ≤ V1.1 nachträglich rekonstruiert (Projektmanager V1.x, selbstspeichernde HTML-Datei).
 
+## V3.1.29 · 30.11.2026 · DEV
+**Geändert**
+- **Export (XLSX/PPTX):** Beträge (z. B. „1.200 €“), Prozente und Mengen aus den Tabellen stehen jetzt als **Zahlen** in der Datei, nicht mehr als Text (XLSX rechnet damit, PPTX richtet sie rechts aus). Einheit steht in der Spaltenüberschrift (€, %). „–“ und leere Felder werden leere Zellen. Nummern wie „2024.001“ oder „007“ bleiben Text.
+- **Englisch:** Der Export-Dialog, die Dateikopfzeilen (Blatt „Info“, Folien, Spaltenüberschriften) und alle Export-Bezeichnungen erscheinen im EN-Modus auf Englisch.
+
+**Behoben**
+- Übersetzungen werden seitenweise geladen (mehr als 1.000 Einträge) – bisher fehlten Texte jenseits der ersten 1.000 im EN-Modus.
+
 ## V3.1.23 · 25.11.2026 · DEV
 **Geändert**
 - **Tool-Typ „Datenbank“ (Regel S-23, Rollout R-19):** Das Tool ist als Typ Datenbank gekennzeichnet – Daten bleiben wie bisher im Tool, keine Projektdateien.
