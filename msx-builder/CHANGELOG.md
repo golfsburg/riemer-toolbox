@@ -4,6 +4,29 @@
 Start: index.html im Browser öffnen (Chrome/Edge/Firefox) oder auf GitHub Pages ablegen.
 Ein neues Projekt startet mit einer leeren Zeichnung (ab V5.9.9 ohne Beispielzeichnung).
 
+## V5.10.5 · 30.11.2026 · DEV
+**Neu**
+- **Einfügepunkt beim Stahlträger wählbar:** Im Werkzeug „+ Stahlträger“ steht neben der Größe ein kleines I-Symbol mit sieben Punkten – die **vier Außenecken** der Flansche, **Flanschmitte oben**, **Flanschmitte unten** und **Stegmitte** (Mitte). Der gewählte Punkt sitzt beim Klick genau am Mauszeiger bzw. am Fangpunkt. So hängst du einen Träger z. B. mit der Flanschmitte oben direkt an die Deckenunterkante oder setzt ihn mit einer Außenecke an eine Wandecke. Die Vorschau zeigt den Träger schon an der richtigen Stelle.
+- Wechseln: Punkt im I-Symbol anklicken, mit den Pfeiltasten im Symbol, oder **Tab / Shift+Tab**, solange die Maus über der Zeichnung ist. Der Name des Punkts steht daneben; die Wahl bleibt beim nächsten Öffnen erhalten.
+
+**Hinweis**
+- In der MSX ist die Lage des Trägers wie bisher seine Mitte – der Einfügepunkt gilt nur beim Setzen.
+- Weitere Größen (IPE 80, IPE 360–600, HEA/HEB 320–1000) bekommen ihre PROFIS-IDs, sobald die PROFIS-MSX dazu vorliegt.
+
+## V5.10.4 · 30.11.2026 · DEV
+**Neu**
+- **Stahlträger in allen Größen** (I-024, Schritt 2): Reihen **IPE, HEA und HEB** mit allen Größen nach EN 10365 (IPE 80–600, HEA/HEB 100–1000). Im Werkzeug „+ Stahlträger“ wählst du zuerst die Reihe, dann die Größe; im Auswahl-Fenster „Trägerprofil“ sind die Größen nach Reihe gruppiert.
+- **PROFIS-IDs aus deiner MSX** (Unterprojekt 2004140): IPE 100–330, HEA 100–300 und HEB 100–300 gehen wie in PROFIS in die MSX. Die übrigen Größen (IPE 80, IPE 360–600, HEA/HEB 320–1000) haben noch keine PROFIS-ID: Du kannst sie zeichnen, der **Export ist dann gesperrt** mit klarem Hinweis. Die IDs werden nie geraten – sie kommen aus einer PROFIS-MSX mit diesen Größen.
+- **Erkennung aus der Zeichnung:** Eine I-Kontur (zwei Flansche und Steg, aus Linien, Polylinie oder mit Ausrundungs-Bögen) in DWG/DXF/PDF wird gemessen (h, b, Steg, Flansch) und als Stahlträger mit der nächsten passenden Größe vorgeschlagen (Höhe und Breite ± 2 mm). Lage ist die Konturmitte, der Träger steht. Im Protokoll steht, was gemessen wurde – bitte prüfen; die Größe änderst du im Auswahl-Fenster. Passt keine Größe, kommt ein Hinweis mit dem nächsten Profil.
+- **Fang an Stahlträgern:** alle Eckpunkte der I-Kontur (Flansch-Außen- und Innenecken), Steg-/Flanschübergänge, die Tangentenpunkte der Ausrundung, Flanschmitten oben und unten, Flansch-Seitenmitten, Stegmitte und Mittelpunkt sowie die Kanten (Lotfuß). Der Fang gilt für alle Werkzeuge – Stäbe, Schienen, Rohre, Kanäle, Kalibrieren und Nullpunkt; der Orthogonal-Fang (Shift / ⟂) bleibt.
+
+**Geändert**
+- Der I-Querschnitt im Modellbereich wird mit Ausrundung zwischen Steg und Flansch gezeichnet.
+
+**Hinweis**
+- In PROFIS hat HEA 220 die Ausrundung r = 11 mm (EN 10365: 18 mm). MSX.ritl übernimmt den PROFIS-Wert.
+- MSX-Dateien ohne Stahlträger werden genau gleich exportiert wie in V5.10.3.
+
 ## V5.10.3 · 28.11.2026 · DEV
 **Geändert**
 - **Bereichsfarben (R-24, Standard S-28):** Die Boxen von MSX.ritl zeigen ihre Funktion jetzt mit einer von vier Bereichsfarben (Fläche leicht getönt, Rahmen und Kopf in der Farbe, Titel und Nummer farbig – hell und dunkel mit Kontrast ≥ 4,5:1). Zuordnung: Zone a (Blau): Übersicht/Start – 01 Projekt, 02 Zeichnung, 03 Vorlage · Zone b (Laubgrün): Arbeiten – 07 Modellbereich, 08 Rohrliste, 09 Bauteile, 10 Stäbe · Zone c (Bernstein): Vorgaben/Erkennung – 04 Rohr-Vorgaben, 06 Layer · Zone d (Violett): Einstellungen/Sonstiges – 05 Einstellungen, 11 Protokoll. Rot bleibt Fehlern und Löschen vorbehalten.
