@@ -3,6 +3,20 @@
 Projektmanagement: Projekt-Portfolio mit Gewerken, Anwendungen und Businesses (Lead › Spezifikation Opportunity › Spezifikation › Opportunity), Umsatzplan, Dashboard und Zeitplan · #ritl_pm
 Neueste Version oben. Versionen ≤ V1.1 nachträglich rekonstruiert (Projektmanager V1.x, selbstspeichernde HTML-Datei).
 
+## V3.1.30 · 30.11.2026 · DEV
+**Behoben**
+- **Export:** Spalten wie „PLZ“, „Projektnr.“, „Telefon“ oder „Kennung“ bleiben Text (keine Zahl mehr); „007“ im Eingabefeld bleibt „007“; „3 M“ (Monate) wird nicht mehr zu 3.000.000 €, k/M gelten nur mit €.
+- **Englisch:** Die Einheit (€, %) hängt in den Spaltenüberschriften erst nach der Übersetzung an, die Überschrift bleibt englisch.
+- Übersetzungen laden nach der tatsächlichen Seitengröße weiter, auch wenn der Server unter 1.000 Zeilen liefert.
+
+## V3.1.29 · 30.11.2026 · DEV
+**Geändert**
+- **Export (XLSX/PPTX):** Beträge (z. B. „1.200 €“), Prozente und Mengen aus den Tabellen stehen jetzt als **Zahlen** in der Datei, nicht mehr als Text (XLSX rechnet damit, PPTX richtet sie rechts aus). Einheit steht in der Spaltenüberschrift (€, %). „–“ und leere Felder werden leere Zellen. Nummern wie „2024.001“ oder „007“ bleiben Text.
+- **Englisch:** Der Export-Dialog, die Dateikopfzeilen (Blatt „Info“, Folien, Spaltenüberschriften) und alle Export-Bezeichnungen erscheinen im EN-Modus auf Englisch.
+
+**Behoben**
+- Übersetzungen werden seitenweise geladen (mehr als 1.000 Einträge) – bisher fehlten Texte jenseits der ersten 1.000 im EN-Modus.
+
 ## V3.1.28 · 28.11.2026 · DEV
 **Neu**
 - **Export XLSX/PPTX (Regel S-27, Rollout R-23, ritl-export 1.0.1):** Neuer Knopf **Export** im Kopf öffnet den Gesamt-Export mit Auswahl (einzeln, je Ansicht oder alles; eine XLSX- und eine PPTX-Datei). Kleine Knöpfe XLSX/PPTX direkt an den Boxen mit Tabellen: Projekte (PORTFOLIO), Kennzahlen, Top 10 und Handlungsbedarf (DASH), Einträge, Pipeline & Potential, Umsatzplan, Forecast, Logbuch (PROJEKT), Beteiligungen, Firmen, Pipeline (LINK), Logbuch (DATA). Die Kennzahlen aus DASH gibt es zusätzlich als Kacheln in der PPTX. Die Auswahl im Dialog wird mit dem Backup gesichert (Einstellungen).
