@@ -3,6 +3,12 @@
 Projektmanagement: Projekt-Portfolio mit Gewerken, Anwendungen und Businesses (Lead › Spezifikation Opportunity › Spezifikation › Opportunity), Umsatzplan, Dashboard und Zeitplan · #ritl_pm
 Neueste Version oben. Versionen ≤ V1.1 nachträglich rekonstruiert (Projektmanager V1.x, selbstspeichernde HTML-Datei).
 
+## V3.1.30 · 30.11.2026 · DEV
+**Behoben**
+- **Export:** Spalten wie „PLZ“, „Projektnr.“, „Telefon“ oder „Kennung“ bleiben Text (keine Zahl mehr); „007“ im Eingabefeld bleibt „007“; „3 M“ (Monate) wird nicht mehr zu 3.000.000 €, k/M gelten nur mit €.
+- **Englisch:** Die Einheit (€, %) hängt in den Spaltenüberschriften erst nach der Übersetzung an, die Überschrift bleibt englisch.
+- Übersetzungen laden nach der tatsächlichen Seitengröße weiter, auch wenn der Server unter 1.000 Zeilen liefert.
+
 ## V3.1.29 · 30.11.2026 · DEV
 **Geändert**
 - **Export (XLSX/PPTX):** Beträge (z. B. „1.200 €“), Prozente und Mengen aus den Tabellen stehen jetzt als **Zahlen** in der Datei, nicht mehr als Text (XLSX rechnet damit, PPTX richtet sie rechts aus). Einheit steht in der Spaltenüberschrift (€, %). „–“ und leere Felder werden leere Zellen. Nummern wie „2024.001“ oder „007“ bleiben Text.
