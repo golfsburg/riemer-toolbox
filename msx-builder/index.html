@@ -277,6 +277,46 @@ footer a{color:var(--muted)}footer a:hover{color:var(--accent-text)}
   var dayPut = function (v) { return dayDb("readwrite", function (s) { return s.put(v, TOOL); }); };
   var dayDel = function () { return dayDb("readwrite", function (s) { return s.delete(TOOL); }); };
 
+  /* Tageskopie verschlüsselt (wie Lizenz-Loader 1.2, A-101): AES-GCM, Schlüssel = HKDF(Lizenzschlüssel | Gerät | Tool),
+     nie gespeichert. Ältere Klartext-Kopien werden gelöscht; ohne WebCrypto keine Kopie. */
+  var subtle = window.crypto && crypto.subtle && window.TextEncoder ? crypto.subtle : null;
+  function u8(s) { return new TextEncoder().encode(s); }
+  function dayKey(key) {
+    return subtle.importKey("raw", u8(key + "|" + deviceId() + "|" + TOOL), "HKDF", false, ["deriveKey"]).then(function (base) {
+      return subtle.deriveKey({ name: "HKDF", hash: "SHA-256", salt: u8("riemer-lizenz-cache/v2"), info: u8(TOOL) },
+        base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+    });
+  }
+  function daySeal(key, email, payload) {
+    if (!subtle) return dayDel();
+    var iv = crypto.getRandomValues(new Uint8Array(12));
+    return dayKey(key).then(function (k) { return subtle.encrypt({ name: "AES-GCM", iv: iv }, k, u8(JSON.stringify(payload))); })
+      .then(function (ct) { return dayPut({ v: 2, tag: today(), kid: kid(key, email), iv: iv, ct: ct, at: new Date().toISOString() }); })
+      .catch(function () { return dayDel(); });
+  }
+  function dayOpen(key, email) {
+    return dayGet().then(function (c) {
+      if (!c) return null;
+      if (c.v !== 2 || !c.ct) { dayDel(); return null; }
+      if (!subtle || c.tag !== today() || c.kid !== kid(key, email)) return null;
+      return dayKey(key).then(function (k) { return subtle.decrypt({ name: "AES-GCM", iv: c.iv }, k, c.ct); })
+        .then(function (pt) { var p = JSON.parse(new TextDecoder().decode(pt)); return p && p.html ? p : null; });
+    }).catch(function () { return null; });
+  }
+  /* Startsperre (A-101): Einmal-Kennung je Abruf, vor dem Start gesetzt */
+  function newGate() {
+    var b = new Uint8Array(18);
+    try { crypto.getRandomValues(b); } catch (e) { for (var i = 0; i < b.length; i++) b[i] = Math.random() * 256; }
+    return btoa(String.fromCharCode.apply(null, b)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function startTool(html, gate) {
+    if (gate) {
+      try { Object.defineProperty(window, "__ritlGate", { value: gate, configurable: true }); } catch (e) { window.__ritlGate = gate; }
+      try { sessionStorage.setItem("ritl-gate:" + TOOL, gate); } catch (e) {}
+    }
+    document.open(); document.write(html); document.close();
+  }
+
   function deviceId() {
     var id = store(DEVICE_STORE);
     if (!id) {
@@ -335,10 +375,11 @@ footer a{color:var(--muted)}footer a:hover{color:var(--accent-text)}
 
   function check(key, email, fromForm) {
     if (fromForm) { $("b").disabled = true; $("bl").textContent = "Prüfe Lizenz …"; }
+    var gate = newGate();
     fetch(API, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ key: key, tool: TOOL, device: deviceId(), email: email || null })
+      body: JSON.stringify({ key: key, tool: TOOL, device: deviceId(), email: email || null, gate: gate, loader: "1.2" })
     })
       .then(function (r) { return r.json(); })
       .then(function (res) {
@@ -346,16 +387,12 @@ footer a{color:var(--muted)}footer a:hover{color:var(--accent-text)}
           store(KEY_STORE, key);
           if (email) store(EMAIL_STORE, email);
           // S-22: Kanal Dev ausgenommen – dort jedes Mal prüfen, damit neue DEV-Versionen sofort kommen
-          if ((res.license_channel || res.channel) === "dev") dayDel();
-          else dayPut({ tag: today(), kid: kid(key, email), html: res.html, version: res.version || "", at: new Date().toISOString() });
+          var cached = (res.license_channel || res.channel) === "dev" ? dayDel()
+            : daySeal(key, email, { html: res.html, gate: gate, version: res.version || "" });
           $("state").textContent = "Lizenz gültig";
           // Tool starten: Startdatei durch den geladenen MSX-Builder ersetzen
-          (fromForm && email ? offerSave(email, key) : Promise.resolve()).then(function () {
-            setTimeout(function () {
-              document.open();
-              document.write(res.html);
-              document.close();
-            }, 0);
+          Promise.all([cached, fromForm && email ? offerSave(email, key) : Promise.resolve()]).then(function () {
+            setTimeout(function () { startTool(res.html, gate); }, 0);
           });
         } else {
           var code = (res && res.error) || "server_error";
@@ -379,7 +416,7 @@ footer a{color:var(--muted)}footer a:hover{color:var(--accent-text)}
   });
 
   if (/[?&]abmelden\b/.test(location.search)) { store(KEY_STORE, null); dayDel(); }
-  // ?neu oder Neu laden (Browser-Reload, am iPhone herunterwischen): Tagesspeicher übergehen und neu prüfen (S-22, wie Loader 1.1)
+  // ?neu oder Neu laden (Browser-Reload, am iPhone herunterwischen): Tagesspeicher übergehen und neu prüfen (S-22, wie Loader 1.2)
   var FRESH = /[?&]neu\b/.test(location.search) || (function () { try { var n = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
     return n ? n.type === "reload" : (performance.navigation && performance.navigation.type === 1); } catch (e) { return false; } })();
   var saved = store(KEY_STORE);
@@ -387,8 +424,8 @@ footer a{color:var(--muted)}footer a:hover{color:var(--accent-text)}
   if (saved) {
     // S-22: Lizenzprüfung höchstens einmal pro Tag und Gerät – heute schon geprüft → ohne Serveranfrage öffnen
     var email0 = store(EMAIL_STORE);
-    (FRESH ? Promise.resolve(null) : dayGet()).then(function (c) {
-      if (c && c.html && c.tag === today() && c.kid === kid(saved, email0)) { document.open(); document.write(c.html); document.close(); }
+    (FRESH ? Promise.resolve(null) : dayOpen(saved, email0)).then(function (c) {
+      if (c) startTool(c.html, c.gate);
       else check(saved, email0, false);
     });
   } else { dayDel(); showForm(""); }

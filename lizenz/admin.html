@@ -452,7 +452,7 @@
     </section>
 
     <section id="t-log" class="card hide">
-      <h2>Letzte 100 Zugriffe</h2>
+      <div class="row" style="justify-content:space-between;margin-bottom:16px;flex-wrap:wrap"><h2 style="margin:0">Letzte 100 Zugriffe</h2><button type="button" class="b" id="wm-open" title="Weitergegebene Tool-Datei der Lizenz zuordnen (Wasserzeichen)">🔍 Kopie zuordnen</button></div>
       <div class="wrap"><table data-rz="log">
         <thead><tr><th>Zeit</th><th>Kunde</th><th>Tool</th><th>Gerät</th><th>Ergebnis</th></tr></thead>
         <tbody id="logrows"></tbody>
@@ -553,6 +553,19 @@
       <p class="hint" style="margin-top:8px">Beispiel-Tool DEMO.ritl mit drei Tool-Knöpfen (Favoriten, Backup, Neu beginnen). Klicks im Header funktionieren (Hell/Dunkel, DE/EN); Anmelden/Abmelden ist in der Vorschau ohne Wirkung.</p>
     </div>
     <div class="dlg-foot"><span class="sp"></span><button type="button" class="b" data-close>Schließen</button></div>
+  </div>
+</dialog>
+<dialog id="wmdlg" class="dlg sm" aria-labelledby="wm-title">
+  <div class="frame">
+    <div class="dlg-head"><h2 id="wm-title">Kopie zuordnen</h2><button type="button" class="ib" data-close aria-label="Schließen" title="Schließen">✕</button></div>
+    <div class="dlg-body">
+      <p class="hint" style="margin-top:0">Jede Auslieferung eines Tools trägt ein unsichtbares Wasserzeichen (Lizenz, Zeitpunkt, Gerät). Weitergegebene Datei (gespeicherte Seite, HTML) wählen oder Text einfügen – der Server liest das Wasserzeichen und zeigt, von welcher Lizenz die Kopie stammt.</p>
+      <label for="wm-file">Datei</label><input id="wm-file" type="file" accept=".html,.htm,.txt,text/html">
+      <label for="wm-text" style="margin-top:12px">oder Inhalt einfügen</label><textarea id="wm-text" rows="4" class="mono" placeholder="&lt;!doctype html&gt; …" spellcheck="false"></textarea>
+      <div class="status" id="wm-st" style="margin-top:12px" hidden></div>
+      <div id="wm-res"></div>
+    </div>
+    <div class="dlg-foot"><span class="sp"></span><button type="button" class="b" data-close>Schließen</button><button type="button" class="b pri" id="wm-go">Zuordnen</button></div>
   </div>
 </dialog>
 <dialog id="offdlg" class="dlg sm" aria-labelledby="off-title">
@@ -1424,6 +1437,30 @@
     $("off-go").disabled = false;
   }
   $("off-go").addEventListener("click", offBuild);
+
+  /* ── Kopie zuordnen (A-101): Wasserzeichen einer weitergegebenen Datei am Server lesen (Aktion wm_lookup) ── */
+  function wmStatus(t, cls) { var e = $("wm-st"); e.hidden = !t; e.className = "status" + (cls ? " " + cls : ""); e.textContent = t || ""; }
+  $("wm-open").addEventListener("click", function () { $("wm-file").value = ""; $("wm-text").value = ""; $("wm-res").innerHTML = ""; wmStatus(""); $("wm-go").disabled = false; $("wmdlg").showModal(); });
+  $("wm-go").addEventListener("click", function () {
+    var f = $("wm-file").files[0], txt = $("wm-text").value;
+    if (!f && !txt.trim()) { wmStatus("Bitte eine Datei wählen oder Inhalt einfügen.", "warn"); return; }
+    $("wm-go").disabled = true; $("wm-res").innerHTML = ""; wmStatus("Lese Wasserzeichen …");
+    (f ? f.text() : Promise.resolve(txt)).then(function (html) { return api("wm_lookup", { html: html }); }).then(function (r) {
+      $("wm-go").disabled = false;
+      if (!r || !r.ok) { wmStatus("Fehler: " + (r && (ERR[r.error] || r.error) || "unbekannt"), "warn"); return; }
+      var ok = (r.found || []).filter(function (x) { return x.ok; });
+      if (!r.tokens) { wmStatus("Kein Wasserzeichen gefunden – die Datei stammt nicht aus einer Auslieferung ab Lizenzserver v18 (01.12.2026) oder wurde bereinigt.", "warn"); return; }
+      if (!ok.length) { wmStatus(r.tokens + " Kennzeichen gefunden, aber keines lesbar (beschädigt oder fremd).", "warn"); return; }
+      wmStatus(ok.length === 1 ? "Kopie zugeordnet." : ok.length + " Kennzeichen gelesen.", "good");
+      $("wm-res").innerHTML = ok.map(function (x) {
+        var l = x.license || {}, g = (x.log || [])[0];
+        return '<div class="note" style="margin-top:12px"><b>' + esc(l.customer || "–") + "</b>" + (l.active === false ? ' <span class="pill p-bad">gesperrt</span>' : "") +
+          '<br><span class="hint">E-Mail: ' + esc(l.email || "–") + " · Schlüssel " + esc(l.key_hint || "–") + '<br>Abruf: ' + fmtDT(x.at) +
+          " · Gerät " + esc(g ? g.device : "#" + x.device_tag) + (g ? " · " + esc(g.tool) + " " + esc(g.version || "") : " · kein passender Protokolleintrag") +
+          '</span><br><span class="hint mono">Lizenz-ID ' + esc(l.id || "") + "</span></div>";
+      }).join("");
+    });
+  });
   function status(l) {
     if (!l.active) return '<span class="pill p-bad">gesperrt</span>';
     if (l.expires_at && new Date(l.expires_at) < new Date()) return '<span class="pill p-bad">abgelaufen</span>';

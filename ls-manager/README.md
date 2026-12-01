@@ -2,8 +2,9 @@
 
 Lieferscheine automatisch auslesen und je Lieferant im eigenen Archivordner ablegen (RIEMER Tools).
 
-**Online:** https://golfsburg.github.io/riemer-toolbox/ls-manager/
-**Lizenz:** Demoversion, frei testbar ohne Lizenzschlüssel – siehe [LICENSE](LICENSE)
+**Online:** https://golfsburg.github.io/riemer-toolbox/ls-manager/ · Demo direkt: https://golfsburg.github.io/riemer-toolbox/ls-manager/?demo
+**Lizenz:** mit Lizenzschlüssel; Demo frei testbar ohne Lizenzschlüssel – siehe [LICENSE](LICENSE).
+Der Tool-Code liegt nicht in diesem Repo, er kommt nach Lizenzprüfung bzw. als Demo vom Lizenzserver (Lizenz-Loader 1.2).
 
 ## Funktionen
 - PDF, JPG, PNG, TXT per Drag & Drop; PDF-Text wird spaltengetreu gelesen, Scans/Fotos per OCR (Deutsch)
