@@ -75,6 +75,19 @@ select * from license_overview;
   abgeleitet (HKDF), nie gespeichert. Alte Klartext-Kopien werden gelöscht. Siehe `lizenz/CHANGELOG.md`.
 - Zentrales Backup, RITL-Sync und Favoriten prüfen die Lizenz weiterhin bei jedem Aufruf am Server.
 
+## 🎨 Farben je Lizenz: Akzent und Bereichsfarben (ab 01.12.2026, A-104)
+
+Lizenz bearbeiten › **Farben · Corporate Design** (Akzentfarbe wie bisher) und darunter **Bereichsfarben** – die vier Farben der
+Boxen und Kacheln (Regel S-28: a Übersicht/Start · b Arbeiten/Eingabe · c Planung/Auswertung · d Einstellungen/Sonstiges).
+
+- **Auswahl:** Standard (RIEMER) · Gedeckt · Kräftig · Aus Markenfarbe · Manuell (4 Farben, Hex/Farbwähler). „Gilt für“ wie beim Akzent: ein Tool oder `*` (alle Tools der Lizenz).
+- **Dunkelmodus** wird automatisch aufgehellt abgeleitet; Haken weg → Dunkel-Werte von Hand.
+- **Prüfung:** Text auf getönter Fläche ≥ 4,5:1 hell und dunkel, kein Rot, nicht wie Grün (Erfolg)/Orange (Warnung), nicht zu grau, Farbtöne ≥ 25° auseinander – sonst ist „Bereichsfarben speichern“ gesperrt. Vorschau mit Boxen und Kacheln hell/dunkel.
+- **Globaler Standard:** Lizenzen › **🎨 Bereichsfarben-Standard** – gilt für alle Lizenzen ohne eigene Bereichsfarben (je Tool oder alle Tools).
+- **Vorrang:** Lizenz+Tool → Lizenz+`*` → Standard+Tool → Standard+`*` → RIEMER-Palette. „Standard (RIEMER)“ bei einer Lizenz bleibt bei der RIEMER-Palette, auch wenn ein globaler Standard gesetzt ist. „Eintrag entfernen“ fällt auf die nächste Stufe zurück.
+- **Auslieferung:** `verify_license` setzt die Werte in `<style id="ritl-theme">` (`--zone-a..d` hell und dunkel); die Tools brauchen keine Änderung. Gespeichert in `license_themes.zones` bzw. `zone_defaults`.
+- **Nie änderbar:** Bedeutung der Bereiche, Zustandsfarben (Grün/Orange/Rot) und der Schriftzug „RIEMER Tools“.
+
 ## Lizenz sperren / entsperren
 
 ```sql
