@@ -58,7 +58,7 @@ und eine verschlüsselte Kopie (Geheimnis im Supabase Vault) – abrufbar über 
 select * from license_overview;
 ```
 
-## Lizenzprüfung einmal pro Tag (Loader 1.1)
+## Lizenzprüfung einmal pro Tag (Loader 1.1, verschlüsselt ab 1.2)
 
 - Der Loader fragt den Lizenzserver **einmal pro Tag und Gerät**. Danach öffnet er das Tool den Rest
   des Tages aus einer Kopie im Browser (IndexedDB `riemer-lizenz-cache`, je Tool) – ohne Serveranfrage.
@@ -71,6 +71,8 @@ select * from license_overview;
   Öffnen geprüft und keine Tageskopie angelegt – neue DEV-Versionen kommen sofort.
 - Ohne gespeicherten Schlüssel (z. B. nach „Abmelden“ im Header) wird die Tageskopie verworfen.
 - Die eigene Anmeldeseite `msx-builder/index.html` macht dasselbe (Tagesspeicher `riemer_lizenz`).
+- **Ab Loader 1.2 verschlüsselt:** AES-GCM 256 (WebCrypto), Schlüssel aus Lizenzschlüssel + Geräte-Kennung + Tool
+  abgeleitet (HKDF), nie gespeichert. Alte Klartext-Kopien werden gelöscht. Siehe `lizenz/CHANGELOG.md`.
 - Zentrales Backup, RITL-Sync und Favoriten prüfen die Lizenz weiterhin bei jedem Aufruf am Server.
 
 ## Lizenz sperren / entsperren

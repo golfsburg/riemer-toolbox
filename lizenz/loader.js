@@ -15,6 +15,13 @@
  * sofort und holt die aktuelle Version.
  * Ausnahme Kanal Dev (Regel S-22): Lizenzen bzw. Tools im Kanal Dev werden bei jedem Öffnen geprüft –
  * neue DEV-Versionen kommen sofort, es wird keine Tageskopie angelegt.
+ *
+ * Loader 1.2 (A-101, Schutz der WebApps):
+ *  · Die Tageskopie liegt nur noch VERSCHLÜSSELT im Gerät (AES-GCM 256 über WebCrypto). Der Schlüssel wird aus
+ *    Lizenzschlüssel + Geräte-Kennung + Tool abgeleitet (HKDF) und nie gespeichert – ohne beides ist die Kopie wertlos.
+ *    Unverschlüsselte Kopien älterer Loader werden beim nächsten Öffnen gelöscht. Ohne WebCrypto: keine Tageskopie.
+ *  · Startsperre: Jeder Abruf sendet eine Einmal-Kennung (gate). Der Server baut damit eine Prüfung ins Tool ein –
+ *    eine gespeicherte Kopie ohne diesen Loader startet nicht („Bitte über die RIEMER Toolbox öffnen“).
  */
 (function () {
   "use strict";
@@ -30,7 +37,8 @@
   var GLOBAL_KEY = "riemer-lizenz";      // gesetzt durch die Anmeldung in myTOOLBOX.ritl
   var EMAIL_STORE = "riemer-email";
   var DEVICE_STORE = "riemer-geraet";
-  var CACHE_DB = "riemer-lizenz-cache";   // IndexedDB: Tool-HTML des Tages je Tool
+  var CACHE_DB = "riemer-lizenz-cache";   // IndexedDB: Tool-HTML des Tages je Tool (verschlüsselt, Loader 1.2)
+  var LOADER_VERSION = "1.2";
 
   var MESSAGES = {
     invalid_key: "Dieser Lizenzschlüssel ist ungültig.",
@@ -111,10 +119,50 @@
     })]);
   }
   function cacheGet() { return cacheOp("readonly", function (st) { return st.get(TOOL); }); }
-  function cachePut(key, html) {
-    return cacheOp("readwrite", function (st) { st.put({ day: today(), key: key, html: html, at: Date.now() }, TOOL); }).catch(function () {});
-  }
   function cacheDrop() { return cacheOp("readwrite", function (st) { st.delete(TOOL); }).catch(function () {}); }
+
+  /* Verschlüsselung der Tageskopie (Loader 1.2): AES-GCM, Schlüssel = HKDF(Lizenzschlüssel | Gerät | Tool) */
+  var subtle = window.crypto && crypto.subtle && window.TextEncoder ? crypto.subtle : null;
+  function u8(s) { return new TextEncoder().encode(s); }
+  function hex(buf) {
+    return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+  }
+  function keyHash(key) { return subtle.digest("SHA-256", u8("riemer-lizenz-cache|" + TOOL + "|" + key)).then(hex); }
+  function cacheKey(key) {
+    return subtle.importKey("raw", u8(key + "|" + deviceId() + "|" + TOOL), "HKDF", false, ["deriveKey"]).then(function (base) {
+      return subtle.deriveKey({ name: "HKDF", hash: "SHA-256", salt: u8("riemer-lizenz-cache/v2"), info: u8(TOOL) },
+        base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+    });
+  }
+  function cachePut(key, payload) {
+    if (!subtle) return cacheDrop();   // ohne WebCrypto keine Kopie (nie im Klartext ablegen)
+    var iv = crypto.getRandomValues(new Uint8Array(12));
+    return Promise.all([cacheKey(key), keyHash(key)]).then(function (r) {
+      return subtle.encrypt({ name: "AES-GCM", iv: iv }, r[0], u8(JSON.stringify(payload))).then(function (ct) {
+        return cacheOp("readwrite", function (st) { st.put({ v: 2, day: today(), kh: r[1], iv: iv, ct: ct, at: Date.now() }, TOOL); });
+      });
+    }).catch(function () { return cacheDrop(); });
+  }
+  /* Tageskopie öffnen → { html, gate } oder null (dann normal prüfen) */
+  function cacheOpen(key) {
+    return cacheGet().then(function (c) {
+      if (!c) return null;
+      if (c.v !== 2 || !c.ct) { cacheDrop(); return null; }   // unverschlüsselte Kopie (Loader ≤ 1.1) entfernen
+      if (c.day !== today() || !subtle) return null;
+      return keyHash(key).then(function (kh) {
+        if (kh !== c.kh) return null;
+        return cacheKey(key).then(function (k) { return subtle.decrypt({ name: "AES-GCM", iv: c.iv }, k, c.ct); })
+          .then(function (pt) { var p = JSON.parse(new TextDecoder().decode(pt)); return p && p.html ? p : null; });
+      });
+    }).catch(function () { return null; });
+  }
+
+  /* Startsperre (A-101): Einmal-Kennung je Abruf; das Tool startet nur, wenn der Loader sie vorher gesetzt hat */
+  function newGate() {
+    var b = new Uint8Array(18);
+    try { crypto.getRandomValues(b); } catch (e) { for (var i = 0; i < b.length; i++) b[i] = Math.random() * 256; }
+    return btoa(String.fromCharCode.apply(null, b)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
   /* Neu laden oder ?neu → Kopie übergehen und frisch prüfen */
   function wantsFresh() {
     if (/[?&]neu\b/.test(location.search)) return true;
@@ -124,7 +172,11 @@
       return performance.navigation && performance.navigation.type === 1;
     } catch (e) { return false; }
   }
-  function show(html) {
+  function show(html, gate) {
+    if (gate) {
+      try { Object.defineProperty(window, "__ritlGate", { value: gate, configurable: true }); } catch (e) { window.__ritlGate = gate; }
+      try { sessionStorage.setItem("ritl-gate:" + TOOL, gate); } catch (e) {}
+    }
     document.open();
     document.write(html);
     document.close();
@@ -214,10 +266,11 @@
     var btn = document.getElementById("b");
     if (btn) { btn.disabled = true; btn.textContent = "Prüfe Lizenz …"; }
 
+    var gate = newGate();
     fetch(API, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ key: key, tool: TOOL, device: deviceId(), email: email || null })
+      body: JSON.stringify({ key: key, tool: TOOL, device: deviceId(), email: email || null, gate: gate, loader: LOADER_VERSION })
     })
       .then(function (r) { return r.json(); })
       .then(function (res) {
@@ -226,9 +279,9 @@
           if (email) store(EMAIL_STORE, email);
           Promise.all([
             // S-22: Kanal Dev ausgenommen – keine Tageskopie, jedes Öffnen prüft
-            (res.license_channel || res.channel) === "dev" ? cacheDrop() : cachePut(key, res.html),
+            (res.license_channel || res.channel) === "dev" ? cacheDrop() : cachePut(key, { html: res.html, gate: gate }),
             fromForm && email ? offerSave(email, key) : Promise.resolve()
-          ]).then(function () { show(res.html); });
+          ]).then(function () { show(res.html, gate); });
         } else {
           var code = (res && res.error) || "server_error";
           if (["invalid_key", "revoked", "expired", "tool_not_licensed"].indexOf(code) >= 0) {
@@ -253,8 +306,8 @@
       };
       if (wantsFresh()) return check();
       // Heute schon geprüft (gleicher Schlüssel)? → Tageskopie öffnen, ohne Server
-      cacheGet().then(function (c) {
-        if (c && c.html && c.day === today() && c.key === saved) show(c.html); else check();
+      cacheOpen(saved).then(function (c) {
+        if (c) show(c.html, c.gate); else check();
       }, check);
     } else {
       cacheDrop();   // kein Schlüssel mehr (z. B. nach „Abmelden“) → Tageskopie verwerfen
