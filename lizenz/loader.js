@@ -22,6 +22,8 @@
  *    Unverschlüsselte Kopien älterer Loader werden beim nächsten Öffnen gelöscht. Ohne WebCrypto: keine Tageskopie.
  *  · Startsperre: Jeder Abruf sendet eine Einmal-Kennung (gate). Der Server baut damit eine Prüfung ins Tool ein –
  *    eine gespeicherte Kopie ohne diesen Loader startet nicht („Bitte über die RIEMER Toolbox öffnen“).
+ *  · Demo ohne Schlüssel: data-demo="1" am Skript-Tag zeigt im Anmeldefenster „Demo ohne Lizenz starten“; ?demo an der
+ *    Adresse startet die Demo direkt. Der Code kommt vom Lizenzserver (nur für dort freigegebene Tools, z. B. LS.ritl).
  */
 (function () {
   "use strict";
@@ -33,6 +35,7 @@
   try { if (script && script.src) TB_HOME = new URL("../", script.src).href; } catch (e) {}
   var TOOL = script.getAttribute("data-tool");
   var NAME = script.getAttribute("data-name") || TOOL;
+  var DEMO = script.getAttribute("data-demo") === "1";   // Demo ohne Schlüssel anbieten (A-101)
   var KEY_STORE = "riemer-lizenz:" + TOOL;
   var GLOBAL_KEY = "riemer-lizenz";      // gesetzt durch die Anmeldung in myTOOLBOX.ritl
   var EMAIL_STORE = "riemer-email";
@@ -221,6 +224,8 @@
       '.vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}' +
       'button{margin-top:16px;width:100%;padding:12px;border:0;border-radius:8px;background:var(--brand);' +
       'color:#fff;font:700 15px/20px var(--sans);cursor:pointer}button:hover{background:#1a52a8}button:disabled{opacity:.6;cursor:wait}' +
+      'button.alt{background:transparent;color:var(--accent-text);border:1px solid var(--line);font-weight:600}button.alt:hover{background:var(--surface)}' +
+      '.or{margin:16px 0 0;text-align:center;font-size:13px;color:var(--muted)}' +
       '.err{margin-top:16px;padding:10px 12px;border-radius:3px;background:color-mix(in srgb,var(--danger) 14%,transparent);color:var(--danger)}' +
       '.foot{margin-top:24px;font-size:13px;color:var(--muted);text-align:center}.foot a{color:var(--muted)}.foot a:hover{color:var(--accent-text)}' +
       '</style>' +
@@ -236,6 +241,7 @@
       '<button class="eye" id="eye" type="button" aria-label="Lizenzschlüssel anzeigen" aria-pressed="false" title="Anzeigen">' + EYE + '</button></div>' +
       '<button id="b" type="submit">Freischalten</button>' +
       (msg ? '<div class="err">' + msg + '</div>' : '') +
+      (DEMO ? '<p class="or">Noch keine Lizenz?</p><button id="demo" class="alt" type="button" style="margin-top:8px">Demo ohne Lizenz starten</button>' : '') +
       '<div class="foot">Lizenz anfragen: <a href="mailto:toolbox@riemer.co">toolbox@riemer.co</a> · ' +
       '<a href="' + TB_HOME + '">RIEMER Toolbox</a></div>' +
       '</form>';
@@ -255,6 +261,7 @@
       eye.title = show ? "Verbergen" : "Anzeigen";
       input.focus();
     });
+    if (DEMO) document.getElementById("demo").addEventListener("click", startDemo);
     document.getElementById("f").addEventListener("submit", function (e) {
       e.preventDefault();
       unlock(formatKey(input.value), em.value.trim(), true);
@@ -296,7 +303,27 @@
       .catch(function () { render(MESSAGES.network, key, email); });
   }
 
+  /* Demo ohne Schlüssel (A-101): Code vom Lizenzserver, keine Tageskopie, mit Startsperre */
+  function startDemo() {
+    var btn = document.getElementById("demo");
+    if (btn) { btn.disabled = true; btn.textContent = "Demo wird geladen …"; }
+    else document.body.innerHTML = '<p style="font:500 13px/18px ui-monospace,monospace;letter-spacing:2px;text-transform:uppercase;text-align:center;margin-top:40vh;color:#9AA3AF">Demo wird geladen …</p>';
+    var gate = newGate();
+    fetch(API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ tool: TOOL, device: deviceId(), demo: true, gate: gate, loader: LOADER_VERSION })
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (res && res.ok && res.html) show(res.html, gate);
+        else render(MESSAGES[(res && res.error) || "server_error"] || MESSAGES.server_error);
+      })
+      .catch(function () { render(MESSAGES.network); });
+  }
+
   function start() {
+    if (DEMO && /[?&]demo\b/.test(location.search)) return startDemo();
     var saved = store(KEY_STORE) || store(GLOBAL_KEY);
     if (saved && formatKey(saved) !== saved) { saved = formatKey(saved); store(KEY_STORE, saved); }
     if (saved) {

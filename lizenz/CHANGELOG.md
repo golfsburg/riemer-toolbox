@@ -12,6 +12,8 @@ Neueste Version oben.
 - **Lizenzserver (`license-check` v18, gehört dazu):** Jede Auslieferung trägt ein unsichtbares **Wasserzeichen** (Lizenz-ID, Zeitpunkt, Geräte-Prüfwert; verschlüsselt, dreifach eingebettet, ohne Einfluss auf das Tool). Mit der Einmal-Kennung des Loaders baut der Server die **Startsperre** ganz am Anfang von `<head>` ein. Tools, die sich selbst als HTML-Datei speichern (z. B. JFC „Mit Daten speichern“), bekommen keine Sperre. Abrufe ohne Kennung (ältere Loader, andere Seiten) bleiben unverändert.
 - **Lizenz-Admin › Protokoll › „🔍 Kopie zuordnen“:** Weitergegebene Datei wählen oder einfügen → der Server liest das Wasserzeichen (Admin-Funktion v18, Aktion `wm_lookup`) und zeigt Kunde, E-Mail, Schlüssel-Hinweis, Abrufzeit, Gerät und Tool-Version.
 
+- **Demo ohne Lizenzschlüssel über den Loader:** `data-demo="1"` am Skript-Tag zeigt im Anmeldefenster „Demo ohne Lizenz starten“, `?demo` an der Adresse startet sie direkt. Der Code kommt vom Lizenzserver (nur für dort freigegebene Tools) – erstes Tool: **LS.ritl**. Die öffentliche Seite `ls-manager/index.html` enthält statt des vollen Tool-Codes (117 KB) nur noch die Startseite.
+
 **Geändert**
 - Unverschlüsselte Tageskopien älterer Loader (≤ 1.1) werden beim nächsten Öffnen gelöscht und durch eine verschlüsselte ersetzt.
 - Browser ohne WebCrypto (sehr alt, unsichere Verbindung) legen keine Tageskopie mehr an – dort wird bei jedem Öffnen geprüft.
