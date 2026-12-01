@@ -6,6 +6,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
+<meta name="ritl-admin" content="1.1">
 <title>Lizenz-Admin – RIEMER Toolbox</title>
 <script>
   /* Theme vor dem ersten Zeichnen setzen (kein Aufblitzen) */
@@ -193,6 +194,27 @@
   .thout .sw{border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:12px}
   .thout .sw div{height:34px}.thout .sw span{display:block;padding:6px 8px;color:var(--ink2)}.thout .sw b{font:500 11px var(--mono);color:var(--muted)}
   .thout .ok{color:var(--good)}.thout .bad{color:var(--warn)}
+  /* A-104 · Bereichsfarben (I-044) */
+  .zn-modes{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+  .zn-modes button[aria-pressed="true"]{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 12%,var(--surface));font-weight:700}
+  .zn-tab{width:auto;min-width:min(100%,560px)}.zn-tab td,.zn-tab th{padding:6px 8px}
+  .zn-tab .cp{display:flex;gap:6px;align-items:center}.zn-tab input[type=color]{width:38px;height:32px;padding:2px;flex:none}
+  .zn-tab input.mono{width:96px}.zn-tab input:disabled{opacity:.55}
+  .zn-chk,label.zn-chk{display:flex;gap:8px;align-items:center;margin:8px 0;font:400 13px/18px var(--sans);text-transform:none;letter-spacing:0;color:var(--ink)}
+  .zn-chk label{margin:0}.zn-chk input[type=checkbox]{width:16px;height:16px;margin:0;flex:none}
+  .zn-err{margin:10px 0 0;padding:8px 12px;border-radius:var(--radius-ctl);border:1px solid color-mix(in srgb,var(--warn-tx) 50%,var(--surface));background:color-mix(in srgb,var(--warn-tx) 8%,var(--surface));color:var(--ink);font-size:13px}
+  .zn-err:empty{display:none}.zn-err b{color:var(--warn-tx)}.zn-err ul{margin:4px 0 0;padding-left:18px}
+  .zn-ok{color:var(--ok-tx);font-size:13px;margin-top:8px}
+  .zn-prev{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-top:12px}
+  .zn-pv{border-radius:12px;padding:12px;border:1px solid var(--line)}
+  .zn-pv .zt{font:500 11px/16px var(--mono);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+  .zn-pv .bx{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .zn-pv .pn{border-radius:10px;overflow:hidden;border:1.5px solid}
+  .zn-pv .pn h4{margin:0;padding:6px 10px;font:800 13px/18px var(--sans)}.zn-pv .pn h4 i{font:500 11px var(--mono);font-style:normal;margin-right:6px}
+  .zn-pv .pn p{margin:0;padding:6px 10px 8px;font-size:12px;line-height:16px}
+  .zn-pv .kp{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+  .zn-pv .kp div{border:1px solid;border-radius:8px;padding:6px 8px;font-size:11px;line-height:14px}.zn-pv .kp b{display:block;font:800 18px/22px var(--sans)}
+  button.zn-save:disabled{cursor:not-allowed}
   dialog.dlg::backdrop{background:rgba(15,18,22,.55)}
   .dlg form,.dlg .frame{display:flex;flex-direction:column;max-height:calc(100vh - 50px)}
   .dlg-head{display:flex;align-items:center;gap:12px;padding:18px 24px;border-bottom:1px solid var(--line)}
@@ -310,7 +332,7 @@
   </nav>
   <main>
     <section id="t-lic" class="card">
-      <h2>Lizenzen</h2>
+      <div class="row" style="justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px"><h2 style="margin:0">Lizenzen</h2><button type="button" class="b" id="zg-open" title="Bereichsfarben für alle Lizenzen ohne eigene Einstellung">🎨 Bereichsfarben-Standard</button></div>
       <div class="wrap"><table data-rz="lic">
         <thead><tr><th>Kunde</th><th>Schlüssel</th><th>Tools · Kanal · Edition</th><th>Gültig bis</th><th>Geräte</th><th>Daten</th><th>Zuletzt genutzt</th><th>Status</th><th></th></tr></thead>
         <tbody id="licrows"></tbody>
@@ -530,6 +552,9 @@
       <div id="th-sugg" class="thsugg"></div>
       <div id="th-out" class="thout"></div>
       <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><button type="button" class="b" id="th-prev">👁 Vorschau</button><span class="sp"></span><button type="button" class="b dan" id="th-del">Auf RIEMER-Blau zurücksetzen</button><button type="button" class="b pri" id="th-save">Farben speichern</button></div>
+      <div class="sect"><h3>Bereichsfarben</h3><span class="hint" id="zl-state"></span></div>
+      <p class="hint" style="margin-top:-4px">Die vier Farben der Boxen und Kacheln (S-28) für das oben gewählte Tool („Gilt für“). Die Bedeutung bleibt fest: <b>a</b> Übersicht/Start · <b>b</b> Arbeiten/Eingabe · <b>c</b> Planung/Auswertung · <b>d</b> Einstellungen/Sonstiges. Grün/Orange/Rot und der Schriftzug „RIEMER Tools“ bleiben. Ohne Eintrag gilt der globale Standard bzw. die RIEMER-Palette. Wird unabhängig von „Speichern“ gesichert.</p>
+      <div id="zl-ed"></div>
       </div>
     </div>
     <div class="dlg-foot"><span class="hint" id="lic-sum"></span><span class="sp"></span>
@@ -551,6 +576,17 @@
       </div>
       <div style="overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface-muted)"><iframe id="uip-frame" title="Vorschau Header" style="display:block;border:0;height:230px;background:#fff"></iframe></div>
       <p class="hint" style="margin-top:8px">Beispiel-Tool DEMO.ritl mit drei Tool-Knöpfen (Favoriten, Backup, Neu beginnen). Klicks im Header funktionieren (Hell/Dunkel, DE/EN); Anmelden/Abmelden ist in der Vorschau ohne Wirkung.</p>
+    </div>
+    <div class="dlg-foot"><span class="sp"></span><button type="button" class="b" data-close>Schließen</button></div>
+  </div>
+</dialog>
+<dialog id="zgdlg" class="dlg" aria-labelledby="zg-title">
+  <div class="frame">
+    <div class="dlg-head"><h2 id="zg-title">Bereichsfarben · globaler Standard</h2><button type="button" class="ib" data-close aria-label="Schließen" title="Schließen">✕</button></div>
+    <div class="dlg-body">
+      <p class="hint" style="margin-top:12px">Gilt für alle Lizenzen, die für das Tool keine eigenen Bereichsfarben haben. Eine Lizenz kann mit „Standard (RIEMER)“ ausdrücklich bei der RIEMER-Palette bleiben. Bedeutung der Bereiche, Zustandsfarben und Schriftzug bleiben fest.</p>
+      <div class="grid"><div><label for="zg-tool">Gilt für</label><select id="zg-tool"></select><span class="hint" id="zg-state" style="display:block;margin:4px 0 8px"></span></div></div>
+      <div id="zg-ed"></div>
     </div>
     <div class="dlg-foot"><span class="sp"></span><button type="button" class="b" data-close>Schließen</button></div>
   </div>
@@ -1235,7 +1271,7 @@
   /* ── Farbpalette je Lizenz (Corporate Design) ──
      Aus einer Hauptfarbe werden Hover, Akzentfarbe (Hell/Dunkel) und Tönung abgeleitet; Kontrast mind. 4,5:1.
      Gespeichert werden nur die Tokens; der Lizenzserver setzt sie beim Ausliefern als <style id="ritl-theme"> ein. */
-  var TH = { lic: null, themes: [], sugg: [] };
+  var TH = { lic: null, themes: [], defaults: [], sugg: [] };
   function hx2rgb(h) { h = h.replace("#", ""); return [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
   function rgb2hx(r) { return "#" + r.map(function (v) { return ("0" + Math.round(Math.max(0, Math.min(255, v))).toString(16)).slice(-2); }).join("").toUpperCase(); }
   function lum(h) { return hx2rgb(h).map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }).reduce(function (a, v, i) { return a + v * [0.2126, 0.7152, 0.0722][i]; }, 0); }
@@ -1318,10 +1354,10 @@
     var opts = [["*", "Alle Tools dieser Lizenz"]].concat(licTools(l).filter(function (t) { return l.tools.indexOf("*") >= 0 || l.tools.indexOf(t.id) >= 0; }).map(function (t) { return [t.id, t.name]; }));
     $("th-tool").innerHTML = opts.map(function (o) { return '<option value="' + esc(o[0]) + '">' + esc(o[1]) + "</option>"; }).join("");
     $("th-sugg").innerHTML = ""; $("th-file").value = ""; $("th-scale").value = ""; $("th-state").textContent = "lade …";
-    api("theme_get", { license_id: l.id }).then(function (r) { TH.themes = (r && r.themes) || []; thShow(); });
+    api("theme_get", { license_id: l.id }).then(function (r) { TH.themes = (r && r.themes) || []; TH.defaults = (r && r.defaults) || []; thShow(); zlShow(); });
   }
   function thShow() {
-    var tl = $("th-tool").value, t = TH.themes.filter(function (x) { return x.tool === tl; })[0], all = TH.themes.filter(function (x) { return x.tool === "*"; })[0];
+    var tl = $("th-tool").value, t = TH.themes.filter(function (x) { return x.tool === tl && x.brand; })[0], all = TH.themes.filter(function (x) { return x.tool === "*" && x.brand; })[0];
     var eff = t || all;
     $("th-state").innerHTML = t ? "eigene Farben aktiv · " + esc(t.brand) + " · " + fmtDT(t.updated_at) : all && tl !== "*" ? "übernimmt die Farben für alle Tools (" + esc(all.brand) + ")" : "RIEMER-Blau (Standard)";
     thSet(eff ? eff.brand : "#1F5FC2"); $("th-del").disabled = !t;
@@ -1357,6 +1393,177 @@
       if (!v) { toast("Keine Header-Version vorhanden."); return; }
       UIP.theme = t; uiPreview(v.id, v.version);
     });
+  });
+  /* ── Bereichsfarben je Lizenz/Tool und globaler Standard (A-104, Idee I-044, Regel S-28) ──
+     Vorlagen Gedeckt/Kräftig/aus Markenfarbe oder manuell; Dunkelmodus automatisch abgeleitet (überschreibbar).
+     Prüfung vor dem Speichern wie S-28: Text auf getönter Fläche ≥ 4,5:1 hell+dunkel, kein Rot, nicht wie --good/--warn,
+     vier Farbtöne unterscheidbar – sonst bleibt „Speichern“ gesperrt. Ausgeliefert vom Lizenzserver in <style id="ritl-theme">. */
+  var ZP = (function () {
+    var Z = ["a", "b", "c", "d"];
+    function hsl(h) { return rgb2hsl(hx2rgb(h)).map(function (v, i) { return i ? v : v * 360; }); }
+    function fromHsl(h, s, l) { return hsl2hx((((h % 360) + 360) % 360) / 360, s, l); }
+    function mix(a, p, b) { var x = hx2rgb(a), y = hx2rgb(b); return rgb2hx(x.map(function (v, i) { return v * p + y[i] * (1 - p); })); }
+    // Flächen wie in den Tools (MUSTER/RITL-UI); Zustandsfarben fest
+    var BASIS = {
+      light: { surface: "#FFFFFF", muted2: "#F4F5F7", ink: "#1B1F24", muted: "#5F6773", good: "#0F7B6C", warn: "#C2410C", red: "#C53030" },
+      dark: { surface: "#1B1F24", muted2: "#23272E", ink: "#F4F5F7", muted: "#9AA3AF", good: "#4FC7B5", warn: "#FB8A55", red: "#F87171" } };
+    var STANDARD = { light: { a: "#1F5FC2", b: "#2E7016", c: "#8A5800", d: "#6A3DC2" }, dark: { a: "#6EA2FF", b: "#8CCB63", c: "#E5AE45", d: "#B69CF6" } };
+    // kleinster Kontrast auf den getönten Flächen (S-28: Box 4 %, Kopf 8 %, Kachel 13 %): Titel/Wert in der Farbe, --muted und Text
+    function minKr(z, m) { var B = BASIS[m], panel = mix(z, 0.04, B.surface), head = mix(z, 0.08, B.muted2), kpi = mix(z, 0.13, B.surface);
+      return Math.min(contrast(z, panel), contrast(z, head), contrast(z, kpi), contrast(B.muted, kpi), contrast(B.muted, head), contrast(B.ink, kpi)); }
+    // Helligkeit (und notfalls Sättigung) verschieben, bis der Kontrast reicht: hell dunkler, dunkel heller
+    function fit(h, s, l0, m) { var best = null;
+      for (var f = 1; f > 0.3; f -= 0.15) { var l = l0, c = fromHsl(h, s * f, l), n = 0;
+        while (minKr(c, m) < 4.5 && n++ < 90) { l += m === "dark" ? 0.01 : -0.01; if (l <= 0.12 || l >= 0.95) break; c = fromHsl(h, s * f, l); }
+        if (minKr(c, m) >= 4.5) return c; if (!best) best = c; }
+      return best; }
+    function dunkel(hex) { var x = hsl(hex); return fit(x[0], Math.min(0.85, x[1]), Math.max(x[2], 0.62), "dark"); }
+    function hdist(a, b) { var d = Math.abs(a - b) % 360; return Math.min(d, 360 - d); }
+    function istRot(hex) { var x = hsl(hex); return x[1] > 0.35 && (x[0] <= 15 || x[0] >= 340); }
+    // Farbtöne, die nicht als Bereichsfarbe taugen: Rot (Fehler), Orange (--warn), Petrol (--good)
+    function frei(h) { h = ((h % 360) + 360) % 360; if (h >= 330 || h < 34) return h >= 330 ? 290 : 40; if (h > 160 && h < 186) return h < 173 ? 150 : 196; return h; }
+    function vorlage(name, brand) {
+      var L;
+      if (name === "gedeckt") L = { a: fromHsl(214, 0.42, 0.42), b: fromHsl(100, 0.35, 0.32), c: fromHsl(40, 0.55, 0.30), d: fromHsl(268, 0.30, 0.45) };
+      else if (name === "kraeftig") L = { a: fromHsl(218, 0.95, 0.42), b: fromHsl(110, 0.85, 0.27), c: fromHsl(38, 1, 0.29), d: fromHsl(275, 0.75, 0.48) };
+      else if (name === "marke") { var x = hsl(brand || "#1F5FC2"), s = Math.max(0.45, Math.min(0.75, x[1])), h0 = frei(x[0]), hs = [h0];
+        [95, 180, 265].forEach(function (o) { var h = frei(h0 + o), n = 0; while (hs.some(function (k) { return hdist(k, h) < 35; }) && n++ < 12) h = frei(h + 15); hs.push(h); });
+        L = {}; Z.forEach(function (z, i) { L[z] = fromHsl(hs[i], s, 0.45); }); }
+      else return { light: Object.assign({}, STANDARD.light), dark: Object.assign({}, STANDARD.dark) };
+      var out = { light: {}, dark: {} };
+      Z.forEach(function (z) { var x = hsl(L[z]); out.light[z] = fit(x[0], x[1], x[2], "light"); out.dark[z] = dunkel(out.light[z]); });
+      return out;
+    }
+    // Prüfung beim Speichern: Liste der Verstöße (leer = speicherbar)
+    function pruefe(p) {
+      var err = [];
+      ["light", "dark"].forEach(function (m) { var tag = m === "dark" ? "dunkel" : "hell", B = BASIS[m];
+        Z.forEach(function (z) { var c = p[m][z], Zn = "Zone " + z.toUpperCase() + " (" + tag + ")";
+          if (!/^#[0-9A-F]{6}$/i.test(c || "")) { err.push(Zn + ": Farbe fehlt (#RRGGBB)"); return; }
+          var x = hsl(c), k = minKr(c, m);
+          if (k < 4.5) err.push(Zn + ": Text auf getönter Fläche nur " + k.toFixed(2).replace(".", ",") + ":1 (mind. 4,5:1)");
+          if (istRot(c) || (x[1] > 0.35 && hdist(x[0], hsl(B.red)[0]) < 12)) err.push(Zn + ": Rot-Ton – Rot nur für Fehler und Löschen");
+          [["good", "Erfolg"], ["warn", "Warnung"]].forEach(function (st) { if (c.toUpperCase() === B[st[0]] || (x[1] > 0.3 && hdist(x[0], hsl(B[st[0]])[0]) < 10)) err.push(Zn + ": zu nah an --" + st[0] + " (" + st[1] + ")"); });
+          if (x[1] < 0.2) err.push(Zn + ": zu grau – als Bereichsfarbe nicht erkennbar");
+        });
+        for (var i = 0; i < 4; i++) for (var j = i + 1; j < 4; j++) { var a = p[m][Z[i]], b = p[m][Z[j]]; if (!/^#[0-9A-F]{6}$/i.test(a || "") || !/^#[0-9A-F]{6}$/i.test(b || "")) continue;
+          var d = hdist(hsl(a)[0], hsl(b)[0]); if (d < 25) err.push("Zonen " + Z[i].toUpperCase() + " und " + Z[j].toUpperCase() + " (" + tag + "): Farbtöne zu ähnlich (" + Math.round(d) + "°, mind. 25°)"); }
+      });
+      return err;
+    }
+    return { Z: Z, BASIS: BASIS, STANDARD: STANDARD, vorlage: vorlage, dunkel: dunkel, pruefe: pruefe, mix: mix };
+  })();
+  var ZN_MODES = [["standard", "Standard (RIEMER)"], ["gedeckt", "Gedeckt"], ["kraeftig", "Kräftig"], ["marke", "Aus Markenfarbe"], ["manuell", "Manuell"]];
+  var ZN_NAME = { standard: "Standard (RIEMER)", gedeckt: "Gedeckt", kraeftig: "Kräftig", marke: "aus Markenfarbe", manuell: "Manuell" };
+  var ZN_BED = { a: "Übersicht/Start", b: "Arbeiten/Eingabe", c: "Planung/Auswertung", d: "Einstellungen/Sonstiges" };
+  // Editor: root = Container, cfg = { pre, scope() → {license_id, tool}, brand() → Markenfarbe, saved() nach Speichern/Löschen }
+  function znEditor(root, cfg) {
+    var P = cfg.pre, st = { mode: "standard", light: {}, dark: {}, auto: true, has: false };
+    root.innerHTML = '<div class="zn-modes" role="group" aria-label="Bereichsfarben">' + ZN_MODES.map(function (m) { return '<button type="button" class="b" data-zm="' + m[0] + '" aria-pressed="false">' + m[1] + "</button>"; }).join("") + "</div>" +
+      '<div class="zn-chk" id="' + P + '-brandrow"><label for="' + P + '-brand" style="margin:0">Markenfarbe</label><input type="color" id="' + P + '-brandpick" style="width:38px;height:32px;padding:2px" aria-label="Markenfarbe wählen"><input id="' + P + '-brand" class="mono" maxlength="7" style="width:96px"></div>' +
+      '<div class="wrap"><table class="zn-tab"><thead><tr><th>Zone</th><th>Bedeutung</th><th>Hell</th><th>Dunkel</th></tr></thead><tbody>' + ZP.Z.map(function (z) {
+        return "<tr><td><b>" + z.toUpperCase() + "</b></td><td>" + ZN_BED[z] + "</td>" + ["light", "dark"].map(function (m) {
+          return '<td><span class="cp"><input type="color" data-zc="' + m + z + '" aria-label="Zone ' + z.toUpperCase() + " " + (m === "dark" ? "dunkel" : "hell") + ' wählen"><input class="mono" data-zx="' + m + z + '" maxlength="7" aria-label="Zone ' + z.toUpperCase() + " " + (m === "dark" ? "dunkel" : "hell") + ' (Hex)"></span></td>'; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>" +
+      '<label class="zn-chk"><input type="checkbox" id="' + P + '-auto" checked> Dunkelmodus automatisch ableiten (aufgehellt)</label>' +
+      '<div class="zn-err" id="' + P + '-err" role="alert"></div><div id="' + P + '-ok"></div><div class="zn-prev" id="' + P + '-prev"></div>' +
+      '<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><span class="sp"></span><button type="button" class="b dan" id="' + P + '-del">Eintrag entfernen</button><button type="button" class="b pri zn-save" id="' + P + '-save">Bereichsfarben speichern</button></div>';
+    var q = function (s) { return root.querySelector(s); }, hexOk = function (v) { v = String(v || "").trim(); if (v && v[0] !== "#") v = "#" + v; return /^#[0-9a-fA-F]{6}$/.test(v) ? v.toUpperCase() : null; };
+    function fill() {
+      [].forEach.call(root.querySelectorAll("[data-zm]"), function (b) { b.setAttribute("aria-pressed", String(b.dataset.zm === st.mode)); });
+      q("#" + P + "-brandrow").classList.toggle("hide", st.mode !== "marke");
+      ZP.Z.forEach(function (z) { ["light", "dark"].forEach(function (m) { var v = st[m][z] || "", x = q('[data-zx="' + m + z + '"]'), c = q('[data-zc="' + m + z + '"]');
+        if (document.activeElement !== x) x.value = v; if (v) c.value = v.toLowerCase();
+        x.disabled = c.disabled = st.mode === "standard" || (m === "dark" && st.auto); }); });
+      q("#" + P + "-auto").checked = st.auto; q("#" + P + "-auto").disabled = st.mode === "standard";
+      check();
+    }
+    function check() {
+      var err = st.mode === "standard" ? [] : ZP.pruefe(st);
+      q("#" + P + "-err").innerHTML = err.length ? "<b>Speichern gesperrt – bitte anpassen:</b><ul>" + err.map(function (e) { return "<li>" + esc(e) + "</li>"; }).join("") + "</ul>" : "";
+      q("#" + P + "-ok").innerHTML = err.length ? "" : '<div class="zn-ok">✓ Kontrast ≥ 4,5:1 hell und dunkel · kein Rot · nicht wie Erfolg/Warnung · vier Farbtöne unterscheidbar</div>';
+      q("#" + P + "-save").disabled = !!err.length || !cfg.scope();
+      q("#" + P + "-del").disabled = !st.has;
+      preview();
+    }
+    function preview() {
+      q("#" + P + "-prev").innerHTML = ["light", "dark"].map(function (m) { var B = ZP.BASIS[m];
+        var box = ZP.Z.map(function (z, i) { var c = st[m][z] || "#888888";
+          return '<div class="pn" style="background:' + ZP.mix(c, 0.04, B.surface) + ";border-color:" + ZP.mix(c, 0.45, B.surface) + '"><h4 style="background:' + ZP.mix(c, 0.08, B.muted2) + ";color:" + c + '"><i>0' + (i + 1) + "</i>" + ZN_BED[z] + '</h4><p style="color:' + B.ink + '">Text in der Box <span style="color:' + B.muted + '">· Hinweis</span></p></div>'; }).join("");
+        var kp = ZP.Z.map(function (z, i) { var c = st[m][z] || "#888888";
+          return '<div style="background:' + ZP.mix(c, 0.13, B.surface) + ";border-color:" + ZP.mix(c, 0.45, B.surface) + ";color:" + B.muted + '">Kennzahl ' + z.toUpperCase() + '<b style="color:' + c + '">' + [12, 48, 7, 3][i] + "</b></div>"; }).join("");
+        return '<div class="zn-pv" style="background:' + B.surface + ";color:" + B.ink + ";border-color:" + (m === "dark" ? "#323843" : "#E3E6EB") + '"><div class="zt" style="color:' + B.muted + '">Vorschau ' + (m === "dark" ? "dunkel" : "hell") + '</div><div class="bx">' + box + '</div><div class="kp">' + kp + "</div></div>"; }).join("");
+    }
+    function setMode(m) {
+      st.mode = m;
+      if (m !== "manuell") { var v = ZP.vorlage(m, hexOk(q("#" + P + "-brand").value) || cfg.brand()); st.light = v.light; st.dark = v.dark; st.auto = true; }
+      fill();
+    }
+    root.addEventListener("click", function (e) { var b = e.target.closest("[data-zm]"); if (b) setMode(b.dataset.zm); });
+    root.addEventListener("input", function (e) {
+      var t = e.target, k = t.dataset.zx || t.dataset.zc;
+      if (t.id === P + "-brand" || t.id === P + "-brandpick") { var bh = hexOk(t.value); if (!bh) return; q("#" + P + "-brand").value = bh; q("#" + P + "-brandpick").value = bh.toLowerCase(); if (st.mode === "marke") setMode("marke"); return; }
+      if (!k) return; var m = k.slice(0, -1), z = k.slice(-1), v = hexOk(t.value);
+      if (t.dataset.zx && !v) { st[m][z] = ""; check(); return; }
+      st[m][z] = v; if (st.mode !== "manuell") st.mode = "manuell";
+      if (m === "light" && st.auto) st.dark[z] = ZP.dunkel(v);
+      fill();
+    });
+    root.addEventListener("change", function (e) {
+      if (e.target.id !== P + "-auto") return; st.auto = e.target.checked; st.mode = "manuell";
+      if (st.auto) ZP.Z.forEach(function (z) { if (st.light[z]) st.dark[z] = ZP.dunkel(st.light[z]); });
+      fill();
+    });
+    q("#" + P + "-save").addEventListener("click", function () {
+      var sc = cfg.scope(); if (!sc || ZP.pruefe(st).length && st.mode !== "standard") return;
+      var zones = { preset: st.mode, light: {}, dark: {} };
+      ZP.Z.forEach(function (z) { zones.light["--zone-" + z] = st.light[z]; zones.dark["--zone-" + z] = st.dark[z]; });
+      if (st.mode === "standard") zones = { preset: "standard" };
+      api("theme_set", Object.assign({ zones: zones }, sc)).then(function (r) { if (r.ok) { toast("Bereichsfarben gespeichert ✓ – gelten ab dem nächsten Öffnen der Tools"); cfg.saved(); } });
+    });
+    q("#" + P + "-del").addEventListener("click", function () {
+      var sc = cfg.scope(); if (!sc || !confirm("Eigene Bereichsfarben für diese Auswahl entfernen? Danach gilt die übergeordnete Einstellung.")) return;
+      api("theme_delete", Object.assign({ part: "zones" }, sc)).then(function (r) { if (r.ok) { toast("Bereichsfarben entfernt ✓"); cfg.saved(); } });
+    });
+    return {
+      // zones = gespeicherter Eintrag (oder geerbter), has = Eintrag genau für diese Auswahl
+      load: function (zones, has) {
+        var p = zones && zones.preset || "standard";
+        st.has = !!has; st.mode = p; st.auto = true;
+        var q2 = q("#" + P + "-brand"), bh = cfg.brand(); q2.value = bh; q("#" + P + "-brandpick").value = bh.toLowerCase();
+        if (p === "standard" || !zones.light) { var v = ZP.vorlage("standard"); st.light = v.light; st.dark = v.dark; }
+        else { st.light = {}; st.dark = {}; ZP.Z.forEach(function (z) { st.light[z] = zones.light["--zone-" + z]; st.dark[z] = zones.dark["--zone-" + z]; });
+          st.auto = ZP.Z.every(function (z) { return st.dark[z] === ZP.dunkel(st.light[z]); }); }
+        fill();
+      }
+    };
+  }
+  // wirksamer Eintrag wie am Lizenzserver: Lizenz+Tool → Lizenz+* → Standard+Tool → Standard+*
+  function znResolve(themes, defaults, tool) {
+    var f = function (list, t) { return (list || []).filter(function (x) { return x.tool === t && x.zones; })[0]; };
+    var c = [[f(themes, tool), "eigene Bereichsfarben"], [tool !== "*" && f(themes, "*"), "übernimmt „Alle Tools dieser Lizenz“"],
+             [f(defaults, tool), "übernimmt den globalen Standard für dieses Tool"], [tool !== "*" && f(defaults, "*"), "übernimmt den globalen Standard"]];
+    for (var i = 0; i < c.length; i++) if (c[i][0]) return { e: c[i][0], why: c[i][1], own: i === 0 && !!themes };
+    return null;
+  }
+  function znState(r) { return r ? esc(r.why) + " · " + esc(ZN_NAME[r.e.zones.preset] || r.e.zones.preset) + (r.e.updated_at ? " · " + fmtDT(r.e.updated_at) : "") : "RIEMER-Palette (Standard)"; }
+  var ZL = znEditor($("zl-ed"), { pre: "zl", scope: function () { return TH.lic ? { license_id: TH.lic.id, tool: $("th-tool").value } : null; },
+    brand: function () { return thHex() || "#1F5FC2"; }, saved: function () { thLoad(TH.lic); } });
+  function zlShow() { var tl = $("th-tool").value, r = znResolve(TH.themes, TH.defaults, tl);
+    $("zl-state").innerHTML = znState(r); ZL.load(r && r.e.zones, !!(r && r.own)); }
+  $("th-tool").addEventListener("change", zlShow);
+  var ZG = { defaults: [] };
+  var ZGE = znEditor($("zg-ed"), { pre: "zg", scope: function () { return { license_id: "", tool: $("zg-tool").value }; },
+    brand: function () { return "#1F5FC2"; }, saved: function () { zgLoad(); } });
+  function zgShow() { var tl = $("zg-tool").value, r = znResolve(null, ZG.defaults, tl);
+    if (r) r = { e: r.e, why: r.e.tool !== tl ? "übernimmt „Alle Tools“" : tl === "*" ? "globaler Standard" : "eigener Standard für dieses Tool" };
+    $("zg-state").innerHTML = r ? znState(r) : "RIEMER-Palette (kein globaler Standard)";
+    ZGE.load(r && r.e.zones, !!(r && r.e.tool === tl)); }
+  function zgLoad() { $("zg-state").textContent = "lade …"; api("theme_get", {}).then(function (r) { ZG.defaults = (r && r.defaults) || []; zgShow(); }); }
+  $("zg-tool").addEventListener("change", zgShow);
+  $("zg-open").addEventListener("click", function () {
+    var opts = [["*", "Alle Tools"]].concat((state.tools || []).map(function (t) { return [t.id, t.name]; }));
+    $("zg-tool").innerHTML = opts.map(function (o) { return '<option value="' + esc(o[0]) + '">' + esc(o[1]) + "</option>"; }).join("");
+    $("zgdlg").showModal(); zgLoad();
   });
   /* ── Offline-Version (Idee MUSTER-06): eine HTML-Datei ohne Lizenzprüfung und ohne Server-Backup ──
      Eingebaut werden: window.RITL (offline, Kunde, erstellt, gültig bis), aktueller Header RITL-UI (Stabil), Lizenzfarben,
@@ -1407,7 +1614,10 @@
         if (bv) { var bg = await api("bk_get", { id: bv.id }); if (bg.ok) html = html.slice(0, ba) + bg.block + html.slice(be + 18); } }
       offStatus("Farben …");
       var lid = $("off-lic").value, css = "";
-      if (lid) { var tg = await api("theme_get", { license_id: lid }); var th = tg.ok && (tg.themes.filter(function (x) { return x.tool === v.tool; })[0] || tg.themes.filter(function (x) { return x.tool === "*"; })[0]);
+      // A-104: wirksame Farben (Akzent + Bereichsfarben, inkl. globalem Standard) liefert der Server als fertiges CSS
+      var tg = await api("theme_get", { license_id: lid || "", css_tool: v.tool });
+      if (tg.ok && typeof tg.css === "string") css = tg.css;
+      else if (lid) { var th = tg.ok && (tg.themes.filter(function (x) { return x.tool === v.tool && x.brand; })[0] || tg.themes.filter(function (x) { return x.tool === "*" && x.brand; })[0]);
         if (th) { var tk = th.tokens, ok = function (o) { return Object.keys(o || {}).filter(function (k) { return /^--[a-z-]+$/.test(k) && /^#[0-9A-Fa-f]{6}$/.test(o[k]); }).map(function (k) { return k + ":" + o[k]; }).join(";"); };
           css = '<style id="ritl-theme">:root{' + ok(tk.light) + '}[data-theme="dark"]{' + ok(tk.dark) + "}</style>"; } }
       offStatus("Übersetzungen …");
