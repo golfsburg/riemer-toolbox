@@ -3,6 +3,22 @@
 Medikamenten-Plan: Tages- und Wochenübersicht, wann welches Medikament eingenommen wird – zum Abhaken · #ritl_med
 Neueste Version oben.
 
+## V1.0.1 · 01.12.2026 · DEV
+**Neu**
+- **MEDPLAN.ritl:** eigenes Ribbon für die Pläne – Übersicht des gewählten Plans (Medikament, Stärke, ab/bis, Morgen – Mittag – Abend, Tablettenzahl je Tag) und Bearbeiten: Medikamente, Stärke, Änderungen ab Datum oder ab einem Ereignis (z. B. „Ket-Start“), Ende, aktiv/inaktiv. Weitere Pläne neu anlegen oder kopieren; aktive Pläne erscheinen in TAG, WOCHE und MEDDASHBOARD.
+- **MEDDASHBOARD.ritl:** Woche, Monat oder Jahr mit Einnahmetreue, Eingenommen, Versäumt, Tabletten, Verlauf als Diagramm, Tabellen je Medikament und je Zeitpunkt.
+- **Export (ritl-export):** Gesamt-Export im Header sowie XLSX/PPTX-Knöpfe an Plan-Übersicht, Verlauf, Je Medikament und Je Zeitpunkt.
+- Datumsauswahl: Klick auf das angezeigte Datum (TAG, WOCHE, MEDDASHBOARD) öffnet den Kalender.
+- Offene Ereignisse (z. B. Ket-Start) lassen sich direkt in TAG mit Datum festlegen.
+
+**Geändert**
+- Plan und Ket-Start stehen nicht mehr in der Anleitung („?“), sondern in MEDPLAN; die Anleitung erklärt nur noch die Bedienung.
+- Kalender-Knopf „Ket-Start“ im Header entfällt (Ereignis in TAG bzw. MEDPLAN festlegen); neuer Header-Knopf Export.
+- Backup enthält jetzt alle Pläne; Häkchen und Ket-Start aus V1.0 werden übernommen.
+
+**Behoben**
+- Beim Weiterblättern unter TAG springen die Pfeile nicht mehr – das Datum hat eine feste Breite.
+
 ## V1.0 · 01.12.2026 · DEV
 **Neu**
 - Erste Version als RIEMER Tool (aus dem Einzel-HTML vom selben Tag übernommen).
