@@ -9,6 +9,9 @@ Neueste Version oben.
 - **Tageskopie verschlüsselt:** Die Kopie des Tages in IndexedDB (`riemer-lizenz-cache`, bei MSX `riemer_lizenz`) liegt nur noch verschlüsselt im Gerät – AES-GCM 256 über WebCrypto. Der Schlüssel wird bei jedem Öffnen aus Lizenzschlüssel + Geräte-Kennung + Tool abgeleitet (HKDF) und nie gespeichert; ohne beides ist die Kopie wertlos. Statt des Lizenzschlüssels steht nur noch ein Prüfwert (SHA-256) in der Kopie.
 - **Startsperre vorbereitet:** Jeder Abruf sendet eine Einmal-Kennung (`gate`) und die Loader-Version (`loader: "1.2"`) mit. Sobald der Lizenzserver sie nutzt, startet eine gespeicherte Kopie des Tools ohne Loader nicht mehr („Bitte über die RIEMER Toolbox öffnen“). Die Kennung liegt verschlüsselt mit in der Tageskopie – offline am selben Tag startet das Tool weiter.
 
+- **Lizenzserver (`license-check` v18, gehört dazu):** Jede Auslieferung trägt ein unsichtbares **Wasserzeichen** (Lizenz-ID, Zeitpunkt, Geräte-Prüfwert; verschlüsselt, dreifach eingebettet, ohne Einfluss auf das Tool). Mit der Einmal-Kennung des Loaders baut der Server die **Startsperre** ganz am Anfang von `<head>` ein. Tools, die sich selbst als HTML-Datei speichern (z. B. JFC „Mit Daten speichern“), bekommen keine Sperre. Abrufe ohne Kennung (ältere Loader, andere Seiten) bleiben unverändert.
+- **Lizenz-Admin › Protokoll › „🔍 Kopie zuordnen“:** Weitergegebene Datei wählen oder einfügen → der Server liest das Wasserzeichen (Admin-Funktion v18, Aktion `wm_lookup`) und zeigt Kunde, E-Mail, Schlüssel-Hinweis, Abrufzeit, Gerät und Tool-Version.
+
 **Geändert**
 - Unverschlüsselte Tageskopien älterer Loader (≤ 1.1) werden beim nächsten Öffnen gelöscht und durch eine verschlüsselte ersetzt.
 - Browser ohne WebCrypto (sehr alt, unsichere Verbindung) legen keine Tageskopie mehr an – dort wird bei jedem Öffnen geprüft.
