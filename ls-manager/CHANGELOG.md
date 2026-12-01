@@ -4,6 +4,15 @@ Lieferscheine automatisch auslesen und je Lieferant im eigenen Archivordner able
 Tool-ID `ls-manager` · Download-Datei `RIEMER-Tools_LS-Manager_V#.#.html`
 Neueste Version oben. Versionen ≤ V1.0 nachträglich rekonstruiert (Repo-Historie golfsburg/riemer-toolbox, `tool_versions`).
 
+## V1.7.7 · 01.12.2026 · DEV
+**Neu**
+- **Export (Regel S-27, Rollout R-23):** Header-Knopf „Export“ und Knopf „Tabelle XLSX/PPTX“ am Panel „Dokumente & Archiv“. Tabellen: Lieferscheine (alle Felder, Betrag als Zahl, Datum als Datum), Summe je Lieferant, Summe je Monat – jeweils XLSX und PPTX, einzeln oder gesamt mit Auswahl (ritl-export 1.0.1, JSZip 3.10.1). Die Auswahl wird im Backup (Einstellungen, `exportAuswahl`) mitgesichert. „Übersicht als CSV“ bleibt unverändert.
+
+**Geändert**
+- **Dialoge (Regel S-25, Rollout R-21):** Enter = Hauptknopf, Esc = Abbrechen in Einstellungen und Anleitung (zentraler Handler); Einstellungen: Feld mit Fokus beim Öffnen, Strg+Enter speichert, Enter im Textfeld = Zeilenumbruch.
+- **Ribbons (Regel S-26, Rollout R-22):** keine Änderung nötig – LS hat nur eine Ansicht ohne Reiterleiste oder Ribbon.
+- **Bereichsfarben (Regel S-28, Rollout R-24):** Zone a (Blau): Übersicht/Start – 01 Dokumente & Archiv · Zone b (Laubgrün): Arbeiten/Eingabe – 02 Prüfen & archivieren · Zonen c und d (Bernstein, Violett) werden in LS nicht verwendet.
+
 ## V1.7.6 · 25.11.2026 · DEV
 **Geändert**
 - **Tool-Typ „Datenbank“ (Regel S-23, Rollout R-19):** Das Tool ist als Typ Datenbank gekennzeichnet – Daten bleiben wie bisher im Tool, keine Projektdateien.
