@@ -4,6 +4,14 @@ Lieferscheine automatisch auslesen und je Lieferant im eigenen Archivordner able
 Tool-ID `ls-manager` · Download-Datei `RIEMER-Tools_LS-Manager_V#.#.html`
 Neueste Version oben. Versionen ≤ V1.0 nachträglich rekonstruiert (Repo-Historie golfsburg/riemer-toolbox, `tool_versions`).
 
+## V1.7.8 · 01.12.2026 · DEV
+**Neu**
+- **Gesamt-Export:** Die bisherigen Exporte „Übersicht als CSV“ und „Daten als JSON“ stehen jetzt auch im Export-Dialog (als eigene Einträge). Die alten Knöpfe bleiben.
+
+**Geändert**
+- Die Tabellen „Summe je Lieferant“ und „Summe je Monat“ gibt es bewusst nur im Export-Dialog (kein eigener Knopf am Panel; dieser gilt für „Lieferscheine“).
+- Unbenutztes CSS für Kennzahl-Kacheln entfernt (LS hat keine).
+
 ## V1.7.7 · 01.12.2026 · DEV
 **Neu**
 - **Export (Regel S-27, Rollout R-23):** Header-Knopf „Export“ und Knopf „Tabelle XLSX/PPTX“ am Panel „Dokumente & Archiv“. Tabellen: Lieferscheine (alle Felder, Betrag als Zahl, Datum als Datum), Summe je Lieferant, Summe je Monat – jeweils XLSX und PPTX, einzeln oder gesamt mit Auswahl (ritl-export 1.0.1, JSZip 3.10.1). Die Auswahl wird im Backup (Einstellungen, `exportAuswahl`) mitgesichert. „Übersicht als CSV“ bleibt unverändert.
