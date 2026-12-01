@@ -3,6 +3,15 @@
 Projektmanagement: Projekt-Portfolio mit Gewerken, Anwendungen und Businesses (Lead › Spezifikation Opportunity › Spezifikation › Opportunity), Umsatzplan, Dashboard und Zeitplan · #ritl_pm
 Neueste Version oben. Versionen ≤ V1.1 nachträglich rekonstruiert (Projektmanager V1.x, selbstspeichernde HTML-Datei).
 
+## V3.2.1 · 01.12.2026 · DEV
+**Geändert**
+- **Sicherung der bisherigen Daten per Knopf:** Beim ersten Start erscheint der Hinweis „Sicherung deiner bisherigen Daten“ mit **Sicherung herunterladen** – ein Download ohne Klick konnte vom Browser gesperrt werden (Chrome „mehrere Downloads“, Safari). „Später“ fragt beim nächsten Start wieder, bis die Sicherung heruntergeladen ist.
+
+**Behoben**
+- **Alte Backups mit Projekten** (`Backup_PM-ritl.json` bis V3.1 aus Datei, Ordner oder zentral, auch Portfolio-Backups V1.x): Statt still nur die Einstellungen zu übernehmen, bietet PM.ritl an, den Stand als **neue Projektdatei** zu übernehmen und zu speichern (mit Anhängen). Die geöffnete Datei bleibt unverändert.
+- Ein bisheriger Bestand mit nur dem Beispielprojekt, aber eigenen Meldefristen, Standard-Sets, Projekttypen oder Firmen gilt nicht mehr als leer – er wird ebenfalls gesichert bzw. zur Übernahme angeboten.
+- Die automatische Sicherung beim ersten Start aus V3.2.0 entfällt (siehe oben).
+
 ## V3.2.0 · 01.12.2026 · DEV
 **Neu**
 - **Portfolio als Datei (Tool-Typ „Dokument“, Regel S-23/S-24, Rollout R-19, Idee I-043):** Ein Portfolio ist jetzt eine Datei `<Name>.pm.ritl` – **Neu · Öffnen … · Speichern · Speichern unter …** oben im Kopf, Startbildschirm mit „Zuletzt geöffnet“ (Baustein ritl-doc 1.2, RITL-UI 1.7). Die Datei enthält alle Projekte, Einträge, Umsatzpläne, Firmen, Logbuch, Meldefristen, Standard-Sets, Projekttypen, die Einstellungen des Portfolios (Filter, Ebenen, Zeitplan, Favoriten, LINK, Import-Zuordnungen, Export-Auswahlen) und alle **Anhänge** (eingebettet, Hinweis ab 200 MB). Mehrere Portfolios lassen sich getrennt führen, weitergeben und im OneDrive-/SharePoint-Ordner ablegen.
