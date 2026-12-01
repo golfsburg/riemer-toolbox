@@ -3,6 +3,23 @@
 Projektmanagement: Projekt-Portfolio mit Gewerken, Anwendungen und Businesses (Lead › Spezifikation Opportunity › Spezifikation › Opportunity), Umsatzplan, Dashboard und Zeitplan · #ritl_pm
 Neueste Version oben. Versionen ≤ V1.1 nachträglich rekonstruiert (Projektmanager V1.x, selbstspeichernde HTML-Datei).
 
+## V3.2.0 · 01.12.2026 · DEV
+**Neu**
+- **Portfolio als Datei (Tool-Typ „Dokument“, Regel S-23/S-24, Rollout R-19, Idee I-043):** Ein Portfolio ist jetzt eine Datei `<Name>.pm.ritl` – **Neu · Öffnen … · Speichern · Speichern unter …** oben im Kopf, Startbildschirm mit „Zuletzt geöffnet“ (Baustein ritl-doc 1.2, RITL-UI 1.7). Die Datei enthält alle Projekte, Einträge, Umsatzpläne, Firmen, Logbuch, Meldefristen, Standard-Sets, Projekttypen, die Einstellungen des Portfolios (Filter, Ebenen, Zeitplan, Favoriten, LINK, Import-Zuordnungen, Export-Auswahlen) und alle **Anhänge** (eingebettet, Hinweis ab 200 MB). Mehrere Portfolios lassen sich getrennt führen, weitergeben und im OneDrive-/SharePoint-Ordner ablegen.
+- Nicht gespeicherte Änderungen hält ein **Zwischenspeicher** im Browser (beim nächsten Start „wiederherstellen?“); „•“ im Titel und Warnung beim Schließen, solange nicht gespeichert ist.
+- **Firmen & Ansprechpartner** (DATA › 07): Firmenverzeichnis der Projektdatei mit Ansprechpartnern (Name, Rolle, E-Mail, Telefon), Account-Nr., Ort und Notiz. Firmen aus den Einträgen (Accountname) erscheinen automatisch und lassen sich mit ✎ übernehmen.
+- **Firmen exportieren** (eine, mehrere oder alle, inkl. Ansprechpartner) als `<Firma>.pm-firma.ritl`, JSON oder Excel (eine Zeile je Ansprechpartner) und **Firmen importieren** in eine andere Projektdatei – mit Vorschau **neu · vorhanden → zusammenführen · Konflikt** (Abgleich über Firmen-ID, Name und Account-Nr.; je Firma Übernehmen/Zusammenführen/Ersetzen/Überspringen). Projekte und Einträge bleiben unberührt. Import auch aus Excel oder einer ganzen `.pm.ritl` (nur deren Firmen).
+- Tabelle „Firmen & Ansprechpartner“ im Export (XLSX/PPTX, S-27).
+
+**Geändert**
+- **Übernahme der bisherigen Daten:** Beim ersten Start von V3.2 wird der bisherige Bestand im Browser **automatisch als Datei gesichert** („PM Sicherung V3.1 <Datum>.pm.ritl“ im Download-Ordner), danach fragt PM.ritl, ob er als Projektdatei „PM – übernommen.pm.ritl“ gespeichert und geöffnet werden soll. Die Daten bis V3.1 bleiben **unverändert** im Browser (IndexedDB `pm_db`/`pm_files`) – jederzeit erneut sichern bzw. übernehmen über DATA › Bestand oder im Fenster Backup.
+- **Backup** sichert nur noch die Einstellungen des Geräts (Modul, auf/zu, Name im Logbuch) und „Zuletzt geöffnet“ – **kein Daten-Abgleich der Projekte mehr über den Server**; Projekte liegen nur in der Datei (lokal bzw. im Ordner, nie am Server).
+- LINK: Die Brücke zu STAKE.ritl kommt aus der geöffneten Datei (nach dem Öffnen und nach jeder Änderung); beim Start ohne geöffnete Datei bleibt die letzte Brücke stehen.
+- „Alle Daten löschen“ leert die geöffnete Projektdatei (wirksam erst mit Speichern).
+
+**Behoben**
+- Logbuch und Meldefristen werden beim Öffnen vollständig geladen. Bis V3.1.30 erschienen sie nach dem Neuladen leer bzw. mit 12 Wochen (die Daten lagen aber im Browser) – ein neuer Logbuch-Eintrag konnte die älteren dann überschreiben.
+
 ## V3.1.30 · 30.11.2026 · DEV
 **Behoben**
 - **Export:** Spalten wie „PLZ“, „Projektnr.“, „Telefon“ oder „Kennung“ bleiben Text (keine Zahl mehr); „007“ im Eingabefeld bleibt „007“; „3 M“ (Monate) wird nicht mehr zu 3.000.000 €, k/M gelten nur mit €.
