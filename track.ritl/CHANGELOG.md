@@ -3,6 +3,10 @@
 GPS-Tracks (GPX) lokal im Browser in 2D und 3D darstellen, analysieren, bearbeiten und animieren · #ritl_track
 Neueste Version oben. Versionen ≤ V1.9 in Google AI Studio entwickelt und nachträglich zusammengefasst (keine Einzelstände erhalten).
 
+## V3.3.38 · 01.12.2026 · DEV
+**Behoben**
+- **Lizenzfarben für die Bereiche (S-28, I-044):** Die Bereichsfarben der Lizenz kamen in TRACK.ritl nicht an – die Standardfarben standen später im Dokument und überschrieben sie. Die Standardwerte stehen jetzt vorne im `<head>`, die Palette der Lizenz greift danach in Hell und Dunkel. Außerdem steht im Programmcode kein `</head>` mehr als Text, an dem die Lizenzfarben hängen blieben. Sonst ändert sich nichts.
+
 ## V3.3.37 · 28.11.2026 · DEV
 **Behoben**
 - Die Kennzahl-Kacheln der Übersicht (Höhenmeter, Tempo & Puls, Strecke) nutzen jetzt durchgehend die Farbe ihrer Zone (Blau) statt eigener Grün-/Orange-Werte.
