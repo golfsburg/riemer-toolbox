@@ -1,31 +1,36 @@
 <!DOCTYPE html>
 <!--
-  SPDX-License-Identifier: MIT
-  Tool:      TOOLNAME
-  Teil der:  RIEMER Toolbox – https://github.com/golfsburg/riemer-toolbox
-  Copyright (c) 2026 Peter Riemer – toolbox@riemer.co
-  Lizenz:    siehe LICENSE in diesem Ordner
+  SPDX-License-Identifier: LicenseRef-Proprietary
+  TOOLNAME.ritl – RIEMER Toolbox (#ritl_toolname)
+  Loader-Seite (Vorlage): Der Tool-Code liegt NICHT hier, sondern wird nach der Lizenzprüfung vom Server geladen.
+  Copyright (c) 2026 Peter Riemer – Alle Rechte vorbehalten.
+
+  Neuer Loader-Ordner: Ordner kopieren, TOOLNAME/tool-id ersetzen, dann
+    node scripts/app_icons.mjs <tool-id>      (apple-touch-icon.png, icon-512.png)
+    node scripts/app_manifest.mjs <tool-id>   (manifest.webmanifest, icon-192.png, icon-maskable-512.png)
+  im privaten Repo ausführen. Home-Bildschirm-App: Regel S-29 (STANDARDS.md).
 -->
 <html lang="de">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="author" content="Peter Riemer">
-  <meta name="license" content="MIT">
-  <title>TOOLNAME – RIEMER Toolbox</title>
-  <style>
-    body { font-family: system-ui, sans-serif; margin: 0; padding: 2rem; }
-    footer { margin-top: 3rem; font-size: .8rem; color: #777; }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="TOOLNAME.ritl">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1B1F24" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <!-- S-29: kein Weißblitz – Hintergrund vor dem Loader passend zu Hell/Dunkel -->
+  <style>html{background:#FFFFFF}@media(prefers-color-scheme:dark){html{background:#1B1F24}}html[data-theme="light"]{background:#FFFFFF}html[data-theme="dark"]{background:#1B1F24}</style>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='4' y='4' width='40' height='40' rx='10' fill='%231F5FC2'/%3E%3C/svg%3E">
+  <title>TOOLNAME.ritl – RIEMER Toolbox</title>
 </head>
 <body>
-  <h1>TOOLNAME</h1>
-  <p>Hier kommt das Tool hin.</p>
-
-  <footer>
-    © 2026 Peter Riemer · <a href="mailto:toolbox@riemer.co">toolbox@riemer.co</a> ·
-    Lizenz: <a href="LICENSE">MIT</a> ·
-    <a href="../">RIEMER Toolbox</a>
-  </footer>
+  <noscript>Bitte JavaScript aktivieren.</noscript>
+  <script src="../lizenz/loader.js" data-tool="toolname-ritl" data-name="TOOLNAME.ritl"></script>
 </body>
 </html>
