@@ -4,6 +4,10 @@
 Start: index.html im Browser öffnen (Chrome/Edge/Firefox) oder auf GitHub Pages ablegen.
 Ein neues Projekt startet mit einer leeren Zeichnung (ab V5.9.9 ohne Beispielzeichnung).
 
+## V5.11 · 02.12.2026 · BETA
+**Geändert**
+- Freigabe-Fassung, entspricht V5.10.3 (DEV) – nur umbenannt, Inhalt unverändert.
+
 ## V5.10.6 · 02.12.2026 · DEV
 **Neu**
 - **Decke und Wand aus Bildern:** Beim Laden eines Schnitts als Bild (PNG/JPG …) werden schraffierte bzw. strukturierte Flächen (z. B. Beton) als Fläche erkannt – liegend als **Decke**, stehend als **Wand**, auch ohne Kalibrieren. Der Hinweis „Keine Decke und keine Wand erkannt“ entfällt damit bei solchen Schnitten.
