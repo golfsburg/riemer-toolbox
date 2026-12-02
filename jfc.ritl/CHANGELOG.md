@@ -3,6 +3,10 @@
 Engineering Navigator: Kundenvergleich, Besuchspriorisierung und Gebiets-Review aus JFC-Reports · #ritl_jfc
 Neueste Version oben. Versionen ≤ V3.6 als „JFC Engineering Navigator“.
 
+## V4.1 · 02.12.2026 · BETA
+**Geändert**
+- Freigabe-Fassung, entspricht V4.0.10 (DEV) – nur umbenannt, Inhalt unverändert.
+
 ## V4.0.19 · 28.11.2026 · DEV
 **Neu**
 - **Export XLSX/PPTX für jede Tabelle und jedes Diagramm (R-23, Baustein ritl-export 1.0.1):** Kleine Knöpfe **XLSX** und **PPTX** im Kopf jedes Bereichs – KPI-Kacheln, Top 15 / Flop 10, Befestigungspartner (Saldo je VB), Heatmap, Besuchspriorität je VB, Power-Tabelle (gefiltert, sichtbare Spalten), Pareto, VJ/VON gegen BIS, Score-Treiber, Kunden-Steckbrief, Besuchsplan, Pipeline je VB, VB-Report (Kunden mit Handlungsbedarf und Kennzahl je Monat), Produktmix je Kunde, Verteilung Produktmix und die drei Listen im Gebiets-Review. Diagramme kommen als PPTX-Folie mit dem Diagramm und danach den Werten als Tabelle; XLSX mit den Werten aus den Daten (Zahlen als Zahl, „kein VJ“/„kein Monatswert“ als Text).

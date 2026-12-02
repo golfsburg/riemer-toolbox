@@ -4,6 +4,24 @@
 Start: index.html im Browser öffnen (Chrome/Edge/Firefox) oder auf GitHub Pages ablegen.
 Ein neues Projekt startet mit einer leeren Zeichnung (ab V5.9.9 ohne Beispielzeichnung).
 
+## V5.11 · 02.12.2026 · BETA
+**Geändert**
+- Freigabe-Fassung, entspricht V5.10.3 (DEV) – nur umbenannt, Inhalt unverändert.
+
+## V5.10.6 · 02.12.2026 · DEV
+**Neu**
+- **Decke und Wand aus Bildern:** Beim Laden eines Schnitts als Bild (PNG/JPG …) werden schraffierte bzw. strukturierte Flächen (z. B. Beton) als Fläche erkannt – liegend als **Decke**, stehend als **Wand**, auch ohne Kalibrieren. Der Hinweis „Keine Decke und keine Wand erkannt“ entfällt damit bei solchen Schnitten.
+- **Kabelkanal aus Bildern:** Ein gefüllter flacher Balken wird als **Kabelkanal** erkannt, eine gleichmäßig gefüllte Fläche (z. B. grauer Kanal) als **Lüftungskanal**. Ein offenes **U-Profil** (Boden und zwei Seiten, ohne Deckel) gilt ebenfalls als Kabelkanal.
+- Die erkannten Flächen liegen im neuen Layer **„Bild-Flächen“**; der Typ lässt sich wie gewohnt unter „Bauteile, Lüftungs- und Kabelkanäle“ ändern.
+
+**Behoben**
+- **Keine Fehltexte mehr in Schraffuren:** Die Fläche wird vor der Text-, Linien- und Kreiserkennung ausgeblendet. In der Demo-Zeichnung fand „Text erkennen“ bisher 59 falsche Texte in der Beton-Schraffur, jetzt keinen.
+- **Sehr kleine Rohre** (Ø unter ca. 14 Bildpunkte) werden im Bild wieder gefunden – in der Demo-Zeichnung fehlte bisher das 13. Rohr.
+- Bilder in **reinem Schwarz/Weiß** (ohne Graustufen) ergaben bei „Schwelle automatisch“ keine Linien und Kreise – jetzt werden sie ausgewertet.
+
+**Hinweis**
+- DWG, DXF und Vektor-PDF werden unverändert erkannt; die Änderungen betreffen nur Bilder und gescannte PDF-Seiten.
+
 ## V5.10.5 · 30.11.2026 · DEV
 **Neu**
 - **Einfügepunkt beim Stahlträger wählbar:** Im Werkzeug „+ Stahlträger“ steht neben der Größe ein kleines I-Symbol mit sieben Punkten – die **vier Außenecken** der Flansche, **Flanschmitte oben**, **Flanschmitte unten** und **Stegmitte** (Mitte). Der gewählte Punkt sitzt beim Klick genau am Mauszeiger bzw. am Fangpunkt. So hängst du einen Träger z. B. mit der Flanschmitte oben direkt an die Deckenunterkante oder setzt ihn mit einer Außenecke an eine Wandecke. Die Vorschau zeigt den Träger schon an der richtigen Stelle.

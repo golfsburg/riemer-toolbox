@@ -3,6 +3,14 @@
 Projektzeiten erfassen, Timer und manuelle Einträge, Auswertung, Excel/CSV-Datei-Modus · #ritl_zeit (bis V3.7: Zeiterfassung.ritl · #ritl_zeiterfassung)
 Neueste Version oben. Versionen ≤ V3.1 nachträglich aus dem Changelog im Tool rekonstruiert (V1.0–V2.3: 17.07.2026).
 
+## V3.8.7 · 01.12.2026 · DEV
+**Neu**
+- **Bereichsfarben (Regel S-28, Rollout R-24):** Boxen und Kennzahl-Kacheln zeigen ihre Funktion in einer von vier Farben (Fläche leicht getönt, Rahmen und Titel in der Bereichsfarbe, hell und dunkel). Keine neue Funktion, nur Orientierung.
+
+**Geändert**
+- Zuordnung der Bereichsfarben: Zone a (Blau): Übersicht – Startansicht „Projekt wählen“, Liste „Einträge“ · Zone b (Laubgrün): Erfassen/Eingabe – Live-Timer, Manueller Eintrag · Zone c (Bernstein): Auswertung – Kennzahlen, Stunden nach Kategorie/Mitarbeiter, Tagesübersicht, Alle Einträge · Zone d (Violett): Export, Import, Backup. Höchstens zwei Zonen je Ansicht, kein Rot.
+- Feld „Neue Kategorie“ ist als Feld mit eigener Enter-Aktion gekennzeichnet (Enter = „+ Hinzufügen“ bleibt wie in V3.8.6); die Prüfung der Dialog-Tasten (S-25) überspringt dieses Feld und ist damit ✓.
+
 ## V3.8.6 · 27.11.2026 · DEV
 **Behoben**
 - Enter im Feld „Neue Kategorie“ legt die Kategorie an (wie „+ Hinzufügen“), die Einstellungen bleiben offen. Ist das Feld leer, wirkt Enter wie bisher als „Schließen“. In V3.8.5 ging die getippte Kategorie dabei verloren.

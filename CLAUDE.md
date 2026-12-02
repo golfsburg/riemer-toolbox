@@ -32,7 +32,7 @@ Arbeitsanweisungen für Claude Code. Sprache: Deutsch, Du-Form, kurz.
 | --- | --- |
 | `index.html` | Startseite / Katalog (liest Tools aus Supabase) |
 | `my/` | myTOOLBOX.ritl – Kundenansicht nach Anmeldung |
-| `lizenz/loader.js` | Lizenz-Loader 1.1: prüft Schlüssel höchstens 1× pro Tag und Gerät (Regel S-22, Tageskopie IndexedDB `riemer-lizenz-cache`; Neu laden oder `?neu` prüft sofort; Kanal Dev bei jedem Öffnen), lädt Tool-HTML per `document.write` |
+| `lizenz/loader.js` | Lizenz-Loader 1.2: prüft Schlüssel höchstens 1× pro Tag und Gerät (Regel S-22, Tageskopie IndexedDB `riemer-lizenz-cache`, AES-GCM-verschlüsselt; Neu laden oder `?neu` prüft sofort; Kanal Dev bei jedem Öffnen), lädt Tool-HTML per `document.write`; CHANGELOG `lizenz/CHANGELOG.md` |
 | `lizenz/admin.html` | Lizenz-Admin (Edge Function `license-admin`, Header `x-admin-token`) |
 | `lizenz/LIZENZVERWALTUNG.md` | SQL-Befehle und Ablauf Lizenzverwaltung |
 | `ritl-ui/ritl-ui.html` | Zentraler Header-Kit RITL-UI (+ CHANGELOG); ab 1.7 Overlay-Sperre (`data-ritl-overlay`), Testseite `test-scroll.html`, Rundlauf `tests/scroll.mjs` |
