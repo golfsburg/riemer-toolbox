@@ -3,6 +3,12 @@
 Vorlage und Spielwiese für den Skill `/riemer-webapp-design` · #ritl_muster
 Neueste Version oben. Versionen ≤ V2.2 nachträglich aus den veröffentlichten Ständen (Tabelle `tool_versions`) rekonstruiert.
 
+## V3.10.10 · 02.12.2026 · DEV
+**Behoben**
+- **Fußzeile und Tab-Leiste am iPhone (App, A-114):** Bei kurzer Seite hing die Fußzeile mitten auf der Seite. Jetzt ist `.app` mindestens `100dvh − Tab-Leiste` hoch, die Fußzeile sitzt mit `margin-top:auto` und `sticky; bottom:var(--tabbar)` direkt über der Tab-Leiste. `html`/`body` haben `min-height:100dvh`, der App-Hintergrund ist `--surface-muted` (kein weißer Streifen unter der Leiste).
+**Geprüft**
+- `check.mjs` S-29 prüft neu: Fußzeilen-Unterkante = Tab-Leisten-Oberkante, Tab-Leiste ganz unten.
+
 ## V3.10.9 · 02.12.2026 · DEV
 **Neu**
 - **MUSTER mobil – Home-Bildschirm-App (Idee I-050 ①+②, Vorlage für Regel S-29):** MUSTER.ritl läuft vom iPhone-Home-Bildschirm wie eine App.
