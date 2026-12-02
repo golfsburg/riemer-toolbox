@@ -3,6 +3,10 @@
 Medikamenten-Plan: Tages- und Wochenübersicht, wann welches Medikament eingenommen wird – zum Abhaken · #ritl_med
 Neueste Version oben.
 
+## V1.0.3 · 02.12.2026 · DEV
+**Behoben**
+- Mobil: Tipp auf „Datum wählen“ (Tag, Woche, Zeitraum) öffnet jetzt die Kalenderauswahl. Das Datumsfeld liegt unsichtbar über der Anzeige und nimmt den Tipp direkt entgegen.
+
 ## V1.0.2 · 02.12.2026 · DEV
 **Geändert**
 - Backup-Hinweis: Beim zentralen Backup (Stufe C) liegen Pläne und Einnahmen (Gesundheitsdaten) auf dem RIEMER-Server; die Server-Stufe ist freiwillig (Anleitung und Backup-Dialog).
