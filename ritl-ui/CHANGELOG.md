@@ -4,6 +4,19 @@ Quelle: `ritl-ui/ritl-ui.html` · verwaltet im Lizenz-Admin unter **Header · RI
 Der Lizenzserver ersetzt in jedem Tool den Block `<!--ritl-ui:start--> … <!--ritl-ui:end-->` beim Ausliefern durch die neueste aktive Version aus dem Kanal der Lizenz (Dev sieht Dev + Beta + Stabil, Beta sieht Beta + Stabil).
 Neueste Version oben.
 
+## 1.8 · 02.12.2026 · Dev
+**Neu – Home-Bildschirm-App (Regel S-29, Idee I-050)**
+- **App-Modus:** Vom Home-Bildschirm gestartet (`navigator.standalone` bzw. `display-mode: standalone`) setzt RITL-UI `html[data-ritl-app]` und `RITLUI.app`. Statusleiste `black-translucent`: dunkler Streifen unter der Uhrzeit, Header mit Safe-Area oben, `--ritl-top` für klebende Leisten.
+- **Zurück-Knopf** `#ritl-back` links im Header – nur in der App: führt zum vorigen Modul (Verlaufsschritte des Tools) oder ruft den obersten Handler aus `RITLUI.zurueck(fn)` (Unteransichten des Tools).
+- **Offline-Kennzeichen** `OFFLINE` im Titel, solange keine Verbindung besteht (Ereignis `ritl:netz {online}`).
+- **Installationshinweis** „Teilen → Zum Home-Bildschirm“: nur in Safari auf iPhone/iPad, nicht in der App, einmal je Gerät; `RITLUI.homescreen()` zeigt ihn jederzeit.
+- **Erststart in der App:** `RITLUI.erststart({leer, backup})` – Lizenzstand und „Daten aus Backup übernehmen …“ (ritl-bk) oder „Leer beginnen“, einmal je App.
+- **Lebenszyklus:** `ritl:sichern {grund}` beim Verlassen (`visibilitychange`, `pagehide`), `ritl:zurueck {weg, persisted}` beim Zurückkommen; in der App an einem neuen Tag einmal neu laden (Lizenzprüfung) – nie während einer Eingabe oder bei offenem Fenster, nur online.
+- `theme-color` folgt dem Hell/Dunkel-Wechsel.
+
+**Unverändert**
+- Ohne App-Modus und außerhalb von Safari am iPhone verhält sich der Header wie 1.7.
+
 ## 1.7 · 26.11.2026 · Dev
 **Neu**
 - **Overlay-Sperre (neue Scrollregel, ersetzt „Scrollen nur im Bereich der Maus“):** Solange eine überlagernde Ebene offen ist – Dialog (`showModal`), Popup, Dropdown/Menü, Bottom-Sheet, Startbildschirm, Hilfe, Toast-Menü mit Inhalt, fixierte Arbeitsfläche –, scrollt die Seite im Hintergrund **nie**: weder Mausrad noch Touch (iPhone/iPad/Android) noch Tastatur (Leertaste, Bild↑/↓, Pos1/Ende, Pfeile). Der Inhalt der Ebene scrollt in sich und reicht am Ende nicht an die Seite weiter.

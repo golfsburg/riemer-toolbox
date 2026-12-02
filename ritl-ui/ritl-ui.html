@@ -1,13 +1,15 @@
 <!--ritl-ui:start-->
 <style id="ritl-ui-css">
-/* RITL-UI 1.7 – zentraler Header der RIEMER Tools. Wird vom Lizenzserver beim Ausliefern durch die aktuelle Version ersetzt.
+/* RITL-UI 1.8 – zentraler Header der RIEMER Tools. Wird vom Lizenzserver beim Ausliefern durch die aktuelle Version ersetzt.
    Maße nach PPTX.ritl (Standard): Header 64 px, App-Bild 38 px, Titel 22 px, Eyebrow 10,5 px, Chips 34 px.
    Rechts immer kompakt: Tool-Knöpfe als eckige Chips nur mit Symbol, System-Knöpfe als runde Chips. Nur Tokens der Farbkarte –
    Ausnahme: Schriftzug „RIEMER Tools“ und Toolbox-Logo bleiben auch bei Lizenz-Farben im RIEMER-Blau (Marke).
    Ab 1.5 ist der Header nicht mehr sticky: Er läuft beim Scrollen aus, das Module-Ribbon des Tools klebt oben (Skill-Regel 28, S-19).
    Ab 1.6 bei Tool-Typ „dokument“ (ritl-doc): Knöpfe Neu · Öffnen … · Speichern · Speichern unter … und Projektname mit „•“ im Titel.
    Ab 1.7 Overlay-Sperre: Solange eine überlagernde Ebene offen ist (dialog[open]:modal oder [data-ritl-overlay] sichtbar),
-   scrollt die Seite dahinter nicht – weder Rad noch Touch noch Tastatur. overscroll-behavior:contain nur in Overlays. */
+   scrollt die Seite dahinter nicht – weder Rad noch Touch noch Tastatur. overscroll-behavior:contain nur in Overlays.
+   Ab 1.8 Home-Bildschirm-App (S-29): html[data-ritl-app] im Standalone-Modus, dunkler Streifen unter der Statusleiste
+   (black-translucent), Zurück-Chip, Offline-Pille, Installationshinweis (iOS-Safari, einmal je Gerät), Erststart in der App. */
 header[data-ritl-header]{position:relative;z-index:40;background:var(--surface);border-bottom:1px solid var(--line);font-family:var(--sans,"Inter",system-ui,sans-serif)}
 header[data-ritl-header]:not(.ritl-h)>*{visibility:hidden}
 .ritl-in{max-width:var(--page-max,2048px);margin:0 auto;height:64px;padding:0 22px;display:flex;align-items:center;gap:20px;box-sizing:border-box}
@@ -63,6 +65,30 @@ html[data-ritl-lock~="b"] body{overflow:hidden!important}
 html:has(dialog[open]:modal){overflow:hidden}
 [data-ritl-overlay]:not([data-ritl-overlay="aus"]),[data-ritl-overlay]:not([data-ritl-overlay="aus"]) *{overscroll-behavior:contain}
 dialog:modal,dialog:modal *{overscroll-behavior:contain}
+/* ── Home-Bildschirm-App (ab 1.8, S-29): Statusleiste black-translucent → Inhalt bis ganz oben, Streifen hält die weiße Uhrzeit lesbar ── */
+html[data-ritl-app]{--ritl-top:env(safe-area-inset-top,0px)}
+html[data-ritl-app]::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#1B1F24;z-index:2147483600;pointer-events:none}
+html[data-ritl-app] header[data-ritl-header]{padding-top:env(safe-area-inset-top,0px)}
+.ritl-back{display:none}
+html[data-ritl-app] .ritl-back:not([hidden]){display:inline-grid}
+.ritl-back svg{width:17px;height:17px}
+.ritl-pill.net{margin-left:6px;background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
+#ritl-hs{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:2147483500;width:min(440px,calc(100vw - 24px));box-sizing:border-box;padding:16px 16px 14px;border-radius:16px;border:1px solid var(--line);background:var(--surface);color:var(--ink);box-shadow:0 18px 50px rgba(0,0,0,.28);font:400 14px/1.45 var(--sans,"Inter",system-ui,sans-serif)}
+#ritl-hs h2{margin:0 34px 8px 0;font:800 16px/1.3 var(--sans,"Inter",system-ui,sans-serif)}
+#ritl-hs ol{margin:0 0 10px;padding-left:20px}#ritl-hs li{margin:3px 0}
+#ritl-hs li svg{width:17px;height:17px;vertical-align:-3px;color:var(--accent-text)}
+#ritl-hs p{margin:0 0 12px;color:var(--muted);font-size:13px}
+#ritl-hs .x{position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--muted);font:400 22px/1 var(--sans,"Inter",system-ui,sans-serif);cursor:pointer}
+#ritl-hs .ok,#ritl-start button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line2);background:var(--surface);color:var(--ink);font:600 15px var(--sans,"Inter",system-ui,sans-serif);cursor:pointer}
+#ritl-hs .ok,#ritl-start .pri{background:var(--brand);border-color:var(--brand);color:var(--on-brand,#fff)}
+#ritl-hs .ok{width:100%}
+#ritl-start{position:fixed;inset:0;z-index:2147483400;display:grid;align-items:end;justify-items:center;background:rgba(15,20,28,.55);padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px));overflow:auto}
+#ritl-start>div{width:min(480px,100%);box-sizing:border-box;padding:22px 20px 18px;border-radius:18px;border:1px solid var(--line);background:var(--surface);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3);font:400 14px/1.5 var(--sans,"Inter",system-ui,sans-serif)}
+#ritl-start h2{margin:0 0 6px;font:800 19px/1.25 var(--sans,"Inter",system-ui,sans-serif)}
+#ritl-start p{margin:0 0 10px;color:var(--ink2,var(--ink))}
+#ritl-start .lic{padding:10px 12px;border-radius:10px;background:var(--surface-muted);color:var(--muted);font-size:13px}
+#ritl-start .row{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+@media(min-width:621px){#ritl-start{align-items:center}}
 @media(max-width:1500px){.ritl-mid{display:none}}
 @media(max-width:1000px){.ritl-ver{display:none}}
 @media(max-width:900px){.ritl-wm{display:none}}
@@ -70,10 +96,10 @@ dialog:modal,dialog:modal *{overscroll-behavior:contain}
 @media(max-width:620px){.ritl-in{height:auto;flex-wrap:wrap;padding:8px 14px;row-gap:8px}.ritl-id{flex:1 1 auto}
  .ritl-act{order:3;width:100%;margin-left:0;justify-content:space-between;flex-wrap:wrap;row-gap:6px}.ritl-tb{margin-left:auto}}
 @media(max-width:400px){.ritl-tb{display:none}.ritl-tool,.ritl-sys{gap:4px}}
-@media print{header[data-ritl-header]{position:static}.ritl-act{display:none}}
+@media print{header[data-ritl-header]{position:static}.ritl-act{display:none}#ritl-hs,#ritl-start,html[data-ritl-app]::before{display:none!important}}
 </style>
 <script id="ritl-ui-js">
-/* RITL-UI 1.7 – baut den Header aus <header data-ritl-header …> auf. Attribute:
+/* RITL-UI 1.8 – baut den Header aus <header data-ritl-header …> auf. Attribute:
    data-name="MUSTER" (Pflicht) · data-eyebrow="…" · data-tool="muster-ritl" · data-ver="V2.8" · data-date="16.11.2026"
    data-help="none" (ohne Anleitung) · data-lang="none" (ohne DE/EN) · data-login="URL" (Anmelden-Ziel)
    Kinder: [data-ritl-icon] (App-Bild, SVG) · [data-ritl-center] (optional, Mitte) · [data-ritl-actions] (Tool-Knöpfe: Symbol + Text in <span class="lbl"> – der Text erscheint als Tooltip)
@@ -94,10 +120,21 @@ dialog:modal,dialog:modal *{overscroll-behavior:contain}
      RITLUI.overlay() → true, solange gesperrt. Ereignis ritl:overlay {offen}. Kein Rad-Handler für Ribbons o. Ä. – gleichrangige
      Bereiche scrollen am Ende die Seite weiter; Zoom-Flächen (3D, Zeichnung, Organigramm) fangen das Rad selbst ab.
      Zoom-Flächen mit data-ritl-zoom INNERHALB des obersten Overlays (z. B. fixierte Arbeitsfläche 🔒) bleiben unberührt –
-     dort kein preventDefault für Rad, Touch oder Tasten, damit Ziehen und Pinch-Zoom gehen; gesperrt wird nur außerhalb. */
+     dort kein preventDefault für Rad, Touch oder Tasten, damit Ziehen und Pinch-Zoom gehen; gesperrt wird nur außerhalb.
+   Home-Bildschirm-App (ab 1.8, Regel S-29): Standalone (navigator.standalone bzw. display-mode standalone) → html[data-ritl-app].
+     Zurück-Chip #ritl-back links im Header (nur in der App): ruft den obersten Handler aus RITLUI.zurueck(fn) (gibt eine
+     Abmelde-Funktion zurück), sonst history.back(), solange das Tool Verlaufsschritte (pushState) angelegt hat.
+     Offline-Pille #ritl-net (OFFLINE) bei navigator.onLine === false, Ereignis ritl:netz {online}.
+     Installationshinweis #ritl-hs: nur Safari auf iPhone/iPad, nicht in der App, einmal je Gerät (localStorage riemer-hs-hinweis);
+     RITLUI.homescreen() zeigt ihn jederzeit (z. B. aus der Anleitung).
+     Erststart in der App: RITLUI.erststart({leer, backup, force}) – nur in der App, wenn das Tool leer ist, einmal (riemer-app-start:<tool>):
+     Lizenzstand + „Daten aus Backup übernehmen …“ (backup() bzw. window.RITLBK.open()) oder „Leer beginnen“.
+     Lebenszyklus: ritl:sichern {grund: hidden|pagehide} beim Verlassen, ritl:zurueck {weg (ms), persisted} beim Zurückkommen;
+     in der App an einem neuen Tag (online, keine Eingabe, keine offene Ebene) einmal neu laden → Loader prüft die Lizenz.
+     theme-color folgt Hell/Dunkel. */
 (function () {
   "use strict";
-  var VERSION = "1.7";
+  var VERSION = "1.8";
   var h = document.querySelector("header[data-ritl-header]");
   if (!h || h.classList.contains("ritl-h")) return;
   var d = h.dataset, R = window.RITL || {}, root = document.documentElement;
@@ -125,6 +162,11 @@ dialog:modal,dialog:modal *{overscroll-behavior:contain}
 
   // ── Links: App-Bild · Eyebrow · NAME.ritl + Edition + DEV/BETA + Version · Datum ──
   var id = E("div", { cls: "ritl-id" });
+  var APP = false; try { APP = !!(navigator.standalone || (window.matchMedia && matchMedia("(display-mode: standalone)").matches)); } catch (e) {}
+  if (APP) root.setAttribute("data-ritl-app", "");
+  var back = E("button", { type: "button", cls: "ritl-chip ritl-back", id: "ritl-back", title: "Zurück", "aria-label": "Zurück", hidden: "" },
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>');
+  id.appendChild(back);
   if (icon) { icon.classList.add("ritl-icon"); icon.setAttribute("aria-hidden", "true"); id.appendChild(icon); }
   var tt = E("div", { cls: "ritl-tt" });
   var OFF = !!R.offline, offTxt = "", left = null;
@@ -143,6 +185,7 @@ dialog:modal,dialog:modal *{overscroll-behavior:contain}
     '<b class="ritl-pill notr' + (std ? " std" : "") + '" id="ritl-edition" title="Edition ' + esc(edn) + '">' + esc(edn.toUpperCase()) + "</b>" +
     '<b class="ritl-pill notr ' + ch + '" id="ritl-chan"' + (ch ? ' title="' + (ch === "dev" ? "Entwicklungsversion" : "Beta-Version") + '"' : " hidden") + ">" + ch.toUpperCase() + "</b>" +
     (OFF ? '<b class="ritl-pill off notr" id="ritl-offline" title="' + esc(offTxt) + '">' + (left != null && left <= 14 ? (left > 0 ? "OFFLINE · NOCH " + left + " TAGE" : "OFFLINE · ABGELAUFEN") : "OFFLINE") + "</b>" : "") +
+    (OFF ? "" : '<b class="ritl-pill net notr" id="ritl-net" title="Keine Internetverbindung – Änderungen bleiben auf diesem Gerät" hidden>OFFLINE</b>') +
     '<span class="ritl-docn notr" id="ritl-doc-name" hidden></span>' +
     '<small class="ritl-ver notr" id="ritl-ver">' + esc(vl + (vd ? " · " + vd : "")) + "</small>");
   tt.appendChild(h1); id.appendChild(tt);
@@ -185,11 +228,12 @@ dialog:modal,dialog:modal *{overscroll-behavior:contain}
   // ── Hell/Dunkel ──
   function themeUi() { var dk = root.getAttribute("data-theme") === "dark"; themeBtn.innerHTML = dk ? I.sun : I.moon;
     themeBtn.title = dk ? "Heller Modus" : "Dunkler Modus"; themeBtn.setAttribute("aria-label", dk ? "Zu hellem Modus wechseln" : "Zu dunklem Modus wechseln"); }
-  function setTheme(t) { t = t === "dark" ? "dark" : "light"; root.setAttribute("data-theme", t); LS.set("riemer-theme", t); themeUi();
+  function themeMeta() { var m = document.querySelector('meta[name="theme-color"]:not([media])'); if (m) m.setAttribute("content", root.getAttribute("data-theme") === "dark" ? "#1B1F24" : "#FFFFFF"); }
+  function setTheme(t) { t = t === "dark" ? "dark" : "light"; root.setAttribute("data-theme", t); LS.set("riemer-theme", t); themeUi(); themeMeta();
     document.dispatchEvent(new CustomEvent("ritl:theme", { detail: { theme: t } })); }
   if (!root.getAttribute("data-theme")) { var t0 = LS.get("riemer-theme"); root.setAttribute("data-theme", t0 === "dark" || t0 === "light" ? t0 : (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")); }
   themeBtn.addEventListener("click", function () { setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark"); });
-  themeUi();
+  themeUi(); themeMeta();
 
   // ── DE/EN: Chip zeigt die Zielsprache ──
   function curLang() { return (window.I18N && window.I18N.lang) || LS.get("riemer-lang") || "de"; }
@@ -384,7 +428,77 @@ dialog:modal,dialog:modal *{overscroll-behavior:contain}
       pruefen(); return locked;
     };
   })();
-  window.RITLUI = { version: VERSION, mounted: true, lang: langUi, theme: setTheme, offline: OFF, expiresInDays: left, dokument: dokument, overlay: OV };
+
+  // ── Home-Bildschirm-App (ab 1.8, S-29) ──
+  // Zurück: Handler-Stapel des Tools, sonst Verlaufsschritte (pushState) des Tools
+  var ZH = [], tiefe = 0;
+  function backUi() { back.hidden = !(ZH.length || tiefe > 0); }
+  try { var ps = history.pushState; history.pushState = function () { tiefe++; var r = ps.apply(this, arguments); backUi(); return r; }; } catch (e) {}
+  window.addEventListener("popstate", function () { if (tiefe > 0) tiefe--; backUi(); });
+  back.addEventListener("click", function () { if (ZH.length) { try { ZH[ZH.length - 1](); } catch (e) {} } else if (tiefe > 0) history.back(); });
+  function zurueck(fn) { if (typeof fn !== "function") return function () {}; ZH.push(fn); backUi();
+    return function () { ZH = ZH.filter(function (x) { return x !== fn; }); backUi(); }; }
+  // Offline-Pille (Anzeige; Offline-Start selbst kommt mit dem Service Worker im Loader)
+  var net = h.querySelector("#ritl-net");
+  function netUi() { var on = navigator.onLine !== false; if (net) net.hidden = on; document.dispatchEvent(new CustomEvent("ritl:netz", { detail: { online: on } })); }
+  window.addEventListener("online", netUi); window.addEventListener("offline", netUi); if (net) net.hidden = navigator.onLine !== false;
+  // Installationshinweis: Safari auf iPhone/iPad, nicht in der App, einmal je Gerät
+  var ua = navigator.userAgent || "", IOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var SAFARI = IOS && /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|GSA\//.test(ua);
+  var SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Teilen"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-1"/></svg>';
+  var PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>';
+  var nm = esc(d.name || document.title) + ".ritl";
+  function homescreen() {
+    if (document.getElementById("ritl-hs") || !document.body) return;
+    var c = E("div", { id: "ritl-hs", role: "dialog", "aria-labelledby": "ritl-hs-h" },
+      '<button type="button" class="x" aria-label="Schließen" title="Schließen">×</button>' +
+      '<h2 id="ritl-hs-h">' + nm + " als App auf den Home-Bildschirm</h2>" +
+      "<ol><li>Unten auf " + SHARE + " <b>Teilen</b> tippen.</li><li>" + PLUS + " <b>„Zum Home-Bildschirm“</b> wählen.</li><li><b>„Hinzufügen“</b> – " + nm + " startet dann wie eine App, im Vollbild.</li></ol>" +
+      "<p>Die App hat einen eigenen Speicher: Lizenz dort einmal eingeben und die Daten über <b>Backup</b> übernehmen.</p>" +
+      '<button type="button" class="ok">Verstanden</button>');
+    var zu = function () { LS.set("riemer-hs-hinweis", "1"); if (c.parentNode) c.parentNode.removeChild(c); };
+    c.addEventListener("click", function (e) { if (e.target.closest(".x,.ok")) zu(); });
+    document.addEventListener("keydown", function k(e) { if (e.key === "Escape" && c.isConnected) { zu(); document.removeEventListener("keydown", k); } });
+    document.body.appendChild(c); LS.set("riemer-hs-hinweis", "1");
+  }
+  if (SAFARI && !APP && !OFF && !R.preview && window.top === window && !LS.get("riemer-hs-hinweis")) setTimeout(homescreen, 2500);
+  // Erststart in der App: eigener Speicher → Lizenzstand zeigen, Daten aus Backup übernehmen oder leer beginnen
+  function erststart(o) {
+    o = o || {}; var key = "riemer-app-start:" + (R.tool || d.tool || "");
+    if (!o.force && (!APP || !o.leer || LS.get(key) || OFF)) return false;
+    if (document.getElementById("ritl-start") || !document.body) return false;
+    var lic = licensed ? "✓ Lizenz aktiv" + (R.customer ? " · " + esc(R.customer) : "") + (R.email ? " · " + esc(R.email) : "")
+                       : (R.preview ? "Admin-Vorschau – keine Lizenz" : "Noch keine Lizenz in der App – über „Anmelden“ einmal eingeben.");
+    var ov = E("div", { id: "ritl-start", "data-ritl-overlay": "", role: "dialog", "aria-modal": "true", "aria-labelledby": "ritl-start-h" },
+      '<div><h2 id="ritl-start-h">Willkommen in der App ' + nm + "</h2>" +
+      "<p>Die App vom Home-Bildschirm hat einen <b>eigenen Speicher</b>, getrennt von Safari. Deine Daten aus dem Browser kommen über ein Backup herein.</p>" +
+      '<p class="lic">' + lic + "</p>" +
+      '<div class="row"><button type="button" class="pri" data-a="bk">Daten aus Backup übernehmen …</button>' +
+      (licensed || R.preview ? "" : '<button type="button" data-a="lic">Lizenz eingeben</button>') +
+      '<button type="button" data-a="leer">Leer beginnen</button></div></div>');
+    var zu = function () { LS.set(key, new Date().toISOString().slice(0, 10)); if (ov.parentNode) ov.parentNode.removeChild(ov); };
+    ov.addEventListener("click", function (e) { var b = e.target.closest("button[data-a]"); if (!b) return; var a = b.getAttribute("data-a"); zu();
+      if (a === "bk") { if (typeof o.backup === "function") o.backup(); else if (window.RITLBK && window.RITLBK.open) window.RITLBK.open(); }
+      else if (a === "lic") auth.click(); });
+    document.body.appendChild(ov); var f = ov.querySelector(".pri"); if (f) f.focus();
+    return true;
+  }
+  // Lebenszyklus: sichern beim Verlassen, melden beim Zurückkommen; in der App an einem neuen Tag Lizenz neu prüfen
+  var weg = 0, tag0 = new Date().toDateString();
+  function sichern(g) { document.dispatchEvent(new CustomEvent("ritl:sichern", { detail: { grund: g } })); }
+  function zurueckGekommen(p) {
+    var ms = weg ? Date.now() - weg : 0; weg = 0;
+    document.dispatchEvent(new CustomEvent("ritl:zurueck", { detail: { weg: ms, persisted: !!p } }));
+    if (APP && !OFF && !R.preview && new Date().toDateString() !== tag0 && navigator.onLine !== false && !OV() &&
+        !(document.activeElement && document.activeElement.closest && document.activeElement.closest("input,textarea,select,[contenteditable]"))) {
+      sichern("neuer-tag"); setTimeout(function () { location.reload(); }, 150);
+    }
+  }
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") { weg = Date.now(); sichern("hidden"); } else zurueckGekommen(false); });
+  window.addEventListener("pagehide", function () { weg = weg || Date.now(); sichern("pagehide"); });
+  window.addEventListener("pageshow", function (e) { if (e.persisted) zurueckGekommen(true); });
+  window.RITLUI = { version: VERSION, mounted: true, lang: langUi, theme: setTheme, offline: OFF, expiresInDays: left, dokument: dokument, overlay: OV,
+    app: APP, zurueck: zurueck, homescreen: homescreen, erststart: erststart };
   if (window.RITL_DOC && window.RITL_DOC.version) dokument(window.RITL_DOC);
 })();
 </script>

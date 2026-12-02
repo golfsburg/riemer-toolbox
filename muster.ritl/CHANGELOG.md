@@ -3,6 +3,21 @@
 Vorlage und Spielwiese für den Skill `/riemer-webapp-design` · #ritl_muster
 Neueste Version oben. Versionen ≤ V2.2 nachträglich aus den veröffentlichten Ständen (Tabelle `tool_versions`) rekonstruiert.
 
+## V3.10.9 · 02.12.2026 · DEV
+**Neu**
+- **MUSTER mobil – Home-Bildschirm-App (Idee I-050 ①+②, Vorlage für Regel S-29):** MUSTER.ritl läuft vom iPhone-Home-Bildschirm wie eine App.
+  - **Web-App-Manifest** im Loader-Ordner (`manifest.webmanifest` mit Name, Startadresse, Vollbild, Farben, Symbolen 180/192/512 + maskable), verlinkt in Loader-Seite und Tool.
+  - **Statusleiste durchscheinend** (`black-translucent`): Inhalt bis ganz oben, dunkler Streifen unter der Uhrzeit; kein Weißblitz beim Start (Hintergrund hell/dunkel, Startbild des Loaders).
+  - **Tab-Leiste unten** bis 860 px: die fünf Module als feste Leiste am unteren Rand (Symbol + Kurzname, Safe-Area); Toast und Hinweise sitzen darüber; Fenster als Bottom-Sheet.
+  - **Zurück in der App:** Zurück-Knopf links im Header nach jedem Modulwechsel (RITL-UI 1.8).
+  - **Erststart in der App:** Ohne Daten fragt MUSTER beim ersten Start „Daten aus Backup übernehmen …“ oder „Leer beginnen“ – die App hat einen eigenen Speicher, getrennt von Safari.
+  - **Offline-Kennzeichen** im Header, solange keine Verbindung besteht.
+  - Einstellungen › **03 App auf dem Home-Bildschirm**: Modus, Verbindung, Speicher sowie Knöpfe für Installationshinweis, Erststart, Bottom-Sheet und Toast.
+- Beim Zurückkommen nach mehr als 5 Minuten stößt MUSTER den Abgleich (ritl-bk) an; dauerhafter Speicher wird in der App angefragt.
+
+**Geändert**
+- Header-Baustein RITL-UI 1.8 (Installationshinweis „Zum Home-Bildschirm“ in Safari, einmal je Gerät).
+
 ## V3.10.8 · 27.11.2026 · DEV
 **Behoben**
 - **Kontrast Beziehungsart-Kennzeichnung (A-080):** `.rpill` in MAP › Beziehungen (z. B. „entscheidet“) hatte nur 2,54:1. Der Text steht jetzt in `--ink2` (≥ 4,5:1 hell und dunkel), die Datenfarbe der Beziehungsart färbt nur noch den Strich. Dasselbe gilt für die Beschriftungen an den Linien im Beziehungsgraphen (Text neutral, Farbe nur am Rand der Beschriftung).
