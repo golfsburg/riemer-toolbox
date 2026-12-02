@@ -3,10 +3,6 @@
 Präsentationen aus Abschnitten zusammenstellen (DECK.ritl) und Meetings planen (TIMING.ritl) · #ritl_pptx
 Neueste Version oben. Ältere Versionen siehe Admin › Tools › Versionen (Tabelle `tool_versions`); dieser CHANGELOG beginnt mit V2.9.
 
-## V3.8.7 · 01.12.2026 · DEV
-**Behoben**
-- **Export-Dialog gestylt:** Der Gesamt-Export-Dialog (Header-Knopf „Export“) erschien ohne Stil (Browser-Standardrahmen, kein abgedunkelter Hintergrund). Ursache: PPTX.ritl hatte keine allgemeine `dialog`-Gestaltung, der Baustein ritl-export bringt nur das Innenlayout mit. Jetzt eigene Host-Regeln für `dialog.ritl-rexp` (Rahmen, Rundung, Kopf/Inhalt/Fuß, abgedunkelter `::backdrop`), hell/dunkel, Desktop und Handy. Der Block ritl-export ist unverändert.
-
 ## V3.8.8 · 02.12.2026 · DEV
 **Neu**
 - **Mehrtägige Meetings in TIMING.ritl (I-047):** Ein Meeting kann über mehrere, frei wählbare Tage laufen (z. B. Di + Do). Über „+ Tag“ im Bereich Meeting legst du Tage an – je Tag Datum, Beginn und Soll-Ende. Jeder Agendapunkt gehört zu einem Tag; Teilnehmer, Teams und Räume bleiben gemeinsam, die Teilnehmer wie bisher je Agendapunkt.
@@ -22,6 +18,10 @@ Neueste Version oben. Ältere Versionen siehe Admin › Tools › Versionen (Tab
 
 **Kompatibilität**
 - Alte eintägige Meetings, Projektdateien (.pptx.ritl) und Backups laden unverändert und werden zu einem Tag. Datum, Beginn und Soll-Ende des ersten Tags bleiben zusätzlich in den bisherigen Feldern gespeichert.
+
+## V3.8.7 · 01.12.2026 · DEV
+**Behoben**
+- **Export-Dialog gestylt:** Der Gesamt-Export-Dialog (Header-Knopf „Export“) erschien ohne Stil (Browser-Standardrahmen, kein abgedunkelter Hintergrund). Ursache: PPTX.ritl hatte keine allgemeine `dialog`-Gestaltung, der Baustein ritl-export bringt nur das Innenlayout mit. Jetzt eigene Host-Regeln für `dialog.ritl-rexp` (Rahmen, Rundung, Kopf/Inhalt/Fuß, abgedunkelter `::backdrop`), hell/dunkel, Desktop und Handy. Der Block ritl-export ist unverändert.
 
 ## V3.8.6 · 27.11.2026 · DEV
 **Neu**
