@@ -3,6 +3,12 @@
 Medikamenten-Plan: Tages- und Wochenübersicht, wann welches Medikament eingenommen wird – zum Abhaken · #ritl_med
 Neueste Version oben.
 
+## V1.0.2 · 02.12.2026 · DEV
+**Geändert**
+- Backup-Hinweis: Beim zentralen Backup (Stufe C) liegen Pläne und Einnahmen (Gesundheitsdaten) auf dem RIEMER-Server; die Server-Stufe ist freiwillig (Anleitung und Backup-Dialog).
+- Fußzeile präzisiert: „Häkchen lokal gespeichert, Server nur mit zentralem Backup“.
+- README und LICENSE ergänzt.
+
 ## V1.0.1 · 01.12.2026 · DEV
 **Neu**
 - **MEDPLAN.ritl:** eigenes Ribbon für die Pläne – Übersicht des gewählten Plans (Medikament, Stärke, ab/bis, Morgen – Mittag – Abend, Tablettenzahl je Tag) und Bearbeiten: Medikamente, Stärke, Änderungen ab Datum oder ab einem Ereignis (z. B. „Ket-Start“), Ende, aktiv/inaktiv. Weitere Pläne neu anlegen oder kopieren; aktive Pläne erscheinen in TAG, WOCHE und MEDDASHBOARD.
