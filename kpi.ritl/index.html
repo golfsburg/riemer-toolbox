@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<!--
+  SPDX-License-Identifier: LicenseRef-Proprietary
+  KPI.ritl – RIEMER Toolbox (#ritl_kpi)
+  Loader-Seite: Der Tool-Code liegt NICHT hier, sondern wird nach der Lizenzprüfung vom Server geladen.
+  Copyright (c) 2026 Peter Riemer – Alle Rechte vorbehalten.
+  Home-Bildschirm-App: Regel S-29 (manifest.webmanifest, Symbole in diesem Ordner).
+-->
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="KPI.ritl">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1B1F24" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <!-- S-29: kein Weißblitz – Hintergrund vor dem Loader passend zu Hell/Dunkel -->
+  <style>html{background:#FFFFFF}@media(prefers-color-scheme:dark){html{background:#1B1F24}}html[data-theme="light"]{background:#FFFFFF}html[data-theme="dark"]{background:#1B1F24}</style>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38'%3E%3Crect x='23' y='4' width='11' height='30' rx='3' fill='%23C9DAF5'/%3E%3Crect x='14' y='12' width='11' height='22' rx='3' fill='%238FB0E3'/%3E%3Ccircle cx='13' cy='24' r='10' fill='%231F5FC2'/%3E%3Ccircle cx='13' cy='24' r='5.5' fill='none' stroke='%23FFFFFF' stroke-width='2'/%3E%3Ccircle cx='13' cy='24' r='1.8' fill='%23FFFFFF'/%3E%3C/svg%3E">
+  <title>KPI.ritl – RIEMER Toolbox</title>
+</head>
+<body>
+  <noscript>Bitte JavaScript aktivieren.</noscript>
+  <script src="../lizenz/loader.js" data-tool="kpi-ritl" data-name="KPI.ritl"></script>
+</body>
+</html>
