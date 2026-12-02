@@ -3,9 +3,15 @@
 Vorlage und Spielwiese für den Skill `/riemer-webapp-design` · #ritl_muster
 Neueste Version oben. Versionen ≤ V2.2 nachträglich aus den veröffentlichten Ständen (Tabelle `tool_versions`) rekonstruiert.
 
+## V3.10.11 · 02.12.2026 · DEV
+**Geändert**
+- **Fußzeile klebt am Handy nicht mehr (A-114):** Bis 860 px und in der Home-Bildschirm-App scrollt die Fußzeile am Ende des Inhalts mit (kein `sticky`), damit mehr Bildschirm für den Inhalt bleibt. Bei kurzer Seite sitzt sie weiterhin ganz unten direkt über der Tab-Leiste. Am Computer unverändert.
+**Geprüft**
+- `check.mjs` S-29: Fußzeile nie `sticky`/`fixed`; bei kurzer Seite Fußzeilen-Unterkante = Tab-Leisten-Oberkante.
+
 ## V3.10.10 · 02.12.2026 · DEV
 **Behoben**
-- **Fußzeile und Tab-Leiste am iPhone (App, A-114):** Bei kurzer Seite hing die Fußzeile mitten auf der Seite. Jetzt ist `.app` mindestens `100dvh − Tab-Leiste` hoch, die Fußzeile sitzt mit `margin-top:auto` und `sticky; bottom:var(--tabbar)` direkt über der Tab-Leiste. `html`/`body` haben `min-height:100dvh`, der App-Hintergrund ist `--surface-muted` (kein weißer Streifen unter der Leiste).
+- **Fußzeile und Tab-Leiste am iPhone (App, A-114):** Bei kurzer Seite hing die Fußzeile mitten auf der Seite. Jetzt ist `.app` mindestens `100dvh − Tab-Leiste` hoch, die Fußzeile sitzt mit `margin-top:auto` direkt über der Tab-Leiste (ab V3.10.11 ohne Kleben). `html`/`body` haben `min-height:100dvh`, der App-Hintergrund ist `--surface-muted` (kein weißer Streifen unter der Leiste).
 **Geprüft**
 - `check.mjs` S-29 prüft neu: Fußzeilen-Unterkante = Tab-Leisten-Oberkante, Tab-Leiste ganz unten.
 
