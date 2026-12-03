@@ -3,6 +3,15 @@
 Zielmanagement: Ziele je Rolle, Mitarbeiter mit individuellen Zielwerten, Bonus/Merit, Jahresverlauf und Dashboard für Teamleiter · #ritl_kpi
 Neueste Version oben.
 
+## V1.1.4 · 03.12.2026 · DEV
+**Neu**
+- Mitarbeiter-Stammdaten: Felder **VB-Nummer** und **Rolle Zusatz** (z. B. Region, Schwerpunkt) in „Mitarbeiter anlegen/bearbeiten“, in der Mitarbeiterkarte angezeigt.
+- Austausch mit STAFF.ritl: „Aus STAFF übernehmen“ gleicht VB-Nummer und Rolle Zusatz ab, wenn STAFF einen Wert hat (leere STAFF-Felder löschen in KPI nichts); STAFF übernimmt umgekehrt die KPI-Werte per Klick.
+- Import Ist-Werte: Spalte **VB-Nummer** ordnet Personen zu (nach MA-ID, vor dem Namen).
+
+**Geändert**
+- Exporte: Spalte VB-Nummer (Zielerreichung, Monat × Person, Ist-Einträge, Import-Vorlage), Rolle Zusatz bei Zielerreichung und Monat × Person.
+
 ## V1.1.3 · 03.12.2026 · DEV
 **Neu**
 - **Vorname und Nachname** getrennt wie in STAFF.ritl (Dialog „Mitarbeiter anlegen/bearbeiten“, Liste nach Nachname sortiert, auch Filter „Mitarbeiter“ und „Werte heute“). Bestehende Namen werden beim Start verlustfrei aufgeteilt – je Zieljahr, Personen-ID unverändert: „Nachname, Vorname“ wird erkannt, sonst wie STAFF am letzten Leerzeichen.

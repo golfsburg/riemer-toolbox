@@ -2,6 +2,15 @@
 
 Personalplanung & Teamstruktur · #ritl_staff · Tool-Typ Datenbank
 
+## V1.0.13 · 03.12.2026 · DEV
+
+### Neu
+- Personen: Felder **Rolle Zusatz** (z. B. Region, Schwerpunkt) und **VB-Nummer** im Personendialog; PEOPLE zeigt Spalte VB-Nr. und den Zusatz bei der Rolle; Suche findet beide.
+- Excel-Datensatz Personen (Export, Vorlage, Import) und PEOPLE-Export mit Spalten „Rolle Zusatz“ und „VB-Nummer“.
+
+### Geändert
+- Abgleich mit KPI.ritl umfasst jetzt Rolle, Rolle Zusatz und VB-Nummer: Statuszeile und Knopf „Mit KPI abgleichen …“, Badge „KPI: …“ nennt das abweichende Feld; der Personendialog übernimmt alle drei Werte mit „übernehmen“. Nur KPI-Felder mit Wert zählen als Abweichung.
+
 ## V1.0.12 · 03.12.2026 · DEV
 
 ### Neu
