@@ -6,7 +6,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<meta name="ritl-admin" content="1.1.1">
+<meta name="ritl-admin" content="1.1.2">
 <title>Lizenz-Admin – RIEMER Toolbox</title>
 <script>
   /* Theme vor dem ersten Zeichnen setzen (kein Aufblitzen) */
@@ -672,7 +672,26 @@
         <input type="file" id="src-file" hidden>
         
     </div>
-    <div class="dlg-foot"><button class="b" type="button" id="ver-arch" title="Spart Platz in der Datenbank: HTML und Quellen älterer Versionen wandern ins Archiv (Speicher). Behalten werden je Kanal und Edition die aktuelle Version und die letzten 3.">Ältere archivieren …</button><button class="b" type="button" id="ver-arch-all" title="Wie „Ältere archivieren“, aber für alle Tools">… alle Tools</button><span class="sp"></span><button class="b" type="button" id="ver-close">Schließen</button></div>
+    <div class="dlg-foot"><button class="b" type="button" id="ver-arch" title="Spart Platz in der Datenbank: HTML und Quellen älterer Versionen wandern ins Archiv (Speicher). Behalten werden je Kanal und Edition die aktuelle Version und die letzten 3.">Ältere archivieren …</button><button class="b" type="button" id="ver-arch-all" title="Wie „Ältere archivieren“, aber für alle Tools">… alle Tools</button><button class="b dan" type="button" id="ver-del-dev" title="Löscht alte Versionen im Kanal Dev dieses Tools endgültig (Vorschau vorher). Beta und Stabil bleiben unberührt.">Alte DEV-Versionen löschen …</button><button class="b dan" type="button" id="ver-del-dev-all" title="Wie „Alte DEV-Versionen löschen“, aber für alle Tools">… alle Tools</button><span class="sp"></span><button class="b" type="button" id="ver-close">Schließen</button></div>
+  </div>
+</dialog>
+<dialog id="dddlg" class="dlg" aria-labelledby="dd-title">
+  <div class="frame">
+    <div class="dlg-head"><h2 id="dd-title">Alte DEV-Versionen löschen</h2><button type="button" class="ib" data-close aria-label="Schließen" title="Schließen">✕</button></div>
+    <div class="dlg-body">
+      <p class="hint" style="margin:0 0 12px">Gelöscht werden nur Versionen im Kanal <b>Dev</b>. Je Edition bleiben die aktuelle Dev-Version und die neuesten weiteren Dev-Versionen (Zahl unten) stehen. Beta und Stabil werden nie angefasst.</p>
+      <div class="row" style="align-items:center;gap:16px;margin-bottom:12px">
+        <label for="dd-keep" style="margin:0">Zusätzlich behalten</label><input id="dd-keep" type="number" min="0" max="50" value="2" style="width:80px">
+        <label style="display:flex;gap:8px;align-items:center;margin:0;text-transform:none;letter-spacing:0;font:400 14px/20px var(--sans,inherit);flex:1;min-width:220px"><input id="dd-src" type="checkbox" checked> Quellen dieser Versionen und verwaiste Quellen mitlöschen</label>
+      </div>
+      <div class="srcsum" id="dd-sum"></div>
+      <div class="wrap"><table data-rz="dd">
+        <thead><tr><th>Tool</th><th>Version</th><th>Edition</th><th>Datum</th><th>HTML</th><th>Quellen</th><th>Archiviert</th></tr></thead>
+        <tbody id="dd-rows"></tbody>
+      </table></div>
+      <p class="hint" style="margin-top:10px"><b>Nicht rückgängig zu machen.</b> Archivierte Versionen: Die Zeilen in der Datenbank werden gelöscht; Dateien im Archiv-Speicher können dabei liegen bleiben.</p>
+    </div>
+    <div class="dlg-foot"><span class="sp"></span><button type="button" class="b" data-close>Abbrechen</button><button type="button" class="b dan" id="dd-go">Endgültig löschen</button></div>
   </div>
 </dialog>
 <dialog id="eddlg" class="dlg sm" aria-labelledby="ed-title">
@@ -1056,6 +1075,80 @@
   }
   $("ver-arch").addEventListener("click", function () { if (verTool) archBulk(verTool); });
   $("ver-arch-all").addEventListener("click", function () { archBulk(null); });
+
+  /* ── Alte DEV-Versionen löschen (A-131): nur Kanal Dev; je Edition bleiben die aktuelle und die letzten N weiteren ── */
+  var DD = null;
+  function vnumOf(x) { return String(x || "").replace(/^[^0-9]*/, "").split(/[^0-9]+/).filter(Boolean).map(Number); }
+  function vcmpDesc(a, b) { var x = vnumOf(a.version), y = vnumOf(b.version);
+    for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (y[i] || 0) - (x[i] || 0); if (d) return d; }
+    return (x.length !== y.length) ? y.length - x.length : (b.id - a.id); }
+  function ddPlan(keep, withSrc) {
+    var dels = [], srcDel = [], seen = {};
+    DD.tools.forEach(function (t) {
+      var byEd = {}, left = {};
+      t.versions.forEach(function (v) { if (v.channel === "dev") (byEd[v.edition || "standard"] = byEd[v.edition || "standard"] || []).push(v); });
+      var liveAt = {}, live = {};
+      t.versions.forEach(function (v) { var k = (v.edition || "standard") + "|" + v.channel, at = Date.parse(v.released_at || v.created_at || 0) || 0;
+        if (v.active && !v.archived_at && (!(k in liveAt) || at > liveAt[k] || (at === liveAt[k] && v.id > live[k]))) { live[k] = v.id; liveAt[k] = at; } });
+      Object.keys(byEd).forEach(function (ed) {
+        var L = byEd[ed].sort(vcmpDesc), lv = live[ed + "|dev"] || (L[0] && L[0].id), rest = L.filter(function (v) { return v.id !== lv; });
+        rest.slice(keep).forEach(function (v) { dels.push({ tool_id: t.id, v: v }); });
+      });
+      var gone = {}; dels.forEach(function (d) { if (d.tool_id === t.id) gone[d.v.id] = 1; });
+      var has = {}; t.versions.forEach(function (v) { if (!gone[v.id]) has[v.version + "|" + (v.edition || "standard")] = 1; });
+      var delKey = {}; dels.forEach(function (d) { if (d.tool_id === t.id) delKey[d.v.version + "|" + (d.v.edition || "standard")] = d; });
+      DD.srcs.forEach(function (x) { if (x.tool_id !== t.id) return; var k = x.version + "|" + (x.edition || "standard");
+        if (has[k]) return; var d = delKey[k]; if (d) (d.src = d.src || []).push(x); else srcDel.push(x); });
+    });
+    dels.forEach(function (d) { d.src = d.src || []; });
+    dels.sort(function (a, b) { return a.tool_id < b.tool_id ? -1 : a.tool_id > b.tool_id ? 1 : (a.v.edition || "").localeCompare(b.v.edition || "") || vcmpDesc(a.v, b.v); });
+    return { dels: dels, orph: srcDel, withSrc: withSrc };
+  }
+  function ddRender() {
+    var keep = Math.max(0, Math.min(50, parseInt($("dd-keep").value, 10) || 0)), withSrc = $("dd-src").checked, P = DD.plan = ddPlan(keep, withSrc), rows = [], kb = 0, qkb = 0, qn = 0;
+    P.dels.forEach(function (d) { var sk = d.src.reduce(function (a, x) { return a + Number(x.kb || 0); }, 0); kb += Number(d.v.kb || 0); if (withSrc) { qkb += sk; qn += d.src.length; }
+      rows.push("<tr><td class=\"mono\">" + esc(d.tool_id) + "</td><td class=\"mono\"><b>" + esc(d.v.version) + "</b></td><td>" + esc(d.v.edition || "standard") + "</td><td>" + fmtDT(d.v.released_at || d.v.created_at) +
+        "</td><td>" + (d.v.archived_at ? '<span class="hint">Archiv</span>' : fmtKB(Number(d.v.kb || 0))) + "</td><td>" + (d.src.length ? d.src.length + " · " + fmtKB(sk) + (withSrc ? "" : ' <span class="hint">(bleiben)</span>') : "–") +
+        "</td><td>" + (d.v.archived_at ? "ja" : "nein") + "</td></tr>"); });
+    P.orph.forEach(function (x) { var k = Number(x.kb || 0); if (withSrc) { qkb += k; qn++; }
+      rows.push("<tr><td class=\"mono\">" + esc(x.tool_id) + "</td><td class=\"mono\">" + esc(x.version) + "</td><td>" + esc(x.edition || "standard") + "</td><td>" + fmtDT(x.created_at) + "</td><td>–</td><td>" + esc(x.filename) + " · " + fmtKB(k) + (withSrc ? "" : ' <span class="hint">(bleibt)</span>') + "</td><td>" + (x.archiv ? "ja" : "nein") + ' <span class="hint">· Quelle ohne Version</span></td></tr>'); });
+    $("dd-rows").innerHTML = rows.join("") || '<tr><td colspan="7" class="hint">Nichts zu löschen – die Behalten-Regel greift für alle Dev-Versionen.</td></tr>';
+    $("dd-sum").innerHTML = '<span class="pill">' + P.dels.length + " Version(en) · " + fmtKB(kb) + " HTML" + (withSrc ? " · " + qn + " Quelle(n) " + fmtKB(qkb) : "") + (P.orph.length && withSrc ? " (davon " + P.orph.length + " ohne Version)" : "") + "</span>";
+    $("dd-go").disabled = !(P.dels.length || (withSrc && P.orph.length));
+  }
+  function ddOpen(tool) {
+    var ids = tool ? [tool] : state.tools.map(function (t) { return t.id; });
+    $("dd-title").textContent = tool ? "Alte DEV-Versionen löschen: " + ((toolById(tool) || {}).name || tool) : "Alte DEV-Versionen löschen: alle Tools";
+    $("dd-rows").innerHTML = '<tr><td colspan="7" class="hint">Lade …</td></tr>'; $("dd-sum").innerHTML = ""; $("dd-go").disabled = true;
+    if (!$("dddlg").open) $("dddlg").showModal();
+    Promise.all([api("source_list", tool ? { tool_id: tool } : {})].concat(ids.map(function (id) { return api("versions", { tool_id: id }); }))).then(function (rs) {
+      if (!rs[0] || !rs[0].ok) { toast("Laden fehlgeschlagen"); $("dddlg").close(); return; }
+      DD = { tool: tool, srcs: rs[0].sources || [], tools: [] };
+      for (var i = 0; i < ids.length; i++) { var r = rs[i + 1]; if (!r || !r.ok) { toast("Laden fehlgeschlagen (" + ids[i] + ")"); $("dddlg").close(); return; } DD.tools.push({ id: ids[i], versions: r.versions || [] }); }
+      ddRender();
+    }).catch(function () { toast("Keine Verbindung zum Lizenzserver"); $("dddlg").close(); });
+  }
+  $("dd-keep").addEventListener("input", function () { if (DD) ddRender(); });
+  $("dd-src").addEventListener("change", function () { if (DD) ddRender(); });
+  $("dd-go").addEventListener("click", function () {
+    var P = DD && DD.plan; if (!P) return;
+    var nv = P.dels.length, nq = P.dels.reduce(function (a, d) { return a + (P.withSrc ? d.src.length : 0); }, 0) + (P.withSrc ? P.orph.length : 0);
+    if (!confirm(nv + " Version(en) und " + nq + " Quelle(n) endgültig löschen?\n\nDas ist nicht rückgängig zu machen. Beta und Stabil bleiben unberührt.")) return;
+    var jobs = [];
+    P.dels.forEach(function (d) { jobs.push({ lbl: d.tool_id + " " + d.v.version, act: "version_delete", data: { version_id: d.v.id }, then: P.withSrc ? d.src : [] }); });
+    if (P.withSrc) P.orph.forEach(function (x) { jobs.push({ lbl: x.tool_id + " Quelle " + x.version, act: "source_delete", data: { id: x.id } }); });
+    var i = 0, ok = 0, bad = 0, go = $("dd-go"), keepTool = verTool; go.disabled = true;
+    (function next() {
+      if (i >= jobs.length) { toast("Fertig ✓ " + ok + " gelöscht" + (bad ? ", " + bad + " fehlgeschlagen" : "")); DD = null; $("dddlg").close(); go.disabled = false; load().then(function () { if (keepTool) openVersions(keepTool); }); return; }
+      var j = jobs[i++]; toast("Lösche " + i + "/" + jobs.length + ": " + j.lbl + " …");
+      api(j.act, j.data).then(function (r) {
+        if (!r.ok) { bad++; return; } ok++;
+        return (j.then || []).reduce(function (p, x) { return p.then(function () { return api("source_delete", { id: x.id }); }).then(function (q) { if (q && q.ok) ok++; else bad++; }); }, Promise.resolve());
+      }).then(next, function () { bad++; next(); });
+    })();
+  });
+  $("ver-del-dev").addEventListener("click", function () { if (verTool) ddOpen(verTool); });
+  $("ver-del-dev-all").addEventListener("click", function () { ddOpen(null); });
 
   /* ── Admin-Vorschau einer bestimmten Version („↗ Öffnen“) ──
      Holt das HTML genau dieser Version und öffnet es in einem neuen Tab, in einem isolierten Rahmen (sandbox, eigener Ursprung):
