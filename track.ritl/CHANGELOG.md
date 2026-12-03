@@ -3,6 +3,16 @@
 GPS-Tracks (GPX) lokal im Browser in 2D und 3D darstellen, analysieren, bearbeiten und animieren · #ritl_track
 Neueste Version oben. Versionen ≤ V1.9 in Google AI Studio entwickelt und nachträglich zusammengefasst (keine Einzelstände erhalten).
 
+## V3.3.39 · 03.12.2026 · DEV
+**Neu**
+- **Home-Bildschirm-App (R-25, S-29):** TRACK.ritl läuft vom iPhone-Home-Bildschirm wie eine App – eigenes Symbol, Vollbild, Statusleiste `black-translucent`, kein Weißblitz beim Start. Loader-Ordner mit Manifest und App-Symbolen. Mobil-Umfang: voll.
+- **Erststart in der App:** ohne Tracks erscheint „keine Daten“ mit Lizenzstand und „Daten aus Backup übernehmen“ (ritl-bk) bzw. „Leer beginnen“.
+- **Zurück in jeder Ansicht:** Modulwechsel legen Verlaufsschritte an, in der App führt der Zurück-Chip im Header zum vorigen Modul.
+**Geändert**
+- **RITL-UI 1.9:** Header am Handy einzeilig (56 px), Tool-Knöpfe im „⋯“-Bottom-Sheet.
+- **Handy-Layout:** Header fest am oberen Rand, Tab-Leiste unten (5 Reiter, Tippziel ≥ 44 px), Fußzeile scrollt am Ende des Inhalts mit.
+- **Ziehen zum Aktualisieren** nur in der App, erst bei deutlichem Ziehen (110 px); bei offenem Fenster oder gesperrter Fläche ohne Wirkung.
+
 ## V3.3.38 · 01.12.2026 · DEV
 **Behoben**
 - **Lizenzfarben für die Bereiche (S-28, I-044):** Die Bereichsfarben der Lizenz kamen in TRACK.ritl nicht an – die Standardfarben standen später im Dokument und überschrieben sie. Die Standardwerte stehen jetzt vorne im `<head>`, die Palette der Lizenz greift danach in Hell und Dunkel. Außerdem steht im Programmcode kein `</head>` mehr als Text, an dem die Lizenzfarben hängen blieben. Sonst ändert sich nichts.
