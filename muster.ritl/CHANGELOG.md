@@ -3,6 +3,28 @@
 Vorlage und Spielwiese für den Skill `/riemer-webapp-design` · #ritl_muster
 Neueste Version oben. Versionen ≤ V2.2 nachträglich aus den veröffentlichten Ständen (Tabelle `tool_versions`) rekonstruiert.
 
+## V3.10.13 · 03.12.2026 · DEV
+**Neu**
+- **Ziehen zum Aktualisieren (A-114):** In der Home-Bildschirm-App lädt MUSTER neu, wenn man ganz oben auf der Seite deutlich nach unten zieht. Eine Pille zeigt „Zum Aktualisieren ziehen“, ab genügend langem Zug „Loslassen zum Aktualisieren“. Kurzes Ziehen löst nichts aus (erst ab etwa 230 px Fingerweg). Nicht aktiv in Eingabefeldern, Dialogen, der fixierten Arbeitsfläche und auf großen Grafiken. Mit ritl-bk-Abgleich zeigt die Pille „Gleiche ab …“.
+
+## V3.10.12 · 03.12.2026 · DEV
+**Geändert**
+- **Header am Handy fest oben (A-114):** Bis 860 px ist der Header wie die Tab-Leiste am Rand fixiert, der Inhalt scrollt darunter. Am Computer läuft der Header weiter aus.
+**Geprüft**
+- `check.mjs` S-29: Header am Handy `fixed`, Oberkante 0 nach dem Scrollen.
+
+## V3.10.11 · 02.12.2026 · DEV
+**Geändert**
+- **Fußzeile klebt am Handy nicht mehr (A-114):** Bis 860 px und in der Home-Bildschirm-App scrollt die Fußzeile am Ende des Inhalts mit (kein `sticky`), damit mehr Bildschirm für den Inhalt bleibt. Bei kurzer Seite sitzt sie weiterhin ganz unten direkt über der Tab-Leiste. Am Computer unverändert.
+**Geprüft**
+- `check.mjs` S-29: Fußzeile nie `sticky`/`fixed`; bei kurzer Seite Fußzeilen-Unterkante = Tab-Leisten-Oberkante.
+
+## V3.10.10 · 02.12.2026 · DEV
+**Behoben**
+- **Fußzeile und Tab-Leiste am iPhone (App, A-114):** Bei kurzer Seite hing die Fußzeile mitten auf der Seite. Jetzt ist `.app` mindestens `100dvh − Tab-Leiste` hoch, die Fußzeile sitzt mit `margin-top:auto` direkt über der Tab-Leiste (ab V3.10.11 ohne Kleben). `html`/`body` haben `min-height:100dvh`, der App-Hintergrund ist `--surface-muted` (kein weißer Streifen unter der Leiste).
+**Geprüft**
+- `check.mjs` S-29 prüft neu: Fußzeilen-Unterkante = Tab-Leisten-Oberkante, Tab-Leiste ganz unten.
+
 ## V3.10.9 · 02.12.2026 · DEV
 **Neu**
 - **MUSTER mobil – Home-Bildschirm-App (Idee I-050 ①+②, Vorlage für Regel S-29):** MUSTER.ritl läuft vom iPhone-Home-Bildschirm wie eine App.
