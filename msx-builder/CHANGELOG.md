@@ -4,6 +4,19 @@
 Start: index.html im Browser öffnen (Chrome/Edge/Firefox) oder auf GitHub Pages ablegen.
 Ein neues Projekt startet mit einer leeren Zeichnung (ab V5.9.9 ohne Beispielzeichnung).
 
+## V5.12 · 03.12.2026 · BETA
+Fasst die DEV-Versionen V5.10.4 bis V5.10.6 seit Beta V5.11 (= V5.10.3) zusammen (Details in den Einträgen darunter).
+
+**Neu**
+- **Stahlträger in allen Größen:** Reihen IPE, HEA und HEB (IPE 80–600, HEA/HEB 100–1000). Export in die MSX nur für **IPE 100–330 und HEA/HEB 100–300** (PROFIS-IDs); die übrigen Größen kannst du zeichnen, der Export ist dann gesperrt.
+- **Erkennung aus der Zeichnung:** I-Kontur in DWG/DXF/PDF wird gemessen und als Stahlträger mit der nächsten Größe vorgeschlagen.
+- **Fang an Stahlträgern** für alle Werkzeuge (Eckpunkte, Flanschmitten, Stegmitte, Kanten).
+- **Einfügepunkt wählbar:** sieben Punkte im I-Symbol (Außenecken, Flanschmitte oben/unten, Stegmitte), Tab / Shift+Tab zum Wechseln.
+- **Bild-Schnitte:** Decke, Wand und Kabelkanal/Lüftungskanal werden aus Schraffuren und Flächen erkannt (Layer „Bild-Flächen“).
+
+**Behoben**
+- Keine Fehltexte mehr in Schraffuren, sehr kleine Rohre werden gefunden, reine Schwarz/Weiß-Bilder werden ausgewertet.
+
 ## V5.11 · 02.12.2026 · BETA
 **Geändert**
 - Freigabe-Fassung, entspricht V5.10.3 (DEV) – nur umbenannt, Inhalt unverändert.
