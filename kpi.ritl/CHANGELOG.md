@@ -1,0 +1,50 @@
+# CHANGELOG – KPI.ritl (RIEMER Tools)
+
+Zielmanagement: Ziele je Rolle, Mitarbeiter mit individuellen Zielwerten, Bonus/Merit, Jahresverlauf und Dashboard für Teamleiter · #ritl_kpi
+Neueste Version oben.
+
+## V1.0.2 · 03.12.2026 · DEV
+Gemeinsamer Personalstand mit STAFF.ritl (Idee I-053, Schnitt ①, A-120). STAFF bleibt führend, KPI liest nur – alles lokal, kein Server.
+
+**Neu**
+- MITARBEITER › „Aus STAFF übernehmen …“: liest den Personalstand von STAFF.ritl im selben Browser. Personen suchen, nach Team filtern und auswählen; je Person **Rolle** (aktuelle Rolle in KPI) und **Teamleiter** ergänzen – Teamleiter vorbelegt aus STAFF „Berichtet an“ (sonst Teamleitung). Team und E-Mail kommen mit; „Rolle für neue Auswahl“ füllt die Rolle für mehrere Personen vor.
+- Gleichnamige, von Hand angelegte Mitarbeiter werden verknüpft statt doppelt angelegt.
+- Erneutes Übernehmen gleicht Name, Team, E-Mail und den Teamleiter-Vorschlag der verknüpften Mitarbeiter ab; von Hand geänderte Teamleiter, Ziele und individuelle Werte bleiben.
+- Hinweis „nicht mehr in STAFF“ bei Mitarbeitern, die es in STAFF nicht mehr gibt (löschen nur von Hand); Kennzeichen „STAFF“ bei verknüpften Mitarbeitern.
+- Mitarbeiter-Dialog: neue Felder Team und E-Mail (optional).
+
+**Geändert**
+- Ohne STAFF-Daten im Browser erklärt der Dialog, dass Mitarbeiter wie bisher mit „+ Mitarbeiter“ angelegt werden.
+
+## V1.0.1 · 03.12.2026 · DEV
+Nachbesserung nach der Abnahme (A-118), Stand MUSTER.ritl V3.10.13 mobil.
+
+**Neu**
+- Home-Bildschirm-App: deutlich nach unten ziehen lädt neu (Hinweis-Pille „Zum Aktualisieren ziehen“ / „Loslassen zum Aktualisieren“).
+
+**Geändert**
+- Am Handy bleibt der Header fest oben; die Seite federt beim Überscrollen nicht mehr nach.
+
+**Behoben**
+- Einheit eines Ziels wird beim Wiederherstellen eines Backups bzw. Imports auf die erlaubten Werte begrenzt und sicher angezeigt.
+
+## V1.0.0 · 02.12.2026 · DEV
+Neues Tool aus Peters Prototyp „Engineering Ziele 2027 V1.0“ (Idee I-051, Schnitt ①), aufgebaut nach MUSTER.ritl.
+
+**Neu**
+- Module als Ribbon: **DASHBOARD** (Filter Teamleiter · Rolle · Mitarbeiter, Kennzahlen, Tabelle Zielerreichung), **ROLLENZIELE** (alle Ziele der Rolle), **MITARBEITER** (individuelles Ziel, Outstanding und Ist-Wert je Ziel – leer gilt der Rollenwert), **BONUS**, **MERIT** (myContribution), **VERLAUF** (12 Monatswerte je Ziel, Balken mit Ziellinie) und **VORLAGEN** (Zielarten, „Für Rolle verwenden“).
+- Startvorlage (Engineering, Basis 2026): alle 13 Zielarten und 10 Rollen mit Gewichtung des Prototyps.
+- Ziel-Dialog mit Bereich, Vorlage, Dimension, KPI, Gewichtung, Einheit, Referenz, Zielwert (Strong 1.0), Outstanding (2.0), Ist-Wert, Bewertungsrichtung (höher/niedriger/qualitativ), Datenquelle (Text + Link), Verantwortlich, Zieldefinition und Maßnahmen.
+- Bewertung Limited / Strong / Outstanding wie im Prototyp; Kachel „Gewichtung Rolle“ zeigt, ob die Summe 100 % ergibt.
+- RIEMER-Design: Header RITL-UI 1.8, Hell/Dunkel, DE/EN, Bereichsfarben (a Übersicht/Rolle · b Ziele und Mitarbeiter · c Auswertung · d Vorlagen), klappbare Boxen mit „Alle auf/zu“, Dialoge mit Enter = Speichern und Esc = Abbrechen.
+- Module im Link (`#dashboard`, `#rollenziele`, `#mitarbeiter`, `#bonus`, `#merit`, `#verlauf`, `#vorlagen`), Zurück im Browser bzw. in der App.
+- Handy und Home-Bildschirm-App: Tab-Leiste unten (4 Module + „Mehr“), Fenster als Bottom-Sheet, eigenes App-Symbol, Fußzeile scrollt am Handy mit.
+- Backup (ritl-bk) in drei Stufen: Datei `Backup_KPI-ritl.json`, OneDrive-/SharePoint-Ordner; Server-Abgleich standardmäßig aus (personenbezogene Daten). Daten-Export des Prototyps (`*_Daten.json`) lässt sich als Backup wiederherstellen.
+- Export XLSX/PPTX (ritl-export): Zielerreichung (Dashboard), Rollen und Ziele aller Rollen, Jahresverlauf der Rolle.
+
+**Behoben (gegenüber dem Prototyp)**
+- Startfehler: Der Prototyp brach beim Start ab (Knopf `#addEmployeeTop` fehlte) und zeigte weder Rollen noch Ziele.
+
+**Noch nicht enthalten (Schritt ② und ③)**
+- Zieljahr wählbar und „Ziele ins neue Jahr übernehmen“, Vorlagen und Rollen-Vorlagen editierbar, Gewichtungsprüfung mit Hinweis, Gesamtbewertung je Mitarbeiter.
+- XLSX-Auswertung je Mitarbeiter und PDF/Druck der Zielvereinbarung.
