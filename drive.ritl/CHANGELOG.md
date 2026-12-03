@@ -3,6 +3,14 @@
 Fahrtenbuch, Fahrzeuge, Tanken, Werkstatt, Pickerl §57a und Statistik · #ritl_drive
 Neueste Version oben.
 
+## V2.4.10 · 03.12.2026 · DEV
+**Neu**
+- **Home-Bildschirm-App (Regel S-29, Rollout R-25, Mobil-Umfang „voll“):** DRIVE.ritl lässt sich am iPhone über „Teilen → Zum Home-Bildschirm“ als App ablegen (eigenes Symbol, Manifest im Loader-Ordner, Statusleiste durchscheinend, kein Weißblitz im Dunkelmodus). In der App gibt es in jedem Modul einen Zurück-Chip, beim ersten Start ohne Daten die Wahl „Daten aus Backup übernehmen“ oder leer beginnen, und beim Zurückkommen nach mehr als 5 Minuten einen Abgleich.
+- **Ziehen zum Aktualisieren** in der App bewusst deutlich (erst ab ≈ 220 px Fingerweg, Schwelle 110 px).
+**Geändert**
+- RITL-UI 1.9: Header am Handy einzeilig (≤ 64 px), „Schnell erfassen“ bleibt angeheftet, alles andere im „⋯“-Bottom-Sheet.
+- Handy-Layout wie MUSTER mobil: Header und Tab-Leiste fest am Rand, Fußzeile scrollt mit dem Inhalt und sitzt über der Tab-Leiste, Hinweise (Toast) über der Tab-Leiste.
+
 ## V2.4.9 · 28.11.2026 · DEV
 **Geändert**
 - **Bereichsfarben eindeutig (S-28):** eine Farbe = eine Funktion im ganzen Tool. Zone a (Blau): Übersicht/Status – Überblick, Summen, Tankstatistik, Statistik-Kennzahlen, Service-Fälligkeit, Pickerl je Fahrzeug, Fristen §57a · Zone b (Laubgrün): Arbeiten/Eingabe – Fahrten, Tankvorgänge, Werkstatt & Kosten, Werkstätten, Begutachtungen, Fahrzeuge, Orte & Fahrer, Vergleich einstellen · Zone c (Bernstein): Auswertung – Diagramm, Fahrtzwecke, Kosten je Fahrzeug · Zone d (Violett): Einstellungen. Gegenüber V2.4.8 lag Zone c doppelt (Fristen und Auswertung); die Fristen sind jetzt Zone a, die Begutachtungsliste Zone b.
