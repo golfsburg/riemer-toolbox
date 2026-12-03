@@ -3,6 +3,17 @@
 Medikamenten-Plan: Tages- und Wochenübersicht, wann welches Medikament eingenommen wird – zum Abhaken · #ritl_med
 Neueste Version oben.
 
+## V1.0.4 · 03.12.2026 · DEV
+**Neu**
+- **Home-Bildschirm-App (S-29, R-25):** MED läuft vom iPhone-Home-Bildschirm wie eine App (Manifest, Symbole 180/192/512/maskable, Statusleiste `black-translucent`, kein Weißblitz). Mobil-Umfang: voll.
+- Zurück-Chip in der App auch in der Plan-Bearbeitung (schließt die Bearbeitung); Modulwechsel bleiben im Verlauf.
+- Erststart in der App: Lizenz und „Daten aus Backup übernehmen“ oder leer beginnen.
+- Beim Zurückkommen in die App (nach längerer Pause): Ansicht neu zeichnen, Backup-Abgleich anstoßen.
+
+**Geändert**
+- RITL-UI 1.9: Header am Handy einzeilig, „⋯“-Menü als Bottom-Sheet.
+- Handy: Tab-Leiste unten einzeilig (4 Reiter, nur Symbol + Name), Fußzeile scrollt am Ende des Inhalts mit, Header fest am oberen Rand, Tippziele ≥ 44 px.
+
 ## V1.0.3 · 02.12.2026 · DEV
 **Behoben**
 - Mobil: Tipp auf „Datum wählen“ (Tag, Woche, Zeitraum) öffnet jetzt die Kalenderauswahl. Das Datumsfeld liegt unsichtbar über der Anzeige und nimmt den Tipp direkt entgegen.
