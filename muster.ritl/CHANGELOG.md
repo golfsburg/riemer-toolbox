@@ -3,6 +3,10 @@
 Vorlage und Spielwiese für den Skill `/riemer-webapp-design` · #ritl_muster
 Neueste Version oben. Versionen ≤ V2.2 nachträglich aus den veröffentlichten Ständen (Tabelle `tool_versions`) rekonstruiert.
 
+## V3.10.13 · 03.12.2026 · DEV
+**Neu**
+- **Ziehen zum Aktualisieren (A-114):** In der Home-Bildschirm-App lädt MUSTER neu, wenn man ganz oben auf der Seite deutlich nach unten zieht. Eine Pille zeigt „Zum Aktualisieren ziehen“, ab genügend langem Zug „Loslassen zum Aktualisieren“. Kurzes Ziehen löst nichts aus (erst ab etwa 230 px Fingerweg). Nicht aktiv in Eingabefeldern, Dialogen, der fixierten Arbeitsfläche und auf großen Grafiken. Mit ritl-bk-Abgleich zeigt die Pille „Gleiche ab …“.
+
 ## V3.10.12 · 03.12.2026 · DEV
 **Geändert**
 - **Header am Handy fest oben (A-114):** Bis 860 px ist der Header wie die Tab-Leiste am Rand fixiert, der Inhalt scrollt darunter. Am Computer läuft der Header weiter aus.
