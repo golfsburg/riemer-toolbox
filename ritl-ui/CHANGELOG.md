@@ -4,6 +4,18 @@ Quelle: `ritl-ui/ritl-ui.html` · verwaltet im Lizenz-Admin unter **Header · RI
 Der Lizenzserver ersetzt in jedem Tool den Block `<!--ritl-ui:start--> … <!--ritl-ui:end-->` beim Ausliefern durch die neueste aktive Version aus dem Kanal der Lizenz (Dev sieht Dev + Beta + Stabil, Beta sieht Beta + Stabil).
 Neueste Version oben.
 
+## 1.9 · 03.12.2026 · Dev
+**Neu – Header am Handy einzeilig (A-119, Regel S-29)**
+- **Eine Zeile bis 620 px:** 56 px hoch (plus Safe-Area in der App) statt bisher bis zu drei Zeilen. Links Zurück-Chip (nur App), App-Bild, `NAME.ritl` (kürzt mit „…“) und Badges; rechts **Apps-Kachel** (Toolbox), angeheftete Tool-Knöpfe und **„⋯“**.
+- **„⋯“ öffnet ein Bottom-Sheet** (`#ritl-more-sh`) mit Name, Version · Datum und Projektname im Kopf, allen übrigen Tool-Knöpfen (Symbol, Text, Erklärung) und den System-Knöpfen **Anleitung, Sprache, Hell/Dunkel, Anmelden/Abmelden, Kontakt**. Ein Eintrag löst den Original-Knopf aus – Tools brauchen keinen eigenen Code. Schließen mit ×, Tippen daneben oder Esc; die Seite dahinter steht (Overlay-Sperre aus 1.7).
+- **Anheften (optional, höchstens zwei):** `data-ritl-pin` am Knopf in `[data-ritl-actions]` oder am Header eine ID-Liste, z. B. `data-ritl-pin="ritl-doc-spe"` für „Speichern“ bei Dokument-Tools. Ohne Angabe bleiben nur Apps-Kachel und „⋯“ sichtbar.
+- **Tippziele 44 px** für Zurück, Apps-Kachel, Pins und „⋯“.
+- Badges sparen Platz: Edition „Standard“ ab 420 px Breite ausgeblendet, Projektname dort nur als „•“ (ungespeichert), voller Name im Sheet-Kopf.
+- API `RITLUI.mehr(true|false)`, `RITLUI.pins()`; Ereignis `ritl:mehr {offen}`.
+
+**Unverändert**
+- Über 620 px (Tablet, Computer) wie 1.8.
+
 ## 1.8 · 02.12.2026 · Dev
 **Neu – Home-Bildschirm-App (Regel S-29, Idee I-050)**
 - **App-Modus:** Vom Home-Bildschirm gestartet (`navigator.standalone` bzw. `display-mode: standalone`) setzt RITL-UI `html[data-ritl-app]` und `RITLUI.app`. Statusleiste `black-translucent`: dunkler Streifen unter der Uhrzeit, Header mit Safe-Area oben, `--ritl-top` für klebende Leisten.

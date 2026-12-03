@@ -14,6 +14,10 @@ Neueste Version oben.
 - RITL-UI 1.9: Header am Handy einzeilig, „⋯“-Menü als Bottom-Sheet.
 - Handy: Tab-Leiste unten einzeilig (4 Reiter, nur Symbol + Name), Fußzeile scrollt am Ende des Inhalts mit, Header fest am oberen Rand, Tippziele ≥ 44 px.
 
+## V1.0.3 · 02.12.2026 · DEV
+**Behoben**
+- Mobil: Tipp auf „Datum wählen“ (Tag, Woche, Zeitraum) öffnet jetzt die Kalenderauswahl. Das Datumsfeld liegt unsichtbar über der Anzeige und nimmt den Tipp direkt entgegen.
+
 ## V1.0.2 · 02.12.2026 · DEV
 **Geändert**
 - Backup-Hinweis: Beim zentralen Backup (Stufe C) liegen Pläne und Einnahmen (Gesundheitsdaten) auf dem RIEMER-Server; die Server-Stufe ist freiwillig (Anleitung und Backup-Dialog).
