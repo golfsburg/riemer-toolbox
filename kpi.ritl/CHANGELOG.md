@@ -3,6 +3,44 @@
 Zielmanagement: Ziele je Rolle, Mitarbeiter mit individuellen Zielwerten, Bonus/Merit, Jahresverlauf und Dashboard für Teamleiter · #ritl_kpi
 Neueste Version oben.
 
+## V1.1.2 · 03.12.2026 · DEV
+**Behoben**
+- Umstellung von V1.1.0: Personen ohne Rollenzuordnung gingen samt Ist-Einträgen verloren – sie kommen jetzt mit allen Einträgen in die Rolle „Ohne Rolle (aus V1.1.0)“ des letzten Zieljahrs (Hinweis beim Start).
+- Übersetzungen: alle neuen Texte (auch Rückfragen und Meldungen) als EN-Vorlage vorbereitet.
+
+**Neu**
+- Backup: Abschnitt **„Stand vor V1.1.1“** – der V1.1.0-Bestand (Mitarbeiter jahresübergreifend) lässt sich herunterladen oder wiederherstellen.
+- Hinweis, wenn der Stand vor der Umstellung wegen vollem Speicher nicht gesichert werden konnte.
+
+**Geändert**
+- Wiederherstellen eines Backups (auch „Stand vor V1.1“) warnt jetzt klar: ersetzt **alle** Zieljahre.
+- Mitarbeiter anlegen: Gibt es eine gleichnamige Person in einem anderen Jahr, fragt KPI nach, ob es dieselbe Person ist (gleiche ID) – sonst wird eine neue Person angelegt.
+
+## V1.1.1 · 03.12.2026 · DEV
+**Geändert**
+- **Mitarbeiter gelten je Jahr** (Entscheidung Peter, 03.12.2026): Jedes Zieljahr hat seine eigene Mitarbeiterliste mit Rolle, Teamleiter, individuellen Zielwerten und den Ist-Einträgen des Jahres. Personalveränderungen in einem Jahr wirken nicht auf andere (z. B. abgeschlossene) Jahre. Dieselbe Person behält in allen Jahren ihre ID; wird sie in einem weiteren Jahr mit gleichem Namen bzw. gleicher STAFF-Verknüpfung angelegt, wird die ID übernommen (ohne Ist-Einträge).
+- Ist-Einträge liegen direkt im Jahr – ein Jahr ist damit in sich geschlossen.
+- „Jahr hinzufügen“: Die Übernahme der Mitarbeiter (Rolle und Teamleiter, ohne Ist-Werte und ohne Ausgeschiedene) ist jetzt standardmäßig aus – das neue Jahr startet leer mit der Startvorlage.
+- „Jahr löschen“ entfernt das Jahr mit seinen Mitarbeitern und Ist-Einträgen; andere Jahre bleiben unverändert.
+
+**Neu**
+- Mitarbeiter: Kennzeichen **„Ausgeschieden“** je Zieljahr (Badge in der Liste).
+
+**Migration**
+- Bestände von V1.1.0 (DEV) werden auf Mitarbeiter je Jahr umgestellt: Ist-Einträge kommen in das Jahr ihres Datums (bzw. in das Jahr der Person, in dem es das Ziel gibt) – verlustfrei; der Stand vorher wird zusätzlich gesichert. Bestände bis V1.0.11 werden wie in V1.1.0 zum bisherigen Zieljahr (2027).
+
+## V1.1.0 · 03.12.2026 · DEV
+**Neu**
+- **Mehrere Zieljahre im selben Bestand** (I-057, Schritt 1): Oben im Header steht das Zieljahr (z. B. „2027 ▾“). Ein Klick öffnet die Liste der Jahre – alle Ansichten (Rollenziele, Mitarbeiter, Dashboard, Verlauf, Bonus/Merit, Werte-Dialoge, XLSX-Import und Export) beziehen sich auf das gewählte Jahr. Das gewählte Jahr bleibt beim nächsten Öffnen erhalten.
+- **„Jahr hinzufügen“**: legt ein Jahr mit der Startvorlage (Rollen und Ziele, Basis 2026) an und ordnet auf Wunsch die Mitarbeiter mit Rolle und Teamleiter aus dem gewählten Jahr zu – so lässt sich z. B. 2026 nachträglich mit Ist-Werten füllen („Werte …“ oder „Ist-Werte importieren …“). „Jahr … löschen“ entfernt ein Jahr (nur wenn mehr als eines besteht). Kopieren aus dem Vorjahr, Referenzwert aus dem Vorjahres-Ist und Status je Jahr folgen in einem weiteren Schritt.
+- Backup: Abschnitt **„Stand vor V1.1 (ein Zieljahr)“** – der Bestand vor der Umstellung wird beim ersten Start automatisch gesichert und lässt sich herunterladen oder wiederherstellen.
+
+**Geändert**
+- Datenmodell: Rollen, Ziele, Gewichte und Schwellen gelten je Jahr; Mitarbeiter und ihre datierten Ist-Einträge gelten jahresübergreifend (ein Eintrag gehört über sein Datum zum Jahr); Rolle, Teamleiter und individuelle Zielwerte je Mitarbeiter gelten je Jahr. Der bisherige Bestand wird beim ersten Start verlustfrei zum Jahr 2027 (bzw. dem bisherigen Zieljahr).
+- Mitarbeiter löschen entfernt die Person nur aus dem gewählten Jahr, wenn sie auch in einem anderen Jahr geführt wird; eine Person mit gleichem Namen bzw. gleicher STAFF-Verknüpfung aus einem anderen Jahr wird beim Anlegen wiederverwendet (Ist-Einträge bleiben).
+- XLSX-Import: Zeilen mit Datum in einem anderen angelegten Jahr werden mit Hinweis „gehört zum Zieljahr …“ nicht übernommen – dort importieren.
+- Backup-Format 2 (alle Jahre); ältere KPI-Versionen melden „Sicherung ist neuer als diese App“ statt Daten falsch zu lesen. Backups bis V1.0.11 lassen sich weiter wiederherstellen.
+
 ## V1.0.11 · 03.12.2026 · DEV
 **Geändert**
 - VERLAUF: „Alte Rollenwerte entfernen …“ ist immer sichtbar und bei Zielen ohne Altwerte ausgegraut (Entscheidung Peter, 03.12.2026).
