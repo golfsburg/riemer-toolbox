@@ -3,6 +3,10 @@
 Präsentationen aus Abschnitten zusammenstellen (DECK.ritl) und Meetings planen (TIMING.ritl) · #ritl_pptx
 Neueste Version oben. Ältere Versionen siehe Admin › Tools › Versionen (Tabelle `tool_versions`); dieser CHANGELOG beginnt mit V2.9.
 
+## V3.8.9 · 03.12.2026 · DEV
+**Neu**
+- **TIMING: Agenda als HTML im Kalendereintrag (I-056):** Die ICS-Datei enthält je Termin zusätzlich `X-ALT-DESC;FMTTYPE=text/html` mit einer Agenda-Tabelle (Uhrzeit von–bis, Thema, Verantwortlich, Raum; Pausen grau; Tages-Überschrift bei mehrtägigen Meetings; ohne Notizen und Beteiligte). Outlook (Desktop) zeigt die Tabelle, Google/Apple und andere zeigen weiter den bisherigen Text (`DESCRIPTION`, unverändert). Kein Schalter. Nur einfache Tabelle mit Inline-Styles (Outlook-tauglich), alle Texte maskiert, Zeilen nach RFC 5545 gefaltet.
+
 ## V3.8.7 · 01.12.2026 · DEV
 **Behoben**
 - **Export-Dialog gestylt:** Der Gesamt-Export-Dialog (Header-Knopf „Export“) erschien ohne Stil (Browser-Standardrahmen, kein abgedunkelter Hintergrund). Ursache: PPTX.ritl hatte keine allgemeine `dialog`-Gestaltung, der Baustein ritl-export bringt nur das Innenlayout mit. Jetzt eigene Host-Regeln für `dialog.ritl-rexp` (Rahmen, Rundung, Kopf/Inhalt/Fuß, abgedunkelter `::backdrop`), hell/dunkel, Desktop und Handy. Der Block ritl-export ist unverändert.
