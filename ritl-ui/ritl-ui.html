@@ -1,6 +1,6 @@
 <!--ritl-ui:start-->
 <style id="ritl-ui-css">
-/* RITL-UI 1.8 – zentraler Header der RIEMER Tools. Wird vom Lizenzserver beim Ausliefern durch die aktuelle Version ersetzt.
+/* RITL-UI 1.9 – zentraler Header der RIEMER Tools. Wird vom Lizenzserver beim Ausliefern durch die aktuelle Version ersetzt.
    Maße nach PPTX.ritl (Standard): Header 64 px, App-Bild 38 px, Titel 22 px, Eyebrow 10,5 px, Chips 34 px.
    Rechts immer kompakt: Tool-Knöpfe als eckige Chips nur mit Symbol, System-Knöpfe als runde Chips. Nur Tokens der Farbkarte –
    Ausnahme: Schriftzug „RIEMER Tools“ und Toolbox-Logo bleiben auch bei Lizenz-Farben im RIEMER-Blau (Marke).
@@ -9,7 +9,9 @@
    Ab 1.7 Overlay-Sperre: Solange eine überlagernde Ebene offen ist (dialog[open]:modal oder [data-ritl-overlay] sichtbar),
    scrollt die Seite dahinter nicht – weder Rad noch Touch noch Tastatur. overscroll-behavior:contain nur in Overlays.
    Ab 1.8 Home-Bildschirm-App (S-29): html[data-ritl-app] im Standalone-Modus, dunkler Streifen unter der Statusleiste
-   (black-translucent), Zurück-Chip, Offline-Pille, Installationshinweis (iOS-Safari, einmal je Gerät), Erststart in der App. */
+   (black-translucent), Zurück-Chip, Offline-Pille, Installationshinweis (iOS-Safari, einmal je Gerät), Erststart in der App.
+   Ab 1.9 Handy einzeilig (≤ 620 px, S-29): eine Zeile 56 px, rechts Apps-Kachel · angeheftete Tool-Knöpfe (data-ritl-pin) · „⋯“;
+   „⋯“ öffnet ein Bottom-Sheet mit allen übrigen Tool-Knöpfen und den System-Knöpfen. Tippziele 44 px. Desktop unverändert. */
 header[data-ritl-header]{position:relative;z-index:40;background:var(--surface);border-bottom:1px solid var(--line);font-family:var(--sans,"Inter",system-ui,sans-serif)}
 header[data-ritl-header]:not(.ritl-h)>*{visibility:hidden}
 .ritl-in{max-width:var(--page-max,2048px);margin:0 auto;height:64px;padding:0 22px;display:flex;align-items:center;gap:20px;box-sizing:border-box}
@@ -93,13 +95,60 @@ html[data-ritl-app] .ritl-back:not([hidden]){display:inline-grid}
 @media(max-width:1000px){.ritl-ver{display:none}}
 @media(max-width:900px){.ritl-wm{display:none}}
 @media(max-width:860px){.ritl-docn{font-size:13px;max-width:34vw}.ritl-in{height:56px;padding:0 16px;gap:12px}.ritl-eb{display:none}.ritl-icon{width:32px!important;height:32px!important}.ritl-id{gap:10px}.ritl-title{font-size:19px}.ritl-act{gap:8px}}
-@media(max-width:620px){.ritl-in{height:auto;flex-wrap:wrap;padding:8px 14px;row-gap:8px}.ritl-id{flex:1 1 auto}
- .ritl-act{order:3;width:100%;margin-left:0;justify-content:space-between;flex-wrap:wrap;row-gap:6px}.ritl-tb{margin-left:auto}}
-@media(max-width:400px){.ritl-tb{display:none}.ritl-tool,.ritl-sys{gap:4px}}
-@media print{header[data-ritl-header]{position:static}.ritl-act{display:none}#ritl-hs,#ritl-start,html[data-ritl-app]::before{display:none!important}}
+/* ── Handy einzeilig (ab 1.9, S-29): ≤ 620 px eine Zeile 56 px – links Zurück · App-Bild · Name · Badges, rechts Apps-Kachel ·
+   angeheftete Tool-Knöpfe (data-ritl-pin, höchstens 2) · „⋯“. Alles andere (Tool-Knöpfe, ?, DE/EN, Hell/Dunkel, Abmelden) im Bottom-Sheet. ── */
+.ritl-more{display:none}
+.ritl-more svg{width:20px;height:20px}
+@media(max-width:620px){
+ .ritl-in{height:56px;padding:0 8px 0 12px;gap:6px}
+ .ritl-id{flex:1 1 auto;min-width:0;gap:8px}
+ .ritl-icon{width:28px!important;height:28px!important}
+ .ritl-tt{flex:1 1 auto}
+ .ritl-title{font-size:17px;overflow:hidden}
+ .ritl-title .ritl-nm{flex:0 1 auto;min-width:2.2em}
+ .ritl-pill{margin-left:6px;padding:1px 5px;font-size:10px;line-height:14px;letter-spacing:.5px}
+ .ritl-pill.beta,.ritl-pill.dev,.ritl-pill.net,.ritl-pill.off{margin-left:4px}
+ .ritl-docn{font-size:12px;max-width:24vw;margin-left:6px}
+ .ritl-act{gap:0;margin-left:auto}
+ .ritl-sys,.ritl-wm,.ritl-mid,.ritl-tool .ritl-docsep{display:none!important}
+ header[data-ritl-header]:not(.ritl-mess) .ritl-tool>:not(.ritl-pin){display:none!important}
+ .ritl-tb{order:1;margin:0;width:44px;height:44px;display:inline-grid;place-items:center;border-radius:12px}
+ .ritl-tb svg{width:28px;height:28px}
+ .ritl-tool{order:2;gap:0}
+ .ritl-more{order:3;display:inline-grid}
+ .ritl-tool>.ritl-pin,.ritl-in .ritl-chip.ritl-more,.ritl-in .ritl-chip.ritl-back{width:auto;min-width:44px;height:44px;padding:0 10px;border-color:transparent;background:transparent;border-radius:12px}
+ .ritl-in .ritl-chip.ritl-back{padding:0;margin-left:-8px}
+ .ritl-tool>.ritl-pin svg{width:20px;height:20px}
+ .ritl-tool>.ritl-pin:active,.ritl-in .ritl-chip:active,.ritl-tb:active{background:var(--surface-muted)}
+}
+@media(max-width:420px){.ritl-pill.std{display:none}.ritl-docn{font-size:0;line-height:18px;margin-left:2px;max-width:none}.ritl-docn i{font-size:15px;margin-left:2px}}
+@media(max-width:380px){html[data-ritl-app] .ritl-back:not([hidden])+.ritl-icon{display:none}}
+/* Bottom-Sheet „⋯“ (R-17): über Header (fest, z-index 46), Tab-Leiste (45) und Tool-Menüs, unter Erststart/Hinweis/Sperrfenster */
+#ritl-more-sh{position:fixed;inset:0;z-index:2147483300;display:flex;align-items:flex-end;justify-content:center;background:rgba(15,20,28,.45);font:400 15px/1.3 var(--sans,"Inter",system-ui,sans-serif)}
+#ritl-more-sh>div{width:min(560px,100%);max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px));overflow:auto;box-sizing:border-box;padding:8px 12px calc(12px + env(safe-area-inset-bottom,0px));border-radius:18px 18px 0 0;background:var(--surface);color:var(--ink);box-shadow:0 -10px 40px rgba(0,0,0,.25);animation:ritl-sh-in .18s ease-out}
+@keyframes ritl-sh-in{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){#ritl-more-sh>div{animation:none}}
+#ritl-more-sh .grip{width:38px;height:5px;margin:0 auto 6px;border-radius:3px;background:var(--line2)}
+#ritl-more-sh .kopf{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 0 0 4px}
+#ritl-more-sh .kopf b{font:800 17px/1.2 var(--sans,"Inter",system-ui,sans-serif)}#ritl-more-sh .kopf b span{color:var(--accent-text)}
+#ritl-more-sh .kopf small{display:block;margin-top:2px;font:500 11.5px/1.3 var(--mono,"JetBrains Mono",ui-monospace,monospace);letter-spacing:.5px;color:var(--muted)}
+#ritl-more-sh .kopf .x{margin-left:auto;flex:none;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--muted);font:400 24px/1 var(--sans,"Inter",system-ui,sans-serif);cursor:pointer}
+#ritl-more-sh h3{margin:12px 4px 6px;font:600 11px/1 var(--sans,"Inter",system-ui,sans-serif);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+#ritl-more-sh .ls{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+#ritl-more-sh .it{display:flex;align-items:center;gap:14px;width:100%;min-height:48px;padding:0 14px;border:0;border-top:1px solid var(--line);background:transparent;color:var(--ink);font:500 15px/1.25 var(--sans,"Inter",system-ui,sans-serif);text-align:left;text-decoration:none;cursor:pointer;box-sizing:border-box}
+#ritl-more-sh .it:first-child{border-top:0}
+#ritl-more-sh .it:active,#ritl-more-sh .it:hover{background:var(--surface-muted)}
+#ritl-more-sh .it:disabled{opacity:.45;cursor:default}
+#ritl-more-sh .it .ic{flex:none;width:24px;display:grid;place-items:center;color:var(--accent-text);font:700 15px/1 var(--sans,"Inter",system-ui,sans-serif)}
+#ritl-more-sh .it .ic svg{width:20px;height:20px}
+#ritl-more-sh .it .tx{flex:1;min-width:0}
+#ritl-more-sh .it .tx small{display:block;margin-top:1px;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ritl-more-sh .it .nb{flex:none;font:600 12px/1 var(--mono,"JetBrains Mono",ui-monospace,monospace);color:var(--muted)}
+#ritl-more-sh :is(button,a):focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+@media print{header[data-ritl-header]{position:static}.ritl-act{display:none}#ritl-hs,#ritl-start,#ritl-more-sh,html[data-ritl-app]::before{display:none!important}}
 </style>
 <script id="ritl-ui-js">
-/* RITL-UI 1.8 – baut den Header aus <header data-ritl-header …> auf. Attribute:
+/* RITL-UI 1.9 – baut den Header aus <header data-ritl-header …> auf. Attribute:
    data-name="MUSTER" (Pflicht) · data-eyebrow="…" · data-tool="muster-ritl" · data-ver="V2.8" · data-date="16.11.2026"
    data-help="none" (ohne Anleitung) · data-lang="none" (ohne DE/EN) · data-login="URL" (Anmelden-Ziel)
    Kinder: [data-ritl-icon] (App-Bild, SVG) · [data-ritl-center] (optional, Mitte) · [data-ritl-actions] (Tool-Knöpfe: Symbol + Text in <span class="lbl"> – der Text erscheint als Tooltip)
@@ -131,10 +180,19 @@ html[data-ritl-app] .ritl-back:not([hidden]){display:inline-grid}
      Lizenzstand + „Daten aus Backup übernehmen …“ (backup() bzw. window.RITLBK.open()) oder „Leer beginnen“.
      Lebenszyklus: ritl:sichern {grund: hidden|pagehide} beim Verlassen, ritl:zurueck {weg (ms), persisted} beim Zurückkommen;
      in der App an einem neuen Tag (online, keine Eingabe, keine offene Ebene) einmal neu laden → Loader prüft die Lizenz.
-     theme-color folgt Hell/Dunkel. */
+     theme-color folgt Hell/Dunkel.
+   Handy einzeilig (ab 1.9, Regel S-29): ≤ 620 px steht der Header in EINER Zeile (56 px + Safe-Area): links Zurück-Chip, App-Bild,
+     NAME.ritl, Badges (Edition – Standard ≤ 420 px ausgeblendet –, DEV/BETA, OFFLINE, Projektname – ≤ 420 px nur „•“, Name im Sheet-Kopf); rechts Apps-Kachel (Toolbox),
+     höchstens zwei angeheftete Tool-Knöpfe und „⋯“ (#ritl-more). Anheften: Attribut data-ritl-pin am Knopf in [data-ritl-actions]
+     oder am Header eine Liste von IDs (data-ritl-pin="ritl-doc-spe" für die Dokument-Knöpfe aus RITL-UI). Ohne Angabe: keine Pins.
+     „⋯“ öffnet das Bottom-Sheet #ritl-more-sh (data-ritl-overlay, R-17): Kopf mit Name + Version · Datum, Abschnitt „Aktionen“
+     (alle sichtbaren, nicht angehefteten Tool-Knöpfe mit Symbol und Text; ausgeblendete/hidden Knöpfe fehlen, disabled bleibt disabled)
+     und „System“ (Anleitung, Sprache, Hell/Dunkel, Anmelden/Abmelden, Kontakt). Ein Eintrag löst synchron den Original-Knopf aus
+     (Nutzer-Geste bleibt erhalten – Datei-Dialog, Teilen). Schließen: ×, Tipp daneben, Esc, Breite > 620 px. API: RITLUI.mehr(true|false).
+     Ereignis ritl:mehr {offen}. Desktop und Tablet (> 620 px) unverändert. */
 (function () {
   "use strict";
-  var VERSION = "1.8";
+  var VERSION = "1.9";
   var h = document.querySelector("header[data-ritl-header]");
   if (!h || h.classList.contains("ritl-h")) return;
   var d = h.dataset, R = window.RITL || {}, root = document.documentElement;
@@ -147,6 +205,7 @@ html[data-ritl-app] .ritl-back:not([hidden]){display:inline-grid}
     moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
     out: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>',
     "in": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5M15 12H3"/></svg>',
+    more: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',
     tb: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="18" height="18" rx="5" fill="#C9DAF5"/><rect x="26" y="4" width="18" height="18" rx="5" fill="#8FB0E3"/><rect x="4" y="26" width="18" height="18" rx="5" fill="#8FB0E3"/><rect x="26" y="26" width="18" height="18" rx="5" fill="#1F5FC2"/><rect x="31" y="33.5" width="8" height="3" rx="1.5" fill="#FFFFFF"/><rect x="33.5" y="31" width="3" height="8" rx="1.5" fill="#FFFFFF"/></svg>'
   };
   function E(tag, attrs, html) {
@@ -219,6 +278,9 @@ html[data-ritl-app] .ritl-back:not([hidden]){display:inline-grid}
   act.appendChild(E("a", { cls: "ritl-wm notr", href: "mailto:toolbox@riemer.co", title: "Kontakt: toolbox@riemer.co" }, "RIEMER <span>Tools</span>"));
   // Marker: der Lizenzserver fügt bei vorhandenem Kit keinen eigenen Abmelden-Knopf / kein Logo ein
   var mk = E("span", { id: "ritl-logout", hidden: "" }); act.appendChild(mk);
+  // „⋯“ (ab 1.9): nur ≤ 620 px sichtbar, öffnet das Bottom-Sheet mit allen übrigen Aktionen
+  var more = E("button", { type: "button", cls: "ritl-chip ritl-more", id: "ritl-more", title: "Weitere Aktionen", "aria-label": "Weitere Aktionen", "aria-haspopup": "dialog", "aria-expanded": "false" }, I.more);
+  act.appendChild(more);
 
   var inner = E("div", { cls: "ritl-in" });
   inner.appendChild(id); inner.appendChild(midBox); inner.appendChild(act);
@@ -317,7 +379,7 @@ html[data-ritl-app] .ritl-back:not([hidden]){display:inline-grid}
       if (k === "s") { e.preventDefault(); e.shiftKey ? DOC.speichernUnter() : DOC.speichern(); }
       else if (k === "o" && !e.shiftKey) { e.preventDefault(); DOC.oeffnen(); }
     });
-    docState();
+    docState(); pins();
   }
   // ── Overlay-Sperre (ab 1.7): Seite hinter überlagernden Ebenen sperren – Rad, Touch (iOS/Android), Tastatur ──
   var OV = (function () {
@@ -497,8 +559,76 @@ html[data-ritl-app] .ritl-back:not([hidden]){display:inline-grid}
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") { weg = Date.now(); sichern("hidden"); } else zurueckGekommen(false); });
   window.addEventListener("pagehide", function () { weg = weg || Date.now(); sichern("pagehide"); });
   window.addEventListener("pageshow", function (e) { if (e.persisted) zurueckGekommen(true); });
+  // ── Handy einzeilig (ab 1.9, S-29): Pins + Bottom-Sheet „⋯“ ──
+  function pins() {
+    var ids = String(d.ritlPin || "").split(/[\s,]+/).filter(Boolean), alle = act.querySelectorAll(".ritl-tool>button,.ritl-tool>a"), wahl = [];
+    ids.forEach(function (x) { var b = document.getElementById(x); if (b && act.contains(b) && wahl.indexOf(b) < 0) wahl.push(b); });
+    Array.prototype.forEach.call(alle, function (b) { if (b.hasAttribute("data-ritl-pin") && wahl.indexOf(b) < 0) wahl.push(b); });
+    wahl = wahl.slice(0, 2);
+    Array.prototype.forEach.call(alle, function (b) { b.classList.toggle("ritl-pin", wahl.indexOf(b) >= 0); });
+  }
+  pins();
+  var MQ = window.matchMedia ? matchMedia("(max-width:620px)") : null, sh = null, shZu = null;
+  function sichtbar(b) { return !b.hidden && getComputedStyle(b).display !== "none" && getComputedStyle(b).visibility !== "hidden"; }
+  function eintrag(ic, tx, sub, nb, fn, dis, href) {
+    var it = E(href ? "a" : "button", href ? { cls: "it", href: href } : { type: "button", cls: "it" },
+      '<span class="ic" aria-hidden="true">' + ic + '</span><span class="tx">' + esc(tx) + (sub ? "<small>" + esc(sub) + "</small>" : "") + "</span>" + (nb ? '<span class="nb">' + esc(nb) + "</span>" : ""));
+    if (dis) it.disabled = true;
+    it.addEventListener("click", function (e) { if (href) { zuMehr(false); return; } e.preventDefault(); zuMehr(false); fn(); });
+    return it;
+  }
+  function symbol(b) {
+    var sv = b.querySelector("svg"); if (sv) { var c = sv.cloneNode(true); c.removeAttribute("id"); c.setAttribute("aria-hidden", "true"); return c.outerHTML; }
+    for (var n = b.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && n.textContent.trim()) return esc(n.textContent.trim().slice(0, 2));
+    return "•";
+  }
+  function mehr(auf) {
+    if (auf === false) return zuMehr(true);
+    if (sh || !document.body) return !!sh;
+    h.classList.add("ritl-mess");
+    var tl = [];
+    Array.prototype.forEach.call(act.querySelectorAll(".ritl-tool>button,.ritl-tool>a"), function (b) {
+      if (b.classList.contains("ritl-pin") && MQ && MQ.matches) { h.classList.remove("ritl-mess"); var pv = sichtbar(b); h.classList.add("ritl-mess"); if (pv) return; }
+      if (!sichtbar(b)) return;
+      var lb = b.querySelector(".lbl"), tx = ((lb && lb.textContent) || b.getAttribute("aria-label") || b.title || "").trim(), nb = "";
+      Array.prototype.forEach.call(b.querySelectorAll(":scope>:not(svg):not(.lbl)"), function (x) { var t = (x.textContent || "").trim(); if (t && !nb && sichtbar(x)) nb = t; });
+      var sub = b.title && b.title !== tx ? b.title : "";
+      tl.push(eintrag(symbol(b), tx || "Aktion", sub, nb, function () { b.click(); }, b.disabled || b.getAttribute("aria-disabled") === "true"));
+    });
+    h.classList.remove("ritl-mess");
+    var sl = [], hb = document.getElementById("helpBtn");
+    if (hb && h.contains(hb)) sl.push(eintrag("?", "Anleitung", "", "", function () { hb.click(); }, hb.disabled));
+    if (langBtn) sl.push(eintrag(esc(langBtn.textContent), langBtn.title || "Sprache", "Sprache", "", function () { langBtn.click(); }));
+    sl.push(eintrag(themeBtn.innerHTML, themeBtn.title, "Darstellung", "", function () { themeBtn.click(); }));
+    if (!OFF) sl.push(eintrag(auth.innerHTML, auth.getAttribute("aria-label"), (R.email || "") + (R.customer ? (R.email ? " · " : "") + R.customer : "") || (R.preview ? "Admin-Vorschau" : ""), "", function () { auth.click(); }, auth.disabled));
+    sl.push(eintrag('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>', "Kontakt", "toolbox@riemer.co", "", null, false, "mailto:toolbox@riemer.co"));
+    sh = E("div", { id: "ritl-more-sh", "data-ritl-overlay": "", role: "dialog", "aria-modal": "true", "aria-label": "Weitere Aktionen" });
+    var box = E("div", {}, '<div class="grip" aria-hidden="true"></div><div class="kopf"><div><b class="notr">' + esc(d.name || document.title) + "<span>.ritl</span></b><small class=\"notr\">" +
+      esc([edn !== "Standard" ? edn : "", ch ? ch.toUpperCase() : "", vl + (vd ? " · " + vd : "")].filter(Boolean).join(" · ")) + "</small>" +
+      (docName && !docName.hidden ? '<small class="notr">' + esc(docName.title) + "</small>" : "") + '</div><button type="button" class="x" aria-label="Schließen" title="Schließen">×</button></div>');
+    if (tl.length) { box.appendChild(E("h3", {}, "Aktionen")); var l1 = E("div", { cls: "ls" }); tl.forEach(function (x) { l1.appendChild(x); }); box.appendChild(l1); }
+    box.appendChild(E("h3", {}, "System")); var l2 = E("div", { cls: "ls" }); sl.forEach(function (x) { l2.appendChild(x); }); box.appendChild(l2);
+    sh.appendChild(box);
+    sh.addEventListener("click", function (e) { if (e.target === sh || e.target.closest(".x")) zuMehr(true); });
+    shZu = function (e) { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); zuMehr(true); } };
+    document.addEventListener("keydown", shZu, true);
+    document.body.appendChild(sh); more.setAttribute("aria-expanded", "true");
+    var f = sh.querySelector(".it"); if (f) try { f.focus({ preventScroll: true }); } catch (e) {}
+    document.dispatchEvent(new CustomEvent("ritl:mehr", { detail: { offen: true } }));
+    return true;
+  }
+  function zuMehr(fokus) {
+    if (!sh) return false;
+    if (sh.parentNode) sh.parentNode.removeChild(sh); sh = null;
+    document.removeEventListener("keydown", shZu, true); more.setAttribute("aria-expanded", "false");
+    if (fokus) try { more.focus({ preventScroll: true }); } catch (e) {}
+    document.dispatchEvent(new CustomEvent("ritl:mehr", { detail: { offen: false } }));
+    return false;
+  }
+  more.addEventListener("click", function () { sh ? zuMehr(true) : mehr(true); });
+  if (MQ) { var mqf = function () { if (!MQ.matches) zuMehr(false); }; MQ.addEventListener ? MQ.addEventListener("change", mqf) : MQ.addListener && MQ.addListener(mqf); }
   window.RITLUI = { version: VERSION, mounted: true, lang: langUi, theme: setTheme, offline: OFF, expiresInDays: left, dokument: dokument, overlay: OV,
-    app: APP, zurueck: zurueck, homescreen: homescreen, erststart: erststart };
+    app: APP, zurueck: zurueck, homescreen: homescreen, erststart: erststart, mehr: mehr, pins: pins };
   if (window.RITL_DOC && window.RITL_DOC.version) dokument(window.RITL_DOC);
 })();
 </script>

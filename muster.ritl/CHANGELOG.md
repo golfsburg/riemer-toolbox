@@ -3,6 +3,13 @@
 Vorlage und Spielwiese für den Skill `/riemer-webapp-design` · #ritl_muster
 Neueste Version oben. Versionen ≤ V2.2 nachträglich aus den veröffentlichten Ständen (Tabelle `tool_versions`) rekonstruiert.
 
+## V3.10.14 · 03.12.2026 · DEV
+**Geändert**
+- **Header am Handy in einer Zeile (A-119, RITL-UI 1.9):** Bis 620 px zeigt der Header links Zurück, App-Bild, Name und Badges, rechts Apps-Kachel, „Speichern“ (nur im Modul DOC) und „⋯“. Alle übrigen Knöpfe (Favoriten, Export, Backup, Neu beginnen, Neu, Öffnen, Speichern unter, Anleitung, Sprache, Hell/Dunkel, Abmelden) stehen im Bottom-Sheet hinter „⋯“. Mehr Platz für den Inhalt.
+- **Ziehen zum Neuladen im Safari-Tab wieder möglich:** Das Abschalten des Gummibands gilt nur noch in der Home-Bildschirm-App (dort eigenes Ziehen-zum-Aktualisieren).
+**Geprüft**
+- `check.mjs` S-29: Header am Handy ≤ 64 px und einzeilig, Tippziele ≥ 44 px, „⋯“-Bottom-Sheet über Header und Tab-Leiste, Seite gesperrt, Esc schließt. Stapelfolge Header (46) gegen Tab-Leiste, Toast, Popups, fixierte Arbeitsfläche und Dialoge geprüft.
+
 ## V3.10.13 · 03.12.2026 · DEV
 **Neu**
 - **Ziehen zum Aktualisieren (A-114):** In der Home-Bildschirm-App lädt MUSTER neu, wenn man ganz oben auf der Seite deutlich nach unten zieht. Eine Pille zeigt „Zum Aktualisieren ziehen“, ab genügend langem Zug „Loslassen zum Aktualisieren“. Kurzes Ziehen löst nichts aus (erst ab etwa 230 px Fingerweg). Nicht aktiv in Eingabefeldern, Dialogen, der fixierten Arbeitsfläche und auf großen Grafiken. Mit ritl-bk-Abgleich zeigt die Pille „Gleiche ab …“.
