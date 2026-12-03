@@ -3,6 +3,22 @@
 Zielmanagement: Ziele je Rolle, Mitarbeiter mit individuellen Zielwerten, Bonus/Merit, Jahresverlauf und Dashboard für Teamleiter · #ritl_kpi
 Neueste Version oben.
 
+## V1.0.10 · 03.12.2026 · DEV
+**Behoben**
+- Ungültige Kalenderdaten (z. B. 30.02. oder 31.04.) werden beim Import und bei der Eingabe als „Datum/Monat nicht lesbar“ abgewiesen; solche Einträge aus älteren Ständen fallen beim Laden weg. Schaltjahre (29.02.2028) bleiben gültig.
+
+**Geändert**
+- Dashboard „Monatsverlauf“: Der Zielname in der Erklärzeile wird nicht mehr mitübersetzt (Vorbereitung der englischen Texte).
+
+## V1.0.9 · 03.12.2026 · DEV
+**Neu**
+- MITARBEITER › **„Ist-Werte importieren …“**: Nachträge aus einer Excel-Datei (XLSX) – je Zeile Mitarbeiter, Ziel, Datum / Monat (JJJJ-MM-TT, TT.MM.JJJJ oder JJJJ-MM für einen Monatswert, auch Excel-Datumszellen) und Wert (Komma oder Punkt). **Vorschau** vor dem Übernehmen: neu, ersetzt (gleicher Tag/Monat, mit altem Wert), unverändert, ohne Wert und nicht zugeordnet mit Grund (Mitarbeiter nicht gefunden, Name mehrdeutig, Ziel nicht in der Rolle, Datum oder Wert nicht lesbar, doppelte Zeile). Erst „Übernehmen“ speichert; je Monat gilt weiter der letzte Eintrag. Im Dialog „Backup …“ zum Sichern vorher.
+- Zuordnung über MA-ID bzw. Name (ohne Rücksicht auf Groß-/Kleinschreibung, Leerzeichen und Akzente; bei gleichnamigen Personen über die Spalte Rolle) und Ziel-ID bzw. Zieltitel.
+- **„Vorlage herunterladen“**: XLSX mit einer Zeile je Mitarbeiter und Ziel (aktueller Monat des Zieljahrs, Wert leer).
+
+**Geändert**
+- Export „Alle Ist-Einträge“ ist zugleich das Importformat: Datum / Monat als JJJJ-MM-TT bzw. JJJJ-MM, zusätzlich Spalten MA-ID und Ziel-ID – exportieren, in Excel ergänzen, wieder importieren.
+
 ## V1.0.8 · 03.12.2026 · DEV
 **Geändert**
 - „Alte Rollenwerte entfernen …“ (VERLAUF) öffnet einen eigenen Dialog mit Knopf **„Backup …“** (öffnet das Backup, danach geht es im Dialog weiter); erst „Entfernen“ löscht die Altwerte des Ziels. Die Altwerte selbst bleiben wie bisher als „Rolle (alt)“ sichtbar (Entscheidung Peter, 03.12.2026).
