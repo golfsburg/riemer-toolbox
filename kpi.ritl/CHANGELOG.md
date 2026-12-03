@@ -3,6 +3,10 @@
 Zielmanagement: Ziele je Rolle, Mitarbeiter mit individuellen Zielwerten, Bonus/Merit, Jahresverlauf und Dashboard für Teamleiter · #ritl_kpi
 Neueste Version oben.
 
+## V1.1.10 · 03.12.2026 · DEV
+**Geändert**
+- VB-Nummer (Peter, 03.12.2026): Die Nummer eines **ausgeschiedenen** Mitarbeiters darf neu vergeben werden – Ausgeschiedene zählen bei der Eindeutigkeit nicht mehr mit (Dialog, „Aus STAFF übernehmen“). Ihre Nummer bleibt bei ihnen gespeichert. Ordnet der Ist-Werte-Import über eine VB-Nummer zu, die ein Ausgeschiedener und ein aktiver Mitarbeiter haben, gilt der aktive.
+
 ## V1.1.9 · 03.12.2026 · DEV
 **Geändert**
 - VB-Nummer: Bestehende ungültige Nummern (z. B. „VB-1001“ aus der alten Excel-Vorlage) zeigt die Mitarbeiterkarte als Badge **„VB-Nr. ungültig“**. Speichern blockiert nur noch, wenn das Feld VB-Nummer selbst geändert wurde – andere Änderungen an der Person bleiben möglich.

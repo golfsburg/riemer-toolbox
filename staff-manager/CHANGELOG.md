@@ -2,6 +2,11 @@
 
 Personalplanung & Teamstruktur · #ritl_staff · Tool-Typ Datenbank
 
+## V1.0.18 · 03.12.2026 · DEV
+
+### Geändert
+- VB-Nummer (Peter, 03.12.2026): Die Nummer einer **ausgetretenen** Person (Austritt vor heute) darf neu vergeben werden – sie zählt bei der Eindeutigkeit nicht mehr mit (Personendialog, Excel-Import). Ihre Nummer bleibt bei ihr gespeichert.
+
 ## V1.0.17 · 03.12.2026 · DEV
 
 ### Geändert
