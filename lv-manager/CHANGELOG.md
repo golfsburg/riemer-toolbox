@@ -3,6 +3,14 @@
 Leistungsverzeichnisse nach ÖNORM A 2063 mit Materiallisten, Bieterangeboten und ONLV-Export · #ritl_lv
 Neueste Version oben. Versionen ≤ V9.2 nachträglich rekonstruiert (aus `tool_versions` und den Quellen-ZIPs).
 
+## V10.0.9 · 03.12.2026 · DEV
+**Neu**
+- **Reiter „Prüfen“ – Vorfilter Befestigung und Brandschutz (Idee I-009, Schritt ①):** Im geöffneten LV (Ausschreibungs-LV, Vorlage oder Bieterangebot) findet der neue Reiter alle Positionen, die mit **Befestigung** oder **Brandschutz** zu tun haben. Gefunden wird über die Leistungsgruppen der LB-HT (z. B. LG 55 Brandschutzklappen, ULG 83.10–83.13 Feuerschutz/Abschottungen, ULG 09.30 Tragprofile, ULG 54.10 Befestigungen) und über Stichworte im Kurz- und Langtext (z. B. Dübel, Anker, Montageschiene, Abhängung, Rohrschelle, Abschottung, Manschette, EI 90). Groß-/Kleinschreibung ist egal, ein Teilwort reicht („Dübel“ findet „Spreizdübel“).
+- **Trefferliste** mit Positionsnummer, Kurztext, Bereich (Befestigung/Brandschutz) und **Grund** (welche LG/ULG, welches Stichwort in Kurz- oder Langtext). Suche, Filter nach Bereich und Grund, **Zur Position** springt zur Position (in Positionen bzw. im Angebot) und hebt sie kurz hervor. Die Zahl der Treffer steht am Reiter.
+- **Stichwortliste bearbeitbar:** Einträge (Stichwort, LG oder ULG je Bereich) hinzufügen und entfernen; vorbelegt mit sinnvollen Standardwerten, **Standard wiederherstellen** jederzeit möglich. Die Liste lässt sich als **JSON** oder **XLSX** speichern und wieder **importieren** – Vorbereitung für eine gemeinsame Liste im Team-Ordner.
+- **Export:** „Treffer Befestigung/Brandschutz“ und „Stichwortliste“ als XLSX/PPTX direkt am Bereich und im Gesamt-Export (Gruppe PRÜFEN).
+- Alles läuft lokal im Browser – keine KI, kein Server, keine Produktvorschläge (folgen in einem späteren Schritt). Vorhandene LVs und Daten bleiben unverändert; eine geänderte Stichwortliste ist im Backup enthalten.
+
 ## V10.0.8 · 27.11.2026 · DEV
 **Neu**
 - **Export XLSX/PPTX (Regel S-27, Rollout R-23, Baustein ritl-export 1.0.1):** Knopf **Export** im Kopf öffnet den Export-Dialog mit Auswahl (Gruppe, Alle, Keine) und erzeugt eine Excel-Datei (ein Blatt je Tabelle) bzw. eine PowerPoint-Datei im RIEMER-Folienlayout. Enthalten: PROJEKTE (Projekte), VORLAGEN (Vorlagenordner, Positionsvorlagen), POSITIONEN (Positionen, Materiallisten), PREISE (aktive Preisliste), ANGEBOT (Angebot mit EP/GP, Angebotssummen). Dazu je Bereich kleine Knöpfe **XLSX/PPTX** (Kopf „Alle Projekte“/„Alle Vorlagenordner“, Werkzeugzeile in Positionen, Preise und Angebot). Das bisherige **„XLS Angebot“** bleibt unverändert und lässt sich im Dialog zusätzlich mitwählen (eigene Datei). Die Auswahl im Dialog wird mit den Einstellungen im Backup gesichert.
