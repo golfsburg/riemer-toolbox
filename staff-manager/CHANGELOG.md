@@ -2,6 +2,39 @@
 
 Personalplanung & Teamstruktur · #ritl_staff · Tool-Typ Datenbank
 
+## V1.0.15 · 03.12.2026 · DEV
+
+### Geändert
+- Abgleich mit KPI nur noch gegen das **neueste KPI-Zieljahr insgesamt**. Personen, die dort fehlen (nur in älteren, abgeschlossenen Jahren), zählen nicht als verknüpft; der Personendialog zeigt „Nicht in KPI.ritl <Jahr> – kein Abgleich“, ohne Abweichung und ohne Übernehmen.
+- Hinweis: Der Excel-Import Personen leert keine Felder – leere Zellen für Rolle, Rolle Zusatz und VB-Nummer lassen den vorhandenen Wert stehen (bewusst so belassen).
+
+## V1.0.14 · 03.12.2026 · DEV
+
+### Behoben
+- Abgleich mit KPI: Steht hier das KPI-**Kürzel** (z. B. „FE“) oder „FE · Field Engineer“, gilt die Rolle jetzt als gleich – vorher blieb das Badge „KPI: …“ stehen und „Übernehmen“ hätte das Kürzel überschrieben.
+
+### Geändert
+- Bezugsjahr für den Abgleich ist jetzt immer das **neueste Zieljahr**, in dem die Person in KPI steht (vorher bevorzugt das laufende Kalenderjahr) – passend zur Regel, dass in KPI nur das neueste Jahr bearbeitbar ist.
+- Namen gehen weiter nur von STAFF nach KPI; STAFF bleibt dafür führend (Peter, 03.12.2026).
+- Übersetzungen: Statuszeile, Abgleich-Dialog und Personendialog als ganze Textstücke; EN-Vorlage neu abgeglichen.
+
+## V1.0.13 · 03.12.2026 · DEV
+
+### Neu
+- Personen: Felder **Rolle Zusatz** (z. B. Region, Schwerpunkt) und **VB-Nummer** im Personendialog; PEOPLE zeigt Spalte VB-Nr. und den Zusatz bei der Rolle; Suche findet beide.
+- Excel-Datensatz Personen (Export, Vorlage, Import) und PEOPLE-Export mit Spalten „Rolle Zusatz“ und „VB-Nummer“.
+
+### Geändert
+- Abgleich mit KPI.ritl umfasst jetzt Rolle, Rolle Zusatz und VB-Nummer: Statuszeile und Knopf „Mit KPI abgleichen …“, Badge „KPI: …“ nennt das abweichende Feld; der Personendialog übernimmt alle drei Werte mit „übernehmen“. Nur KPI-Felder mit Wert zählen als Abweichung.
+
+## V1.0.12 · 03.12.2026 · DEV
+
+### Neu
+- **Rolle mit KPI.ritl abgleichen:** Wird KPI.ritl im selben Browser gepflegt, liest STAFF die dort verknüpften Mitarbeiter (nur lesen, KPI bleibt unverändert). Bezugsjahr: laufendes Jahr, wenn die Person dort in KPI steht, sonst das jüngste Zieljahr (ab V1.0.14: immer das neueste Zieljahr).
+  - PEOPLE: Statuszeile „KPI.ritl: … verknüpft · … mit anderer Rolle“ und Badge „KPI: …“ in der Spalte Rolle; „Rollen abgleichen …“ übernimmt die KPI-Rollenbezeichnung für angehakte Personen.
+  - „Person bearbeiten“: KPI-Rolle mit „übernehmen“; das Feld Rolle schlägt die KPI-Rollen vor.
+- Anleitung: Abschnitt „Rolle und KPI.ritl“.
+
 ## V1.0.11 · 27.11.2026 · DEV
 
 ### Neu
