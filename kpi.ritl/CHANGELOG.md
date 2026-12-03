@@ -3,6 +3,18 @@
 Zielmanagement: Ziele je Rolle, Mitarbeiter mit individuellen Zielwerten, Bonus/Merit, Jahresverlauf und Dashboard für Teamleiter · #ritl_kpi
 Neueste Version oben.
 
+## V1.0.6 · 03.12.2026 · DEV
+Nachbesserung nach der Prüfung von V1.0.5 (A-128).
+
+**Behoben**
+- Zielerreichung beachtet die Bewertungsrichtung: bei „Niedriger ist besser“ gilt Ziel / Wert (Wert 0 = 200 %). Balkenfarbe im Monatsverlauf, Ø Erreichung und Anteil Strong/Outstanding passen damit zusammen.
+- Ohne Ist-Eintrag gilt ein Ziel nicht mehr als erfüllt (vorher war „Niedriger ist besser“ ohne Wert fälschlich Outstanding).
+
+**Geändert**
+- Qualitative Ziele (0–1–2) zählen nicht mehr in den Ø Zielerreichung, nur im Rating und im Anteil Strong/Outstanding. Die Anleitung erklärt das.
+- Ø Zielerreichung im Dashboard wird nur über Zeilen mit Ist-Wert gebildet.
+- „Werte …“ markiert je Monat den Eintrag, der gilt („gilt für Mmm JJJJ“), spätere Tageswerte unter einem Monatswert als „überholt“.
+
 ## V1.0.5 · 03.12.2026 · DEV
 Zielerreichung je Mitarbeiter pro Monat/Tag und Monatsverlauf im Dashboard (Idee I-055, A-128). Alles lokal, kein Server.
 
