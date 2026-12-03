@@ -3,6 +3,12 @@
 Zielmanagement: Ziele je Rolle, Mitarbeiter mit individuellen Zielwerten, Bonus/Merit, Jahresverlauf und Dashboard für Teamleiter · #ritl_kpi
 Neueste Version oben.
 
+## V1.0.11 · 03.12.2026 · DEV
+**Geändert**
+- VERLAUF: „Alte Rollenwerte entfernen …“ ist immer sichtbar und bei Zielen ohne Altwerte ausgegraut (Entscheidung Peter, 03.12.2026).
+- VERLAUF: Hinweis, wenn der Ist-Wert von Mitarbeitern aus einem Eintrag vor dem Zieljahr stammt (z. B. beim Umstieg übernommen) – er zählt als Ist, erscheint aber nicht im Jahresverlauf. MITARBEITER zeigt dazu „(vor Zieljahr …)“.
+- Englische Texte für alle Neuerungen seit V1.0.5 (Übersetzungen eingespielt).
+
 ## V1.0.10 · 03.12.2026 · DEV
 **Behoben**
 - Ungültige Kalenderdaten (z. B. 30.02. oder 31.04.) werden beim Import und bei der Eingabe als „Datum/Monat nicht lesbar“ abgewiesen; solche Einträge aus älteren Ständen fallen beim Laden weg. Schaltjahre (29.02.2028) bleiben gültig.
