@@ -3,6 +3,10 @@
 GPS-Tracks (GPX) lokal im Browser in 2D und 3D darstellen, analysieren, bearbeiten und animieren · #ritl_track
 Neueste Version oben. Versionen ≤ V1.9 in Google AI Studio entwickelt und nachträglich zusammengefasst (keine Einzelstände erhalten).
 
+## V3.3.40 · 03.12.2026 · DEV
+**Geändert**
+- Technische Nachlieferung zu V3.3.39: gleicher Funktionsstand, jetzt mit Quellen-ZIP am Server.
+
 ## V3.3.39 · 03.12.2026 · DEV
 **Neu**
 - **Home-Bildschirm-App (R-25, S-29):** TRACK.ritl läuft vom iPhone-Home-Bildschirm wie eine App – eigenes Symbol, Vollbild, Statusleiste `black-translucent`, kein Weißblitz beim Start. Loader-Ordner mit Manifest und App-Symbolen. Mobil-Umfang: voll.
