@@ -3,6 +3,14 @@
 Zielmanagement: Ziele je Rolle, Mitarbeiter mit individuellen Zielwerten, Bonus/Merit, Jahresverlauf und Dashboard für Teamleiter · #ritl_kpi
 Neueste Version oben.
 
+## V1.0.4 · 03.12.2026 · DEV
+**Behoben**
+- Neu angelegte Mitarbeiter werden vollständig gespeichert – nach dem Neuladen bzw. Wiederherstellen eines Backups gilt der Stand nicht mehr fälschlich als „geändert“ (kein unnötiger Konfliktdialog beim Abgleich mit dem Ordner).
+
+## V1.0.3 · 03.12.2026 · DEV
+**Geändert**
+- Header am Handy in einer Zeile (RITL-UI 1.9): Name und Version links, Toolbox-Kachel und „⋯“ rechts. „⋯“ öffnet ein Blatt mit Export, Backup, Anleitung, Sprache, Hell/Dunkel, Anmelden und Kontakt.
+
 ## V1.0.2 · 03.12.2026 · DEV
 Gemeinsamer Personalstand mit STAFF.ritl (Idee I-053, Schnitt ①, A-120). STAFF bleibt führend, KPI liest nur – alles lokal, kein Server.
 
