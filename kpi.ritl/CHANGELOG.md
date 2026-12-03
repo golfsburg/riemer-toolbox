@@ -3,6 +3,12 @@
 Zielmanagement: Ziele je Rolle, Mitarbeiter mit individuellen Zielwerten, Bonus/Merit, Jahresverlauf und Dashboard für Teamleiter · #ritl_kpi
 Neueste Version oben.
 
+## V1.1.8 · 03.12.2026 · DEV
+**Geändert**
+- **VB-Nummer = genau 4 Ziffern** (z. B. 9601, Peter 03.12.2026): Feld mit Zifferntastatur, höchstens 4 Zeichen; Speichern prüft das Format und lehnt eine im Zieljahr schon vergebene Nummer ab. Leer bleibt erlaubt.
+- „Aus STAFF übernehmen“ übernimmt nur gültige VB-Nummern; aus Excel kommende Zahlen ohne führende Null werden ergänzt (601 → 0601). Der Ist-Werte-Import findet Personen auch über so eine Zahl.
+- Bereits gespeicherte Nummern in anderem Format bleiben stehen und müssen beim nächsten Speichern korrigiert werden.
+
 ## V1.1.7 · 03.12.2026 · DEV
 **Neu**
 - **Neues Jahr aus Vorjahr anlegen** (I-057 ②, Zieljahr-Dialog): „Inhalt“ = **Kopie aus** einem bestehenden Jahr (Vorschlag: das letzte Jahr davor) oder **Startvorlage** (Basis 2026). Die Kopie ist eine tiefe Kopie mit Rollen, Zielen (gleiche Ziel-ID wie im Vorjahr), Gewichten und Schwellen – Änderungen wirken nicht auf das Vorjahr.

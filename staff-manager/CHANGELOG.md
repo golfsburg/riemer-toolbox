@@ -2,6 +2,13 @@
 
 Personalplanung & Teamstruktur · #ritl_staff · Tool-Typ Datenbank
 
+## V1.0.16 · 03.12.2026 · DEV
+
+### Geändert
+- **VB-Nummer = genau 4 Ziffern** (z. B. 9601, Peter 03.12.2026): Personendialog prüft beim Speichern Format und Eindeutigkeit; Zifferntastatur, höchstens 4 Zeichen. Leer bleibt erlaubt.
+- Excel-Import Personen: Zahlen ohne führende Null werden ergänzt (601 → 0601); ungültige VB-Nummern werden nicht übernommen und im Import-Protokoll gezählt. Vorlage mit Beispiel 9601.
+- Abgleich mit KPI berücksichtigt nur gültige VB-Nummern.
+
 ## V1.0.15 · 03.12.2026 · DEV
 
 ### Geändert
