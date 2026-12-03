@@ -3,6 +3,19 @@
 Zielmanagement: Ziele je Rolle, Mitarbeiter mit individuellen Zielwerten, Bonus/Merit, Jahresverlauf und Dashboard für Teamleiter · #ritl_kpi
 Neueste Version oben.
 
+## V1.1.1 · 03.12.2026 · DEV
+**Geändert**
+- **Mitarbeiter gelten je Jahr** (Entscheidung Peter, 03.12.2026): Jedes Zieljahr hat seine eigene Mitarbeiterliste mit Rolle, Teamleiter, individuellen Zielwerten und den Ist-Einträgen des Jahres. Personalveränderungen in einem Jahr wirken nicht auf andere (z. B. abgeschlossene) Jahre. Dieselbe Person behält in allen Jahren ihre ID; wird sie in einem weiteren Jahr mit gleichem Namen bzw. gleicher STAFF-Verknüpfung angelegt, wird die ID übernommen (ohne Ist-Einträge).
+- Ist-Einträge liegen direkt im Jahr – ein Jahr ist damit in sich geschlossen.
+- „Jahr hinzufügen“: Die Übernahme der Mitarbeiter (Rolle und Teamleiter, ohne Ist-Werte und ohne Ausgeschiedene) ist jetzt standardmäßig aus – das neue Jahr startet leer mit der Startvorlage.
+- „Jahr löschen“ entfernt das Jahr mit seinen Mitarbeitern und Ist-Einträgen; andere Jahre bleiben unverändert.
+
+**Neu**
+- Mitarbeiter: Kennzeichen **„Ausgeschieden“** je Zieljahr (Badge in der Liste).
+
+**Migration**
+- Bestände von V1.1.0 (DEV) werden auf Mitarbeiter je Jahr umgestellt: Ist-Einträge kommen in das Jahr ihres Datums (bzw. in das Jahr der Person, in dem es das Ziel gibt) – verlustfrei; der Stand vorher wird zusätzlich gesichert. Bestände bis V1.0.11 werden wie in V1.1.0 zum bisherigen Zieljahr (2027).
+
 ## V1.1.0 · 03.12.2026 · DEV
 **Neu**
 - **Mehrere Zieljahre im selben Bestand** (I-057, Schritt 1): Oben im Header steht das Zieljahr (z. B. „2027 ▾“). Ein Klick öffnet die Liste der Jahre – alle Ansichten (Rollenziele, Mitarbeiter, Dashboard, Verlauf, Bonus/Merit, Werte-Dialoge, XLSX-Import und Export) beziehen sich auf das gewählte Jahr. Das gewählte Jahr bleibt beim nächsten Öffnen erhalten.
