@@ -3,6 +3,23 @@
 Zielmanagement: Ziele je Rolle, Mitarbeiter mit individuellen Zielwerten, Bonus/Merit, Jahresverlauf und Dashboard für Teamleiter · #ritl_kpi
 Neueste Version oben.
 
+## V1.1.7 · 03.12.2026 · DEV
+**Neu**
+- **Neues Jahr aus Vorjahr anlegen** (I-057 ②, Zieljahr-Dialog): „Inhalt“ = **Kopie aus** einem bestehenden Jahr (Vorschlag: das letzte Jahr davor) oder **Startvorlage** (Basis 2026). Die Kopie ist eine tiefe Kopie mit Rollen, Zielen (gleiche Ziel-ID wie im Vorjahr), Gewichten und Schwellen – Änderungen wirken nicht auf das Vorjahr.
+- **Referenzwert automatisch** aus dem Vorjahres-Ist: je Ziel der Ist-Wert des Quelljahrs wie in ROLLENZIELE (je Person der letzte Monat mit Eintrag, Ø der Personen; ohne Personenwerte der Ist-Wert der Rolle; ganz ohne Ist bleibt der Referenzwert und die Meldung nennt die Zahl). Ist-Wert der Rolle und alte Rollen-Monatswerte starten im neuen Jahr leer.
+- **„Zielwert prüfen“**: Alle Ziele des neuen Jahres sind markiert (Badge in der Zielkarte, Hinweis mit Zahl über den Zielen, Zahl in der Jahresliste), bis sie mit **„Bestätigen“**, „Alle bestätigen“ oder Speichern im Ziel-Dialog bestätigt sind.
+- **Mitarbeiter übernehmen** (Häkchen, Standard an): Vor-/Nachname, Rolle, Teamleiter, Stammdaten und **gleiche Personen-ID** – ohne ausgeschiedene und **ohne Ist-Werte**; **individuelle Zielwerte nur auf Wunsch** (eigenes Häkchen).
+- **Status je Jahr: Planung · aktiv · abgeschlossen** – Auswahl im Zieljahr-Dialog, Anzeige in der Jahresliste, im Header (Schloss bei „abgeschlossen“) und in der Ribbon-Zeile. Ein neues Jahr startet in **Planung**.
+- **Abgeschlossen = nur lesbar in allen Ansichten und Dialogen**: Rollen und Ziele (Dialoge „ansehen“, Felder gesperrt, kein Speichern/Löschen, kein „+ Ziel“/„+ Rolle“, kein Ist-Wert der Rolle, kein „Bestätigen“), Mitarbeiter, individuelle Zielwerte, Ist-Werte (Heute, Werte …, Import), „Aus STAFF übernehmen“, alte Rollenwerte entfernen, **Jahr löschen**. Hinweisleiste oben mit **„Entsperren …“** (Rückfrage); Abschließen fragt ebenfalls nach.
+
+**Geändert**
+- Die Regel aus V1.1.5/V1.1.6 „nur das neueste Zieljahr ist bearbeitbar“ ist durch den Status ersetzt: offene Jahre (Planung, aktiv) sind bearbeitbar – auch ältere –, abgeschlossene nicht. **Umstieg:** Jahre ohne Status bekommen „aktiv“ (neuestes Jahr) bzw. „abgeschlossen“ (ältere Jahre) – es bleibt also zunächst alles wie in V1.1.6.
+- Import Ist-Werte: „Jahr abgeschlossen – nicht übernommen“ gilt jetzt für Zeilen mit Datum in einem **abgeschlossenen** Jahr (statt „älter als das neueste“).
+- **STAFF-Abgleich unverändert:** STAFF.ritl gleicht Rolle, Rolle Zusatz und VB-Nummer weiter nur mit dem **neuesten KPI-Zieljahr** ab (auch wenn es in Planung ist) – so kennt STAFF immer die aktuellste Zuordnung; in KPI lässt sich „Aus STAFF übernehmen“ in jedem offenen Jahr nutzen.
+- Zieljahr-Dialog: „Jahr hinzufügen“ heißt jetzt „Jahr anlegen“, Vorschlag ist das Jahr nach dem neuesten.
+- Backup sichert Status und Markierungen mit (Backup-Rundlauf mit zwei Jahren geprüft).
+- Übersetzungen: neue Texte als EN-Vorlage ergänzt (nicht eingespielt).
+
 ## V1.1.6 · 03.12.2026 · DEV
 **Geändert**
 - **Ältere Zieljahre sind nur lesbar** (Peters Regel „nur das neueste Jahr ist bearbeitbar“): „Mitarbeiter ansehen“ statt „bearbeiten“ (alle Felder gesperrt, kein Speichern), kein „+ Mitarbeiter“, kein Löschen, keine individuellen Zielwerte und kein „Ist heute“ in den Karten, kein „Werte heute“, kein Eintragen oder Löschen unter „Werte …“, kein Ist-Werte-Import – jeweils mit Hinweis.
