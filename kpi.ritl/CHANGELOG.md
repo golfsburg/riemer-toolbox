@@ -3,6 +3,12 @@
 Zielmanagement: Ziele je Rolle, Mitarbeiter mit individuellen Zielwerten, Bonus/Merit, Jahresverlauf und Dashboard für Teamleiter · #ritl_kpi
 Neueste Version oben.
 
+## V1.1.9 · 03.12.2026 · DEV
+**Geändert**
+- VB-Nummer: Bestehende ungültige Nummern (z. B. „VB-1001“ aus der alten Excel-Vorlage) zeigt die Mitarbeiterkarte als Badge **„VB-Nr. ungültig“**. Speichern blockiert nur noch, wenn das Feld VB-Nummer selbst geändert wurde – andere Änderungen an der Person bleiben möglich.
+- Aufgefüllt wird **nur im XLSX-Import** und nur bei einer Zahlenzelle mit 3 Stellen (601 → 0601, Hinweis „VB-Nummer aufgefüllt“ in der Importzeile). 1- und 2-stellige Werte sind ungültig. Beim Lesen von STAFF wird nicht mehr aufgefüllt (keine Dauer-Abweichung „0601“ ↔ „601“).
+- „Aus STAFF übernehmen“: Eine VB-Nummer, die im Zieljahr schon eine andere Person hat, wird nicht übernommen, gezählt und gemeldet.
+
 ## V1.1.8 · 03.12.2026 · DEV
 **Geändert**
 - **VB-Nummer = genau 4 Ziffern** (z. B. 9601, Peter 03.12.2026): Feld mit Zifferntastatur, höchstens 4 Zeichen; Speichern prüft das Format und lehnt eine im Zieljahr schon vergebene Nummer ab. Leer bleibt erlaubt.

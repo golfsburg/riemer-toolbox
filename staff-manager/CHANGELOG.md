@@ -2,6 +2,14 @@
 
 Personalplanung & Teamstruktur · #ritl_staff · Tool-Typ Datenbank
 
+## V1.0.17 · 03.12.2026 · DEV
+
+### Geändert
+- **Bezugsjahr KPI:** das neueste KPI-Zieljahr, dessen Status nicht „Planung“ ist (KPI ab V1.1.7: Status je Jahr); gibt es keins, das neueste. Ein gerade angelegtes Planungsjahr ohne übernommene Mitarbeiter macht so nicht alle Personen zu „nicht in KPI“. Hilfetext angepasst.
+- VB-Nummer: Ungültige Nummern im Bestand zeigt PEOPLE als Badge **„VB-Nr. ungültig“**; der Personendialog blockiert nur, wenn das Feld VB-Nummer geändert wurde.
+- Excel-Import Personen: aufgefüllt wird nur eine Zahlenzelle mit 3 Stellen (601 → 0601, Hinweis je Zeile); 1- und 2-stellige oder sonst ungültige Werte werden mit Hinweis nicht übernommen; schon vergebene Nummern werden nicht übernommen und im Protokoll gezählt. Eine leere Zelle lässt die vorhandene Nummer stehen (Hilfe und Spaltenhinweis sagen das).
+- Beim Lesen von KPI wird nicht aufgefüllt.
+
 ## V1.0.16 · 03.12.2026 · DEV
 
 ### Geändert
