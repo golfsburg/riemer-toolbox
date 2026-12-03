@@ -3,6 +3,19 @@
 Zielmanagement: Ziele je Rolle, Mitarbeiter mit individuellen Zielwerten, Bonus/Merit, Jahresverlauf und Dashboard für Teamleiter · #ritl_kpi
 Neueste Version oben.
 
+## V1.0.2 · 03.12.2026 · DEV
+Gemeinsamer Personalstand mit STAFF.ritl (Idee I-053, Schnitt ①, A-120). STAFF bleibt führend, KPI liest nur – alles lokal, kein Server.
+
+**Neu**
+- MITARBEITER › „Aus STAFF übernehmen …“: liest den Personalstand von STAFF.ritl im selben Browser. Personen suchen, nach Team filtern und auswählen; je Person **Rolle** (aktuelle Rolle in KPI) und **Teamleiter** ergänzen – Teamleiter vorbelegt aus STAFF „Berichtet an“ (sonst Teamleitung). Team und E-Mail kommen mit; „Rolle für neue Auswahl“ füllt die Rolle für mehrere Personen vor.
+- Gleichnamige, von Hand angelegte Mitarbeiter werden verknüpft statt doppelt angelegt.
+- Erneutes Übernehmen gleicht Name, Team, E-Mail und den Teamleiter-Vorschlag der verknüpften Mitarbeiter ab; von Hand geänderte Teamleiter, Ziele und individuelle Werte bleiben.
+- Hinweis „nicht mehr in STAFF“ bei Mitarbeitern, die es in STAFF nicht mehr gibt (löschen nur von Hand); Kennzeichen „STAFF“ bei verknüpften Mitarbeitern.
+- Mitarbeiter-Dialog: neue Felder Team und E-Mail (optional).
+
+**Geändert**
+- Ohne STAFF-Daten im Browser erklärt der Dialog, dass Mitarbeiter wie bisher mit „+ Mitarbeiter“ angelegt werden.
+
 ## V1.0.1 · 03.12.2026 · DEV
 Nachbesserung nach der Abnahme (A-118), Stand MUSTER.ritl V3.10.13 mobil.
 
