@@ -3,6 +3,18 @@
 Zielmanagement: Ziele je Rolle, Mitarbeiter mit individuellen Zielwerten, Bonus/Merit, Jahresverlauf und Dashboard für Teamleiter · #ritl_kpi
 Neueste Version oben.
 
+## V1.0.1 · 03.12.2026 · DEV
+Nachbesserung nach der Abnahme (A-118), Stand MUSTER.ritl V3.10.13 mobil.
+
+**Neu**
+- Home-Bildschirm-App: deutlich nach unten ziehen lädt neu (Hinweis-Pille „Zum Aktualisieren ziehen“ / „Loslassen zum Aktualisieren“).
+
+**Geändert**
+- Am Handy bleibt der Header fest oben; die Seite federt beim Überscrollen nicht mehr nach.
+
+**Behoben**
+- Einheit eines Ziels wird beim Wiederherstellen eines Backups bzw. Imports auf die erlaubten Werte begrenzt und sicher angezeigt.
+
 ## V1.0.0 · 02.12.2026 · DEV
 Neues Tool aus Peters Prototyp „Engineering Ziele 2027 V1.0“ (Idee I-051, Schnitt ①), aufgebaut nach MUSTER.ritl.
 
