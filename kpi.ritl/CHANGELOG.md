@@ -3,6 +3,18 @@
 Zielmanagement: Ziele je Rolle, Mitarbeiter mit individuellen Zielwerten, Bonus/Merit, Jahresverlauf und Dashboard für Teamleiter · #ritl_kpi
 Neueste Version oben.
 
+## V1.1.3 · 03.12.2026 · DEV
+**Neu**
+- **Vorname und Nachname** getrennt wie in STAFF.ritl (Dialog „Mitarbeiter anlegen/bearbeiten“, Liste nach Nachname sortiert, auch Filter „Mitarbeiter“ und „Werte heute“). Bestehende Namen werden beim Start verlustfrei aufgeteilt – je Zieljahr, Personen-ID unverändert: „Nachname, Vorname“ wird erkannt, sonst wie STAFF am letzten Leerzeichen.
+- **Rolle in „Mitarbeiter bearbeiten“ änderbar** (Rollen des gewählten Zieljahrs): Die Person zieht in die neue Rolle desselben Jahres. Individuelle Zielwerte bleiben nur für Ziele mit gleicher ID – sonst Rückfrage. Ist-Einträge bleiben vollständig gespeichert; Einträge zu Zielen außerhalb der Rolle zeigt die Mitarbeiterkarte als Hinweis, der Export „Alle Ist-Einträge“ führt sie mit „(frühere Rolle)“.
+- **Rolle als Stammdatum, Abgleich mit STAFF.ritl:** STAFF-Feld „Rolle“ = KPI-Rollenbezeichnung (oder Kürzel). „Aus STAFF übernehmen …“ zeigt bei verknüpften Personen eine abweichende STAFF-Rolle mit Häkchen „Rolle aus STAFF übernehmen“ (ohne Häkchen ändert sich nichts); neue Personen bekommen die passende KPI-Rolle vorgewählt. Gibt es den STAFF-Rollentext in KPI nicht, erscheint nur ein Hinweis.
+
+**Geändert**
+- Exporte (Zielerreichung, Monat × Person, Ist-Einträge, Import-Vorlage): Spalten **Nachname** und **Vorname** statt „Mitarbeiter“.
+- Import Ist-Werte: liest Spalten Nachname + Vorname; eine Spalte „Mitarbeiter“/„Name“ („Vorname Nachname“ oder „Nachname, Vorname“) geht weiter.
+- „Aus STAFF übernehmen“ gleicht Vor- und Nachname getrennt ab.
+- Übersetzungen: neue Texte als EN-Vorlage vorbereitet.
+
 ## V1.1.2 · 03.12.2026 · DEV
 **Behoben**
 - Umstellung von V1.1.0: Personen ohne Rollenzuordnung gingen samt Ist-Einträgen verloren – sie kommen jetzt mit allen Einträgen in die Rolle „Ohne Rolle (aus V1.1.0)“ des letzten Zieljahrs (Hinweis beim Start).

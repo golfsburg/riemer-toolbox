@@ -2,6 +2,14 @@
 
 Personalplanung & Teamstruktur · #ritl_staff · Tool-Typ Datenbank
 
+## V1.0.12 · 03.12.2026 · DEV
+
+### Neu
+- **Rolle mit KPI.ritl abgleichen:** Wird KPI.ritl im selben Browser gepflegt, liest STAFF die dort verknüpften Mitarbeiter (nur lesen, KPI bleibt unverändert). Bezugsjahr: laufendes Jahr, wenn die Person dort in KPI steht, sonst das jüngste Zieljahr.
+  - PEOPLE: Statuszeile „KPI.ritl: … verknüpft · … mit anderer Rolle“ und Badge „KPI: …“ in der Spalte Rolle; „Rollen abgleichen …“ übernimmt die KPI-Rollenbezeichnung für angehakte Personen.
+  - „Person bearbeiten“: KPI-Rolle mit „übernehmen“; das Feld Rolle schlägt die KPI-Rollen vor.
+- Anleitung: Abschnitt „Rolle und KPI.ritl“.
+
 ## V1.0.11 · 27.11.2026 · DEV
 
 ### Neu
