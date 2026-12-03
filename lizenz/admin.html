@@ -6,7 +6,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<meta name="ritl-admin" content="1.1.1">
+<meta name="ritl-admin" content="1.1.2">
 <title>Lizenz-Admin – RIEMER Toolbox</title>
 <script>
   /* Theme vor dem ersten Zeichnen setzen (kein Aufblitzen) */
@@ -723,6 +723,8 @@
       <div class="sect"><h3>Posting-Hintergründe</h3><span class="hint">Bild 1080 × 1350 (wird zugeschnitten). Ohne Bild erzeugt die Webapp einen Hintergrund in den Vereinsfarben.</span></div>
       <div class="wrap"><table class="ttab"><thead><tr><th>Für</th><th>Hintergrund</th><th>Schrift</th><th>Altersklasse (x, y, Höhe)</th><th></th></tr></thead><tbody id="cf-bgs"></tbody></table></div>
       <input type="file" id="cf-bg-file" accept="image/jpeg,image/png,image/webp" hidden>
+      <div class="sect"><h3>Instagram &amp; Facebook (Direkt-Posting)</h3><span class="hint">Einmal mit Meta anmelden – danach kann SCORE Postings mit „Jetzt posten“ direkt veröffentlichen (Vereins-Admin-PIN nötig). Zugriffsschlüssel bleiben verschlüsselt am Server.</span></div>
+      <div id="cf-social" class="hint"></div>
       <div class="sect"><h3>Lizenzen mit diesem Verein</h3><span class="hint">Mit Vereins-Admin-PIN kann der Lizenznehmer den Verein in der Webapp selbst verwalten.</span></div>
       <div class="checks" id="cf-lics"></div>
       <div class="sect"><h3>Import-Protokoll</h3></div>
@@ -2286,7 +2288,7 @@
     cf.testtore.checked = c ? !!c.torschuetzen_testspiele : true; cf.active.checked = c ? !!c.active : true;
     cTeams = c ? c.teams.map(function (t) { return { id: t.id, quelle: t.quelle || "oefb", _q0: t.quelle || "oefb", team: t.team, name: t.name, bewerb: t.bewerb, own_label: t.own_label, own_regex: t.own_regex || "", oefb_url: t.oefb_url || "", hashtags: t.hashtags || "", active: !!t.active }; }) : [];
     cf.hashtags.value = c ? (c.hashtags || "") : ""; cf.posting_kopf.value = c ? (c.posting_kopf || "") : ""; cf.posting_kopf_nw.value = c ? (c.posting_kopf_nw || "") : "";
-    renderBgs(c);
+    renderBgs(c); renderSocial(c);
     renderTeams(); $("cf-prog").textContent = ""; $("cf-add-url").value = "";
     renderLics(c);
     $("cf-log").innerHTML = c && c.log.length ? c.log.map(function (g) {
@@ -2352,6 +2354,93 @@
     };
     rd.readAsDataURL(f);
   });
+
+  /* Direkt-Posting (A-138): Meta-Konto je Verein verbinden – Edge Function social-post, Token nur im Vault */
+  var SOCIAL = "https://hcluxhlvshydnncprpbl.supabase.co/functions/v1/social-post";
+  function socialApi(action, data) {
+    return fetch(SOCIAL, { method: "POST", headers: { "Content-Type": "application/json", "x-admin-token": token }, body: JSON.stringify({ action: action, data: data || {} }) })
+      .then(function (r) { return r.json(); }, function () { return { ok: false, error: "network" }; })
+      .then(function (res) {
+        if (!res.ok && res.error === "unauthorized") logout(ERR.unauthorized);
+        else if (!res.ok && !res.pages) toast("Fehler: " + (res.message || ERR[res.error] || res.error || "unbekannt"));
+        return res;
+      });
+  }
+  function renderSocial(c) {
+    var box = $("cf-social");
+    if (!c) { box.innerHTML = "Erst den Verein speichern."; return; }
+    box.innerHTML = "Lädt …";
+    socialApi("status", { club_id: c.id }).then(function (r) {
+      if (cEdit !== c.id) return;
+      if (!r.ok) { box.innerHTML = '<span class="pill p-bad">Status nicht abrufbar</span> ' + esc(r.message || r.error || ""); return; }
+      var s = r.social, h = "";
+      if (!r.configured) h += '<p><span class="pill p-bad">Meta-App nicht eingerichtet</span> Am Server fehlen die Function-Secrets <code>META_APP_ID</code> / <code>META_APP_SECRET</code>. Weiterleitungs-URL für die Meta-App: <code>' + esc(r.redirect_uri) + "</code></p>";
+      if (s && s.connected) {
+        var exp = s.user_expires_at ? new Date(s.user_expires_at) : null, soon = exp && exp - Date.now() < 10 * 864e5;
+        h += '<p><span class="pill p-ok">verbunden</span> Facebook-Seite <b>' + esc(s.page_name) + "</b> · Instagram " + (s.ig_username ? "<b>@" + esc(s.ig_username) + "</b>" : '<span class="pill p-bad">kein Instagram-Konto an der Seite</span>') +
+          " · seit " + fmtDT(s.connected_at) + (s.meta_user_name ? " · angemeldet als " + esc(s.meta_user_name) : "") + "</p>" +
+          "<p>Anmeldung bei Meta gültig bis " + (exp ? '<span class="pill ' + (soon ? "p-bad" : "") + '">' + fmtD(exp) + "</span>" : "unbegrenzt") + " – das Posten über die Seite läuft weiter, bis Meta den Zugriff widerruft (z. B. Passwort geändert); dann „Neu verbinden“.</p>";
+      } else if (s && s.user_ok) {
+        h += '<p><span class="pill p-bad">Seite wählen</span> Angemeldet als ' + esc(s.meta_user_name || "–") + ' – bitte die Facebook-Seite wählen.</p>';
+      } else h += '<p><span class="pill">nicht verbunden</span> SCORE zeigt „Konto nicht verbunden“; Teilen und Bild speichern gehen weiter.</p>';
+      h += '<div class="acts" style="margin:8px 0">' + (r.configured ? '<button type="button" class="b pri" data-soc="connect">' + (s && (s.connected || s.user_ok) ? "Neu verbinden" : "Mit Meta verbinden") + "</button>" : "") +
+        (s && s.user_ok && r.configured ? '<button type="button" class="b" data-soc="pages">Seite wählen</button><button type="button" class="b" data-soc="refresh" title="Anmeldung bei Meta um ca. 60 Tage verlängern">Anmeldung erneuern</button>' : "") +
+        (s ? '<button type="button" class="b dan" data-soc="disconnect">Trennen</button>' : "") + '</div><div id="cf-soc-pages"></div>';
+      h += r.log && r.log.length ? '<div class="sect" style="margin-top:6px"><h3 style="font-size:13px">Letzte Postings</h3></div>' + r.log.map(function (l) {
+        return '<div><span class="pill ' + (l.ok ? "p-ok" : "p-bad") + '">' + (l.ok ? "OK" : "Fehler") + "</span> " + fmtDT(l.created_at) + " · " + (l.ziel === "instagram" ? "Instagram" : "Facebook") +
+          (l.spiel ? " · " + esc(l.spiel) : "") + (l.permalink ? ' · <a href="' + esc(l.permalink) + '" target="_blank" rel="noopener">öffnen</a>' : "") + (l.fehler ? " · " + esc(l.fehler) : "") + (l.wer ? ' <span class="hint">(' + esc(l.wer) + ")</span>" : "") + "</div>";
+      }).join("") : "";
+      box.innerHTML = h;
+    });
+  }
+  function socialPages() {
+    var el = $("cf-soc-pages"); el.innerHTML = "Seiten werden geladen …";
+    socialApi("pages", { club_id: cEdit }).then(function (r) {
+      if (!r.ok) { el.innerHTML = ""; return; }
+      if (!r.pages.length) { el.innerHTML = '<p><span class="pill p-bad">keine Seite</span> Das Meta-Konto verwaltet keine Facebook-Seite (oder die Seite wurde bei der Anmeldung nicht freigegeben) – „Neu verbinden“ und die Vereinsseite anhaken.</p>'; return; }
+      el.innerHTML = '<div class="row" style="margin:6px 0"><select id="cf-soc-sel" aria-label="Facebook-Seite">' + r.pages.map(function (p) {
+        return '<option value="' + esc(p.id) + '">' + esc(p.name) + (p.ig_username ? " · @" + esc(p.ig_username) : " · ohne Instagram") + "</option>";
+      }).join("") + '</select><button type="button" class="b pri" data-soc="page_save">Übernehmen</button></div>';
+    });
+  }
+  $("cf-social").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-soc]"); if (!b || !cEdit) return;
+    var a = b.dataset.soc, club = cEdit;
+    if (a === "connect") {
+      var w = window.open("", "riemer-meta", "width=620,height=760");
+      b.disabled = true;
+      socialApi("connect", { club_id: club, return_to: location.origin + location.pathname }).then(function (r) {
+        b.disabled = false;
+        if (!r.ok) { if (w) w.close(); return; }
+        if (w) w.location = r.url; else location.href = r.url;
+      });
+      return;
+    }
+    if (a === "pages") return socialPages();
+    if (a === "disconnect" && !confirm("Verbindung zu Instagram/Facebook für diesen Verein trennen? Die Zugriffsschlüssel werden am Server gelöscht.")) return;
+    var data = { club_id: club };
+    if (a === "page_save") data.page_id = $("cf-soc-sel").value;
+    b.disabled = true;
+    socialApi(a, data).then(function (r) {
+      b.disabled = false;
+      if (r.ok) { toast(a === "disconnect" ? "Getrennt ✓" : a === "refresh" ? "Anmeldung erneuert ✓" : "Gespeichert ✓"); renderSocial(bgClub()); }
+    });
+  });
+  // Rückkehr von Meta (#social=…): im Fenster „riemer-meta“ an den Admin melden und schließen
+  window.addEventListener("message", function (e) {
+    if (e.origin !== location.origin || !e.data || typeof e.data.riemerSocial !== "string") return;
+    var m = e.data.riemerSocial;
+    toast(m.indexOf("ok:") === 0 ? (/:waehlen$/.test(m) ? "Angemeldet – bitte die Facebook-Seite wählen." : /:keine$/.test(m) ? "Angemeldet, aber keine Facebook-Seite gefunden." : "Mit Meta verbunden ✓")
+      : m === "abgebrochen" ? "Anmeldung bei Meta abgebrochen." : "Meta: " + m.replace(/^fehler:/, ""));
+    var c = cEdit && bgClub(); if (c) { renderSocial(c); if (/:waehlen$/.test(m)) setTimeout(socialPages, 400); }
+  });
+  (function socialReturn() {
+    var m = /^#social=(.*)$/.exec(location.hash); if (!m) return;
+    var v = decodeURIComponent(m[1]);
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    if (window.opener && window.opener !== window) { try { window.opener.postMessage({ riemerSocial: v }, location.origin); } catch (e) {} window.close(); return; }
+    setTimeout(function () { toast(v.indexOf("ok:") === 0 ? "Mit Meta angemeldet – Verein öffnen und Seite prüfen." : "Meta: " + v.replace(/^fehler:/, "")); }, 300);
+  })();
 
   function renderLics(c) {
     $("cf-lics").innerHTML = state.licenses.filter(scoreTool).map(function (l) {

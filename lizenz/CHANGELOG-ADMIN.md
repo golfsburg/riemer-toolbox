@@ -3,6 +3,16 @@
 Quelle: `lizenz/admin.html` (Baustein `admin`) und die SQL-Funktionen am Lizenzserver (Baustein `server`: `verify_license`, `admin_theme`).
 Frühere Änderungen am Admin stehen im CHANGELOG des Loaders (`lizenz/CHANGELOG.md`). Neueste Version oben.
 
+## 1.1.2 · 03.12.2026 · Dev (Vorschau, A-138 / Idee I-010 ① „Direkt-Posting aus SCORE“)
+**Neu**
+- **Vereine › Verein bearbeiten › „Instagram & Facebook (Direkt-Posting)“:** „Mit Meta verbinden“ öffnet die Meta-Anmeldung im eigenen Fenster; danach Facebook-Seite wählen (bei genau einer Seite automatisch). Anzeige: Seite, Instagram-Konto, verbunden seit, Anmeldung gültig bis.
+- Knöpfe **Neu verbinden**, **Seite wählen**, **Anmeldung erneuern** (verlängert die Meta-Anmeldung um ca. 60 Tage), **Trennen** (löscht die Zugriffsschlüssel am Server).
+- **Letzte Postings** je Verein (Ziel, Spiel, Link bzw. Fehler, wer).
+- Ohne eingerichtete Meta-App: Hinweis „Meta-App nicht eingerichtet“ mit der Weiterleitungs-URL für die App.
+
+**Lizenzserver (Baustein `server`)**
+- Neue Edge Function **`social-post`** (eigene Prüfung: Admin-Token bzw. Lizenz + Gerät + Vereins-PIN) und Migration **`20261203_a138_social_post`**: Tabellen `score_social`, `score_social_oauth`, `score_social_log` (RLS an, nur service_role), privater Bucket `social-tmp`, Token nur im **Vault**. App-ID/Secret als Function-Secrets `META_APP_ID` / `META_APP_SECRET` (setzt Peter).
+
 ## 1.1.1 · 03.12.2026 · Dev (Vorschau, A-121 / Idee I-054 ① „Tool-Typ-Schalter nur wo das Tool es kann“)
 **Geändert**
 - **Typ-Schalter (Reiter Tools) nur noch, wo das Tool beide Typen kann:** Kann ein Tool nur *Datenbank* oder nur *Dokument*, ist der Schalter **gesperrt** (🔒) mit dem Hinweis „Tool kann nur … – Umstellung = Umbau im Code (Auftrag über den Leitstand)“. Kein halber Zustand mehr (z. B. Datenbank-Tool auf „Dokument“ → Backup sichert nur noch Einstellungen).
