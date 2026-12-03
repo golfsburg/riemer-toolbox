@@ -6,7 +6,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<meta name="ritl-admin" content="1.1">
+<meta name="ritl-admin" content="1.1.1">
 <title>Lizenz-Admin – RIEMER Toolbox</title>
 <script>
   /* Theme vor dem ersten Zeichnen setzen (kein Aufblitzen) */
@@ -248,7 +248,10 @@
   .edlist input{padding:6px 8px}
   .vsel{padding:5px 8px!important;font-size:13px!important;min-width:110px}
   .tyl{display:inline-flex;align-items:center;gap:6px;margin:0;cursor:default}
-  .tyl .hint{margin:0;font:500 11px/16px var(--mono);text-transform:uppercase;letter-spacing:.6px}
+  .tyl .hint{margin:0;font:500 11px/16px var(--mono);text-transform:uppercase;letter-spacing:.6px;white-space:nowrap}
+  .tyl.gesperrt select{opacity:.7;cursor:not-allowed}
+  .tyl.falsch select{border-color:var(--warn-tx)!important}
+  .tyhint{display:block;margin:2px 0 0;word-break:normal}.tyhint.warn{color:var(--warn-tx)}
   .hide{display:none!important}
   /* SCORE.ritl – Vereine */
   .mtab td{vertical-align:top}
@@ -417,7 +420,7 @@
 
     <section id="t-doc" class="card hide">
       <h2>Dokument-Baustein · RITL-DOC</h2>
-      <p class="hint" style="margin:-8px 0 12px">Tools vom Typ <b>Dokument</b> (eine Projektdatei je Vorgang, z.&nbsp;B. <code>Angebot.pdf.ritl</code>) bekommen den Block <code>&lt;!--ritl-doc:start--&gt; … &lt;!--ritl-doc:end--&gt;</code> beim Ausliefern durch die neueste aktive Version aus dem Kanal der Lizenz ersetzt – wie RITL-BK. Ohne Version bleibt der Block, der im Tool steckt. Zuerst in Dev testen, dann freigeben. Den Typ je Tool stellst du im Reiter <b>Tools</b> ein. Quelle im Repo: <code>ritl-doc/ritl-doc.html</code>.</p>
+      <p class="hint" style="margin:-8px 0 12px">Tools vom Typ <b>Dokument</b> (eine Projektdatei je Vorgang, z.&nbsp;B. <code>Angebot.pdf.ritl</code>) bekommen den Block <code>&lt;!--ritl-doc:start--&gt; … &lt;!--ritl-doc:end--&gt;</code> beim Ausliefern durch die neueste aktive Version aus dem Kanal der Lizenz ersetzt – wie RITL-BK. Ohne Version bleibt der Block, der im Tool steckt. Zuerst in Dev testen, dann freigeben. Den Typ je Tool stellst du im Reiter <b>Tools</b> ein – umstellbar nur bei Tools, die beide Typen können (sonst gesperrt: Umbau im Code). Quelle im Repo: <code>ritl-doc/ritl-doc.html</code>.</p>
       <div class="srcsum" id="doc-live"></div>
       <div class="wrap"><table data-rz="doc">
         <thead><tr><th>Version</th><th>Kanal</th><th>Freigegeben</th><th>Größe</th><th>Notiz</th><th></th></tr></thead>
@@ -746,7 +749,7 @@
 
   function toast(msg) { var t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove("show"); }, 2600); }
 
-  var ERR = { key_not_stored: "Für diese Lizenz ist kein Klartext gespeichert.", unauthorized: "Admin-Token ungültig.", invalid_tool: "Ungültige Tool-ID oder leere Datei.", server_error: "Serverfehler.", network: "Keine Verbindung zum Server.", invalid_edition: "Ungültige Edition.", invalid_source: "Quelldatei unvollständig.", too_large: "Datei zu groß (max. 50 MB).", not_found: "Nicht gefunden.", edition_in_use: "Edition hat noch Versionen – zuerst die Versionen löschen oder auf Standard umstellen." };
+  var ERR = { key_not_stored: "Für diese Lizenz ist kein Klartext gespeichert.", unauthorized: "Admin-Token ungültig.", invalid_tool: "Ungültige Tool-ID oder leere Datei.", server_error: "Serverfehler.", network: "Keine Verbindung zum Server.", invalid_edition: "Ungültige Edition.", invalid_source: "Quelldatei unvollständig.", too_large: "Datei zu groß (max. 50 MB).", not_found: "Nicht gefunden.", edition_in_use: "Edition hat noch Versionen – zuerst die Versionen löschen oder auf Standard umstellen.", invalid_typ: "Ungültiger Typ.", typ_nicht_unterstuetzt: "Das Tool kann diesen Typ nicht – Umstellung = Umbau im Code (Auftrag über den Leitstand)." };
 
   function api(action, data) {
     return fetch(API, { method: "POST", headers: { "Content-Type": "application/json", "x-admin-token": token },
@@ -1768,7 +1771,7 @@
 
   function load() {
     return Promise.all([api("list"), api("typ_list")]).then(function (a) {
-      var r = a[0]; state.typ = a[1].ok ? (a[1].typ || {}) : null;
+      var r = a[0]; state.typ = a[1].ok ? (a[1].typ || {}) : null; state.typen = a[1].ok && a[1].typen ? a[1].typen : null;
       if (r.ok) { state.licenses = r.licenses; state.tools = r.tools; renderAll(); loadClubs(); } return r; });
   }
   function loadLog() {
@@ -2052,22 +2055,42 @@
   }
   /* Tool-Typ (tools.typ): Dokument = Projektdatei je Vorgang (ritl-doc) · Datenbank = Daten im Browser + Backup (ritl-bk) */
   var TYP = { datenbank: "Datenbank", dokument: "Dokument" };
+  /* A-121 (I-054 ①): Umstellen nur auf Typen, die das Tool im Code kann (tools.typen = ritl.json „typen“).
+     Beide Typen → Schalter frei · Server-Typ nicht unter typen → nur auf einen erlaubten Typ · sonst gesperrt mit Hinweis. */
+  var TYP_UMBAU = "Umstellung = Umbau im Code (Auftrag über den Leitstand)";
+  function tTypInfo(t) {
+    if (!state.typ || !Object.prototype.hasOwnProperty.call(state.typ, t.id)) return null;
+    var cur = state.typ[t.id] || "datenbank", tn = state.typen && state.typen[t.id];
+    if (!tn || !tn.length) return { cur: cur, frei: false, opts: [cur], hinweis: "Typen des Tools am Server unbekannt (Migration A-121 fehlt) – Schalter gesperrt." };
+    if (tn.indexOf(cur) < 0) return { cur: cur, frei: true, falsch: true, opts: [cur].concat(tn),
+      hinweis: "Server-Typ „" + TYP[cur] + "“ passt nicht zum Tool – es kann nur " + tn.map(function (k) { return TYP[k]; }).join(" und ") + ". Bitte umstellen." };
+    if (tn.length > 1) return { cur: cur, frei: true, opts: tn, hinweis: "Tool kann beide Typen – Umstellen möglich." };
+    return { cur: cur, frei: false, opts: [cur], hinweis: "Tool kann nur " + TYP[cur] + " – " + TYP_UMBAU + "." };
+  }
   function tTyp(t) {
-    if (!state.typ || !Object.prototype.hasOwnProperty.call(state.typ, t.id)) return "";
-    var cur = state.typ[t.id] || "datenbank";
-    return '<label class="tyl" title="Tool-Typ: Dokument = eine Projektdatei je Vorgang (ritl-doc) · Datenbank = Daten im Browser mit Backup (ritl-bk)"><span class="hint">Typ</span>' +
-      '<select class="vsel tsel" data-typ="' + esc(t.id) + '" aria-label="Typ von ' + esc(t.name) + '">' + ["datenbank", "dokument"].map(function (k) {
-        return '<option value="' + k + '"' + (k === cur ? " selected" : "") + ">" + TYP[k] + "</option>"; }).join("") + "</select></label>";
+    var i = tTypInfo(t); if (!i) return "";
+    return '<label class="tyl' + (i.frei ? "" : " gesperrt") + (i.falsch ? " falsch" : "") + '" title="' + esc(i.hinweis) + '"><span class="hint">Typ' + (i.frei ? "" : ' <span aria-hidden="true">🔒</span>') + "</span>" +
+      '<select class="vsel tsel" data-typ="' + esc(t.id) + '" aria-label="Typ von ' + esc(t.name) + (i.frei ? "" : " (gesperrt: " + esc(i.hinweis) + ")") + '"' + (i.frei ? "" : " disabled") + ">" + i.opts.map(function (k) {
+        var nein = i.falsch && k === i.cur;
+        return '<option value="' + k + '"' + (k === i.cur ? " selected" : "") + (nein ? " disabled" : "") + ">" + TYP[k] + (nein ? " (nicht unterstützt)" : "") + "</option>"; }).join("") + "</select></label>";
+  }
+  function tTypDetail(t) {
+    var i = tTypInfo(t); if (!i) return "";
+    var tn = state.typen && state.typen[t.id];
+    return "<dt>Typ</dt><dd>" + esc(TYP[i.cur]) + (tn ? ' <span class="hint">· kann: ' + esc(tn.map(function (k) { return TYP[k]; }).join(", ")) + "</span>" : "") +
+      '<span class="hint tyhint' + (i.falsch ? " warn" : "") + '">' + esc(i.hinweis) + "</span></dd>";
   }
   $("toolrows").addEventListener("change", function (e) {
     var sel = e.target.closest("select[data-typ]"); if (!sel) return;
-    var id = sel.dataset.typ, alt = state.typ[id] || "datenbank", neu = sel.value, t = toolById(id);
+    var id = sel.dataset.typ, alt = state.typ[id] || "datenbank", neu = sel.value, t = toolById(id), tn = state.typen && state.typen[id];
+    if (!tn || tn.indexOf(neu) < 0) { sel.value = alt; toast("Typ nicht möglich – " + TYP_UMBAU + "."); return; }
     if (!confirm("Typ von „" + ((t && t.name) || id) + "“ auf „" + TYP[neu] + "“ setzen?\n\nDas Tool bekommt den Typ bei der nächsten Auslieferung (window.RITL.typ) und arbeitet dann " +
       (neu === "dokument" ? "mit einer Projektdatei je Vorgang (ritl-doc)." : "mit Daten im Browser und Backup (ritl-bk)."))) { sel.value = alt; return; }
     sel.disabled = true;
     api("typ_set", { tool_id: id, typ: neu }).then(function (r) {
       sel.disabled = false;
-      if (r.ok) { state.typ[id] = r.typ || neu; toast("Typ gespeichert ✓"); } else sel.value = alt;
+      if (r.ok) { state.typ[id] = r.typ || neu; if (r.typen) state.typen[id] = r.typen; toast("Typ gespeichert ✓"); renderTools(); }
+      else { sel.value = alt; if (r.typen) { state.typen[id] = r.typen; renderTools(); } }
     });
   });
   function renderTools() {
@@ -2086,7 +2109,7 @@
               '<div class="acts">' + tActs(t, false) + "</div></div>" +
             '<div class="tbody">' + (t.description ? '<p class="tdesc">' + esc(t.description) + "</p>" : "") +
               "<dl><dt>Kategorie</dt><dd>" + esc(t.category || "–") + '</dd><dt>Link</dt><dd class="mono" style="font-size:12px">' + esc(t.url || "–") +
-              "</dd><dt>Sort.</dt><dd>" + t.sort + "</dd><dt>Vorschau</dt><dd>" + (t.teaser ? "✓ Vorschaubild" : "–") + "</dd><dt>Version</dt><dd class=\"mono\">v" + esc(t.version) + "</dd></dl>" +
+              "</dd><dt>Sort.</dt><dd>" + t.sort + "</dd>" + tTypDetail(t) + "<dt>Vorschau</dt><dd>" + (t.teaser ? "✓ Vorschaubild" : "–") + "</dd><dt>Version</dt><dd class=\"mono\">v" + esc(t.version) + "</dd></dl>" +
               '<div><dl><dt>Versionen</dt><dd>' + chSummary(t) + "</dd></dl></div>" +
               '<div class="acts">' + tActs(t, true) + "</div></div></article>";
         }).join("") + "</div></section>";

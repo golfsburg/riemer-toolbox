@@ -3,6 +3,20 @@
 Quelle: `lizenz/admin.html` (Baustein `admin`) und die SQL-Funktionen am Lizenzserver (Baustein `server`: `verify_license`, `admin_theme`).
 Frühere Änderungen am Admin stehen im CHANGELOG des Loaders (`lizenz/CHANGELOG.md`). Neueste Version oben.
 
+## 1.1.1 · 03.12.2026 · Dev (Vorschau, A-121 / Idee I-054 ① „Tool-Typ-Schalter nur wo das Tool es kann“)
+**Geändert**
+- **Typ-Schalter (Reiter Tools) nur noch, wo das Tool beide Typen kann:** Kann ein Tool nur *Datenbank* oder nur *Dokument*, ist der Schalter **gesperrt** (🔒) mit dem Hinweis „Tool kann nur … – Umstellung = Umbau im Code (Auftrag über den Leitstand)“. Kein halber Zustand mehr (z. B. Datenbank-Tool auf „Dokument“ → Backup sichert nur noch Einstellungen).
+- **Server-Typ passt nicht zum Tool** (z. B. PM: im Code Dokument, am Server noch Datenbank): Schalter bleibt aktiv, aber nur auf einen erlaubten Typ; der falsche Typ steht als „(nicht unterstützt)“ da und ist orange markiert.
+- Tool-Details zeigen jetzt **Typ** und **„kann: …“** mit dem Hinweis – auch am Handy lesbar (Tooltip allein reicht dort nicht).
+
+**Lizenzserver (Baustein `server`, Migration `20261203_a121_tools_typen` – wartet auf Peters OK)**
+- Neue Spalte **`tools.typen`** (welche Typen das Tool im Code kann; Quelle `ritl.json` „typen“ im privaten Repo). Stand: Dokument = MESH, MSX, PDF, PM, PPTX, Platzhalter-Add-in · beide = MUSTER · alle anderen Datenbank.
+- **`typ_set` lehnt Typen ab, die das Tool nicht kann** (`typ_nicht_unterstuetzt`) – Schutz auch ohne Admin-Oberfläche. `typ_list` liefert zusätzlich `typen`. Kein Deploy der Edge Function nötig.
+- Solange die Migration fehlt, liefert der Server keine `typen` – der Admin sperrt dann alle Typ-Schalter mit Hinweis „Migration A-121 fehlt“.
+
+**Unverändert**
+- `tools.typ` selbst wird nicht geändert; was ein Tool im Code kann, ändert nur ein Umbau (Auftrag über den Leitstand).
+
 ## 1.1 · 01.12.2026 · Dev (Vorschau, A-104 / Idee I-044 „Bereichsfarben-Spektrum im Admin“)
 **Neu**
 - **Bereichsfarben je Lizenz und Tool:** Lizenz bearbeiten › unter „Farben · Corporate Design“ der Abschnitt **Bereichsfarben** – Standard (RIEMER) · Gedeckt · Kräftig · Aus Markenfarbe · Manuell (vier Farben mit Farbwähler/Hex). Gilt für ein Tool oder `*` (alle Tools der Lizenz).
