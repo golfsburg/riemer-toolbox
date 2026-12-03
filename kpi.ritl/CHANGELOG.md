@@ -3,6 +3,38 @@
 Zielmanagement: Ziele je Rolle, Mitarbeiter mit individuellen Zielwerten, Bonus/Merit, Jahresverlauf und Dashboard für Teamleiter · #ritl_kpi
 Neueste Version oben.
 
+## V1.0.7 · 03.12.2026 · DEV
+**Behoben**
+- ROLLENZIELE, BONUS, MERIT: Fortschrittsbalken und Ø Zielerreichung der Rolle beachten die Bewertungsrichtung (bei „Niedriger ist besser“ wächst der Balken mit besserem, also kleinerem Wert). Qualitative Ziele zählen nicht mehr im Ø Zielerreichung der Rolle (Kachel jetzt „Ist / Ziel, ohne qualitative“).
+
+## V1.0.6 · 03.12.2026 · DEV
+Nachbesserung nach der Prüfung von V1.0.5 (A-128).
+
+**Behoben**
+- Zielerreichung beachtet die Bewertungsrichtung: bei „Niedriger ist besser“ gilt Ziel / Wert (Wert 0 = 200 %). Balkenfarbe im Monatsverlauf, Ø Erreichung und Anteil Strong/Outstanding passen damit zusammen.
+- Ohne Ist-Eintrag gilt ein Ziel nicht mehr als erfüllt (vorher war „Niedriger ist besser“ ohne Wert fälschlich Outstanding).
+
+**Geändert**
+- Qualitative Ziele (0–1–2) zählen nicht mehr in den Ø Zielerreichung, nur im Rating und im Anteil Strong/Outstanding. Die Anleitung erklärt das.
+- Ø Zielerreichung im Dashboard wird nur über Zeilen mit Ist-Wert gebildet.
+- „Werte …“ markiert je Monat den Eintrag, der gilt („gilt für Mmm JJJJ“), spätere Tageswerte unter einem Monatswert als „überholt“.
+
+## V1.0.5 · 03.12.2026 · DEV
+Zielerreichung je Mitarbeiter pro Monat/Tag und Monatsverlauf im Dashboard (Idee I-055, A-128). Alles lokal, kein Server.
+
+**Neu**
+- Ist-Werte je **Mitarbeiter und Ziel als Werte-Reihe**: Einträge als **Tageswert** (Datum) oder direkt als **Monatswert**. **Monatswert = immer der letzte Eintrag im Monat** (für alle Einheiten, keine Summe, kein Mittelwert); ein Monatswert zählt als Wert zum Monatsende.
+- **Ist-Wert des Mitarbeiters = Wert des letzten Monats** mit Eintrag (nicht YTD); Rating gegen individuelles Ziel/Outstanding wie bisher.
+- **„+ Werte heute“** (DASHBOARD, MITARBEITER, VERLAUF – am Handy als Blatt): Datum oder Monat wählen, nach Teamleiter und Rolle eingrenzen, je Mitarbeiter und Ziel den Wert eintippen, speichern.
+- MITARBEITER: Feld **„Ist heute“** je Ziel (Eintrag mit heutigem Datum), Anzeige des aktuellen Ist-Werts mit Monat, Knopf **„Werte …“** mit Monatsraster des Zieljahrs und allen Einträgen (hinzufügen, löschen).
+- DASHBOARD: Filter **Ziel** (zusätzlich zu Teamleiter, Rolle, Mitarbeiter) und Box **„Monatsverlauf“**: Balken Ø Zielerreichung je Monat, Linie Anteil Strong/Outstanding, Tabelle Monat × Person (ein Ziel gewählt: Werte in der Einheit, sonst Ø Erreichung) mit Summenzeile.
+- Export (S-27): Monatsverlauf als Diagramm (PPTX), „Monatsverlauf · Ø je Monat“, „Monat × Person“ und „Alle Ist-Einträge“ als Tabellen (XLSX/PPTX).
+
+**Geändert**
+- **VERLAUF** je Rolle wird aus den Mitarbeitern **berechnet** (je Monat Ø aller Personen mit Eintrag, Anzahl und Ø Erreichung) und nicht mehr bei der Rolle gepflegt. Ist-Wert und Rating eines Rollenziels kommen aus den Mitarbeitern (Ø ihrer Ist-Werte), solange noch keine Mitarbeiterwerte erfasst sind gilt weiter der bei der Rolle gepflegte Ist-Wert.
+- Umstieg: der bisherige Ist-Wert je Mitarbeiter und Ziel wird beim ersten Öffnen ein Eintrag mit dem Datum des Umstiegs – kein Wert geht verloren. Bisherige Monatswerte der Rolle bleiben als **„Rolle (alt)“** sichtbar (grau, nur in Monaten ohne Mitarbeiterwerte) und im Export; „Alte Rollenwerte entfernen …“ löscht sie je Ziel.
+- Dashboard-Filter in vier Spalten (Handy: zwei).
+
 ## V1.0.4 · 03.12.2026 · DEV
 **Behoben**
 - Neu angelegte Mitarbeiter werden vollständig gespeichert – nach dem Neuladen bzw. Wiederherstellen eines Backups gilt der Stand nicht mehr fälschlich als „geändert“ (kein unnötiger Konfliktdialog beim Abgleich mit dem Ordner).
