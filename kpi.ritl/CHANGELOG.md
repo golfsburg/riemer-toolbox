@@ -3,6 +3,19 @@
 Zielmanagement: Ziele je Rolle, Mitarbeiter mit individuellen Zielwerten, Bonus/Merit, Jahresverlauf und Dashboard für Teamleiter · #ritl_kpi
 Neueste Version oben.
 
+## V1.1.2 · 03.12.2026 · DEV
+**Behoben**
+- Umstellung von V1.1.0: Personen ohne Rollenzuordnung gingen samt Ist-Einträgen verloren – sie kommen jetzt mit allen Einträgen in die Rolle „Ohne Rolle (aus V1.1.0)“ des letzten Zieljahrs (Hinweis beim Start).
+- Übersetzungen: alle neuen Texte (auch Rückfragen und Meldungen) als EN-Vorlage vorbereitet.
+
+**Neu**
+- Backup: Abschnitt **„Stand vor V1.1.1“** – der V1.1.0-Bestand (Mitarbeiter jahresübergreifend) lässt sich herunterladen oder wiederherstellen.
+- Hinweis, wenn der Stand vor der Umstellung wegen vollem Speicher nicht gesichert werden konnte.
+
+**Geändert**
+- Wiederherstellen eines Backups (auch „Stand vor V1.1“) warnt jetzt klar: ersetzt **alle** Zieljahre.
+- Mitarbeiter anlegen: Gibt es eine gleichnamige Person in einem anderen Jahr, fragt KPI nach, ob es dieselbe Person ist (gleiche ID) – sonst wird eine neue Person angelegt.
+
 ## V1.1.1 · 03.12.2026 · DEV
 **Geändert**
 - **Mitarbeiter gelten je Jahr** (Entscheidung Peter, 03.12.2026): Jedes Zieljahr hat seine eigene Mitarbeiterliste mit Rolle, Teamleiter, individuellen Zielwerten und den Ist-Einträgen des Jahres. Personalveränderungen in einem Jahr wirken nicht auf andere (z. B. abgeschlossene) Jahre. Dieselbe Person behält in allen Jahren ihre ID; wird sie in einem weiteren Jahr mit gleichem Namen bzw. gleicher STAFF-Verknüpfung angelegt, wird die ID übernommen (ohne Ist-Einträge).
