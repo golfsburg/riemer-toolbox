@@ -3,6 +3,15 @@
 Zielmanagement: Ziele je Rolle, Mitarbeiter mit individuellen Zielwerten, Bonus/Merit, Jahresverlauf und Dashboard für Teamleiter · #ritl_kpi
 Neueste Version oben.
 
+## V1.1.5 · 03.12.2026 · DEV
+**Geändert**
+- **Nur das neueste Zieljahr ist bearbeitbar** für Rollenwechsel und Abgleich (Peter, 03.12.2026): In älteren Zieljahren sind „Rolle“ in „Mitarbeiter bearbeiten“ und „Aus STAFF übernehmen“ (Rolle, Name, Team, E-Mail, VB-Nummer, Rolle Zusatz) gesperrt, mit Hinweis. Verglichen wird damit immer gegen das neueste Jahr. Ältere Jahre gelten als abgeschlossen, bis A-135 einen Status je Jahr bringt.
+- **Rollenwechsel:** Hinweis im Dialog und Rückfrage vor dem Speichern nennen jetzt jeden individuellen Zielwert, der wegfällt (Ziel, indiv. Ziel, Outstanding), und sagen, dass die Ist-Einträge der bisherigen Ziele gespeichert bleiben, in diesem Zieljahr aber nicht mehr zählen. Gilt auch für den Wechsel über „Aus STAFF übernehmen“.
+- Übersetzungen: Meldungen als ganze Sätze (mit Zahlen als Platzhalter) statt zusammengesetzter Teilstücke; EN-Vorlage neu abgeglichen.
+
+**Neu**
+- **Sicherung vor dem Namens-Split:** Wer von einer Fassung vor V1.1.3 kommt, bekommt den Bestand vor dem Aufteilen der Namen automatisch gesichert – im Backup-Dialog unter **„Stand vor V1.1.3“** (herunterladen oder wiederherstellen). Wer V1.1.3/V1.1.4 schon geöffnet hat, hat die Namen bereits aufgeteilt; dort hilft nur ein älteres Backup.
+
 ## V1.1.4 · 03.12.2026 · DEV
 **Neu**
 - Mitarbeiter-Stammdaten: Felder **VB-Nummer** und **Rolle Zusatz** (z. B. Region, Schwerpunkt) in „Mitarbeiter anlegen/bearbeiten“, in der Mitarbeiterkarte angezeigt.
@@ -14,14 +23,14 @@ Neueste Version oben.
 
 ## V1.1.3 · 03.12.2026 · DEV
 **Neu**
-- **Vorname und Nachname** getrennt wie in STAFF.ritl (Dialog „Mitarbeiter anlegen/bearbeiten“, Liste nach Nachname sortiert, auch Filter „Mitarbeiter“ und „Werte heute“). Bestehende Namen werden beim Start verlustfrei aufgeteilt – je Zieljahr, Personen-ID unverändert: „Nachname, Vorname“ wird erkannt, sonst wie STAFF am letzten Leerzeichen.
+- **Vorname und Nachname** getrennt wie in STAFF.ritl (Dialog „Mitarbeiter anlegen/bearbeiten“, Liste nach Nachname sortiert, auch Filter „Mitarbeiter“ und „Werte heute“). Bestehende Namen werden beim Start automatisch aufgeteilt – je Zieljahr, Personen-ID unverändert: „Nachname, Vorname“ wird erkannt, sonst wie STAFF am letzten Leerzeichen (letztes Wort = Nachname). **Mehrteilige Nachnamen** (z. B. „van der Berg“) landen dabei teils im Vornamen – bitte in „Mitarbeiter bearbeiten“ prüfen. Sicherung des Stands davor ab V1.1.5.
 - **Rolle in „Mitarbeiter bearbeiten“ änderbar** (Rollen des gewählten Zieljahrs): Die Person zieht in die neue Rolle desselben Jahres. Individuelle Zielwerte bleiben nur für Ziele mit gleicher ID – sonst Rückfrage. Ist-Einträge bleiben vollständig gespeichert; Einträge zu Zielen außerhalb der Rolle zeigt die Mitarbeiterkarte als Hinweis, der Export „Alle Ist-Einträge“ führt sie mit „(frühere Rolle)“.
 - **Rolle als Stammdatum, Abgleich mit STAFF.ritl:** STAFF-Feld „Rolle“ = KPI-Rollenbezeichnung (oder Kürzel). „Aus STAFF übernehmen …“ zeigt bei verknüpften Personen eine abweichende STAFF-Rolle mit Häkchen „Rolle aus STAFF übernehmen“ (ohne Häkchen ändert sich nichts); neue Personen bekommen die passende KPI-Rolle vorgewählt. Gibt es den STAFF-Rollentext in KPI nicht, erscheint nur ein Hinweis.
 
 **Geändert**
 - Exporte (Zielerreichung, Monat × Person, Ist-Einträge, Import-Vorlage): Spalten **Nachname** und **Vorname** statt „Mitarbeiter“.
 - Import Ist-Werte: liest Spalten Nachname + Vorname; eine Spalte „Mitarbeiter“/„Name“ („Vorname Nachname“ oder „Nachname, Vorname“) geht weiter.
-- „Aus STAFF übernehmen“ gleicht Vor- und Nachname getrennt ab.
+- „Aus STAFF übernehmen“ gleicht Vor- und Nachname getrennt ab. **Namen gehen nur von STAFF nach KPI** – STAFF bleibt dafür führend (Peter, 03.12.2026).
 - Übersetzungen: neue Texte als EN-Vorlage vorbereitet.
 
 ## V1.1.2 · 03.12.2026 · DEV

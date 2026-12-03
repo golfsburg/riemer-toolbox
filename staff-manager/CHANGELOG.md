@@ -2,6 +2,16 @@
 
 Personalplanung & Teamstruktur · #ritl_staff · Tool-Typ Datenbank
 
+## V1.0.14 · 03.12.2026 · DEV
+
+### Behoben
+- Abgleich mit KPI: Steht hier das KPI-**Kürzel** (z. B. „FE“) oder „FE · Field Engineer“, gilt die Rolle jetzt als gleich – vorher blieb das Badge „KPI: …“ stehen und „Übernehmen“ hätte das Kürzel überschrieben.
+
+### Geändert
+- Bezugsjahr für den Abgleich ist jetzt immer das **neueste Zieljahr**, in dem die Person in KPI steht (vorher bevorzugt das laufende Kalenderjahr) – passend zur Regel, dass in KPI nur das neueste Jahr bearbeitbar ist.
+- Namen gehen weiter nur von STAFF nach KPI; STAFF bleibt dafür führend (Peter, 03.12.2026).
+- Übersetzungen: Statuszeile, Abgleich-Dialog und Personendialog als ganze Textstücke; EN-Vorlage neu abgeglichen.
+
 ## V1.0.13 · 03.12.2026 · DEV
 
 ### Neu
@@ -14,7 +24,7 @@ Personalplanung & Teamstruktur · #ritl_staff · Tool-Typ Datenbank
 ## V1.0.12 · 03.12.2026 · DEV
 
 ### Neu
-- **Rolle mit KPI.ritl abgleichen:** Wird KPI.ritl im selben Browser gepflegt, liest STAFF die dort verknüpften Mitarbeiter (nur lesen, KPI bleibt unverändert). Bezugsjahr: laufendes Jahr, wenn die Person dort in KPI steht, sonst das jüngste Zieljahr.
+- **Rolle mit KPI.ritl abgleichen:** Wird KPI.ritl im selben Browser gepflegt, liest STAFF die dort verknüpften Mitarbeiter (nur lesen, KPI bleibt unverändert). Bezugsjahr: laufendes Jahr, wenn die Person dort in KPI steht, sonst das jüngste Zieljahr (ab V1.0.14: immer das neueste Zieljahr).
   - PEOPLE: Statuszeile „KPI.ritl: … verknüpft · … mit anderer Rolle“ und Badge „KPI: …“ in der Spalte Rolle; „Rollen abgleichen …“ übernimmt die KPI-Rollenbezeichnung für angehakte Personen.
   - „Person bearbeiten“: KPI-Rolle mit „übernehmen“; das Feld Rolle schlägt die KPI-Rollen vor.
 - Anleitung: Abschnitt „Rolle und KPI.ritl“.
