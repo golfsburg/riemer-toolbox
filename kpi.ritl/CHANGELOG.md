@@ -3,6 +3,24 @@
 Zielmanagement: Ziele je Rolle, Mitarbeiter mit individuellen Zielwerten, Bonus/Merit, Jahresverlauf und Dashboard für Teamleiter · #ritl_kpi
 Neueste Version oben.
 
+## V1.1.11 · 03.12.2026 · DEV
+**Neu**
+- **Rollenziel auf Mitarbeiter aufteilen** (I-058 ①, Knopf „Aufteilen …“ an jedem Rollenziel, nicht bei qualitativen Zielen): Vorschau je Person mit **Indiv. Ziel** und **Outstanding**, „Übernehmen“ schreibt die Werte in die individuellen Zielwerte.
+- **Zielart:** **Summenziel** (Vorgabe bei € und Anzahl) – die Summe der Mitarbeiter soll das Rollenziel ergeben; **Einzelziel** (z. B. %, Quoten) – jede Person bekommt ihren eigenen Wert.
+- **Verteilung:** **nach Anteil** (Vorgabe; beim Summenziel aus der **FTE in STAFF.ritl** vorbelegt, sonst 100 %), **gleich verteilt** oder **von Hand**. Outstanding wird mit demselben Anteil verteilt; beim Summenziel wird so gerundet, dass die Summe genau stimmt (€ ganze Euro, Anzahl eine Nachkommastelle).
+- **Summenprüfung** an der Zielkarte: Zielart, Art der Aufteilung, Σ Mitarbeiter und **Abweichung** zum Rollenziel (Anzeige, keine Sperre – Übernehmen ist auch mit Abweichung möglich).
+- **Von Hand gesetzte Werte** (in der Vorschau oder in MITARBEITER) sind markiert („von Hand“, sonst „aufgeteilt“) und bleiben beim Neu-Aufteilen fest; beim Summenziel wird nur der Rest verteilt. ↺ rechnet einen Wert wieder.
+- **Rollenziel geändert** → Rückfrage „Aufteilung neu rechnen?“ und Hinweis „Rollenziel geändert – neu aufteilen?“ mit Knopf an der Zielkarte.
+- Ausgeschiedene Mitarbeiter werden nicht verteilt und zählen nicht in der Summe. Abgeschlossene Jahre: kein Aufteilen.
+
+**Geändert**
+- Neues Jahr aus Vorjahr: ohne „Individuelle Zielwerte mitnehmen“ wird auch die Aufteilung nicht übernommen (Zielart bleibt).
+- Backup sichert Zielart, Aufteilung und Markierungen mit (Backup-Rundlauf geprüft).
+- Übersetzungen: neue Texte als EN-Vorlage ergänzt (nicht eingespielt).
+
+**Behoben**
+- Reaktivieren (Häkchen „Ausgeschieden“ entfernt): Ist die gespeicherte VB-Nummer inzwischen an eine aktive Person vergeben, meldet KPI das und speichert nicht – statt die Nummer still doppelt zu vergeben.
+
 ## V1.1.10 · 03.12.2026 · DEV
 **Geändert**
 - VB-Nummer (Peter, 03.12.2026): Die Nummer eines **ausgeschiedenen** Mitarbeiters darf neu vergeben werden – Ausgeschiedene zählen bei der Eindeutigkeit nicht mehr mit (Dialog, „Aus STAFF übernehmen“). Ihre Nummer bleibt bei ihnen gespeichert. Ordnet der Ist-Werte-Import über eine VB-Nummer zu, die ein Ausgeschiedener und ein aktiver Mitarbeiter haben, gilt der aktive.
