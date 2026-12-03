@@ -3,6 +3,14 @@
 Fardriver-Controller einstellen und simulieren – Ströme, Gänge, Kurven und Funktionen mit Wirkung auf Tempo, Beschleunigung und Reichweite · #ritl_foc
 Neueste Version oben. Versionen ≤ V1.2 waren Entwürfe im Chat und wurden nicht veröffentlicht.
 
+## V1.7.10 · 03.12.2026 · DEV
+**Neu**
+- **Home-Bildschirm-App (Regel S-29, Rollout R-25, Mobil-Umfang voll):** FOC startet vom iPhone-Home-Bildschirm wie eine App – eigenes Symbol, Manifest im Loader-Ordner, Statusleiste `black-translucent`, kein Weißblitz (Hintergrund hell/dunkel), Zurück-Chip beim Modulwechsel, Ziehen-zum-Aktualisieren, Installationshinweis (Safari), Erststart in der App (Lizenz + „Daten aus Backup übernehmen“).
+- Am Handy (≤ 860 px) Tab-Leiste unten (TUNE · SIM · FUNC · BIKE · CHECK), Header fest oben; Fußzeile scrollt mit dem Inhalt.
+**Geändert**
+- RITL-UI 1.9: Header am Handy einzeilig (≤ 64 px) mit „⋯“-Bottom-Sheet; angeheftet sind „Setups“ und „Backup“.
+- Zustand wird beim Verlassen der App sofort gesichert; beim Zurückkommen nach > 5 min Backup-Abgleich.
+
 ## V1.7.9 · 28.11.2026 · DEV
 **Geändert**
 - **Bereichsfarben (Regel S-28, Rollout R-24):** Boxen und Kennzahl-Kacheln zeigen ihre Funktion mit einer von vier Farben (Tönung Fläche 4 %, Rahmen 45 %, Kopf 8 %). Zuordnung: Zone a (Blau): Übersicht/Erklärung – CHECK „Prüfung“, FUNC (Gangschalter, Funktionen), BIKE „Controller-Daten“ · Zone b (Laubgrün): Einstellen/Eingabe – TUNE (Strom, Gänge, Kurve, Gas, Rekuperation), BIKE (Akku & Schutz, Fahrzeug & Kalibrierung) · Zone c (Bernstein): Auswertung – „Ergebnis & Simulation“ samt Kennzahlen (TUNE, SIM) · Zone d (Violett): Ausgabe – CHECK „Änderungsliste für die Fardriver-App“. Höchstens drei Zonen je Ansicht, kein Rot.
