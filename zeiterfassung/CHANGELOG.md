@@ -3,6 +3,18 @@
 Projektzeiten erfassen, Timer und manuelle Einträge, Auswertung, Excel/CSV-Datei-Modus · #ritl_zeit (bis V3.7: Zeiterfassung.ritl · #ritl_zeiterfassung)
 Neueste Version oben. Versionen ≤ V3.1 nachträglich aus dem Changelog im Tool rekonstruiert (V1.0–V2.3: 17.07.2026).
 
+## V3.8.8 · 03.12.2026 · DEV
+**Neu**
+- **Home-Bildschirm-App (Regel S-29, Rollout R-25, Mobil-Umfang voll):** ZEIT läuft vom iPhone-Home-Bildschirm wie eine App – eigenes Symbol, Name „ZEIT“, durchscheinende Statusleiste, kein Weißblitz beim Start. Manifest und Symbole liegen im Loader-Ordner (`zeiterfassung/`), der Loader hat dieselben Kopfzeilen.
+- **Tab-Leiste unten (≤ 860 px):** Erfassen · Auswertung · Export als feste Leiste am unteren Rand (Symbol über Kurzname, Tippziel ≥ 44 px, Safe-Area). Fußzeile scrollt am Ende mit und sitzt bei kurzer Seite direkt über der Tab-Leiste. Toast und Hinweise liegen darüber.
+- **Zurück-Weg:** Projektwahl und Reiterwechsel legen Verlaufsschritte an – in der App erscheint der Zurück-Chip im Kopf, im Browser geht Zurück/Vor.
+- **Erststart in der App:** ohne Projekte fragt ZEIT einmal nach Lizenz und „Daten aus Backup übernehmen“.
+- **Ziehen nach unten lädt neu** (nur in der App; nicht, solange ein Timer läuft). Beim Zurückkommen nach mehr als 5 Minuten stößt das Backup den Abgleich an.
+
+**Geändert**
+- **RITL-UI 1.9:** Header am Handy einzeilig (≤ 620 px) mit „⋯“-Menü als Bottom-Sheet für Export, Backup, Einstellungen, Changelog und System-Knöpfe. Am Handy ist der Kopf fest am oberen Rand.
+- Eingabefelder am Handy 16 px (kein Auto-Zoom), Fenster ≤ 620 px als Bottom-Sheet.
+
 ## V3.8.7 · 01.12.2026 · DEV
 **Neu**
 - **Bereichsfarben (Regel S-28, Rollout R-24):** Boxen und Kennzahl-Kacheln zeigen ihre Funktion in einer von vier Farben (Fläche leicht getönt, Rahmen und Titel in der Bereichsfarbe, hell und dunkel). Keine neue Funktion, nur Orientierung.
