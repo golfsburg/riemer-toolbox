@@ -3,6 +3,15 @@
 Quelle: `lizenz/admin.html` (Baustein `admin`) und die SQL-Funktionen am Lizenzserver (Baustein `server`: `verify_license`, `admin_theme`).
 Frühere Änderungen am Admin stehen im CHANGELOG des Loaders (`lizenz/CHANGELOG.md`). Neueste Version oben.
 
+## 1.1.2 · 03.12.2026 · Dev (Vorschau, A-131 „Alte DEV-Versionen löschen“)
+**Neu**
+- **Versionen-Dialog › „Alte DEV-Versionen löschen …“** (für das Tool) und **„… alle Tools“**: löscht Versionen im Kanal **Dev**, die nicht die aktuelle Dev-Version ihrer Edition sind. Je Edition bleiben die aktuelle und die letzten 2 weiteren Dev-Versionen stehen (Zahl im Dialog änderbar). Beta und Stabil werden nie angefasst.
+- **Vorschau vor dem Löschen:** Liste mit Tool, Version, Edition, Datum, HTML-Größe, Quellen und „archiviert“, dazu die Summe; Bestätigung mit Hinweis „nicht rückgängig“.
+- **Quellen mitlöschen (Häkchen, an):** Quellen der gelöschten Versionen und vorhandene „Quellen ohne passende Version“. Ablauf nacheinander über die bestehenden Aktionen mit Fortschritt im Hinweis, wie bei „Ältere archivieren“.
+
+**Bekannt**
+- Bei archivierten Versionen und archivierten Quellen löscht der Server nur die Datenbankzeilen; die Dateien im Archiv-Speicher (`tool-archive`) bleiben liegen. Aufräumen im Speicher bräuchte eine Änderung der Edge Function (eigener Schritt, Freigabe durch Peter).
+
 ## 1.1.1 · 03.12.2026 · Dev (Vorschau, A-121 / Idee I-054 ① „Tool-Typ-Schalter nur wo das Tool es kann“)
 **Geändert**
 - **Typ-Schalter (Reiter Tools) nur noch, wo das Tool beide Typen kann:** Kann ein Tool nur *Datenbank* oder nur *Dokument*, ist der Schalter **gesperrt** (🔒) mit dem Hinweis „Tool kann nur … – Umstellung = Umbau im Code (Auftrag über den Leitstand)“. Kein halber Zustand mehr (z. B. Datenbank-Tool auf „Dokument“ → Backup sichert nur noch Einstellungen).
