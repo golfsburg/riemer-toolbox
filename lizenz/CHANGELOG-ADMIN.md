@@ -9,8 +9,8 @@ Frühere Änderungen am Admin stehen im CHANGELOG des Loaders (`lizenz/CHANGELOG
 - **Vorschau vor dem Löschen:** Liste mit Tool, Version, Edition, Datum, HTML-Größe, Quellen und „archiviert“, dazu die Summe; Bestätigung mit Hinweis „nicht rückgängig“.
 - **Quellen mitlöschen (Häkchen, an):** Quellen der gelöschten Versionen und vorhandene „Quellen ohne passende Version“. Ablauf nacheinander über die bestehenden Aktionen mit Fortschritt im Hinweis, wie bei „Ältere archivieren“.
 
-**Bekannt**
-- Bei archivierten Versionen und archivierten Quellen löscht der Server nur die Datenbankzeilen; die Dateien im Archiv-Speicher (`tool-archive`) bleiben liegen. Aufräumen im Speicher bräuchte eine Änderung der Edge Function (eigener Schritt, Freigabe durch Peter).
+**Server**
+- Seit der Edge Function `license-admin` v19 werden beim Löschen einer Version oder Quelle auch ihre Dateien im Archiv-Speicher (`tool-archive`) entfernt. Bereits früher verwaiste Dateien bleiben liegen; ein Abgleich Speicher gegen Tabellen ist nicht geplant.
 
 ## 1.1.1 · 03.12.2026 · Dev (Vorschau, A-121 / Idee I-054 ① „Tool-Typ-Schalter nur wo das Tool es kann“)
 **Geändert**
