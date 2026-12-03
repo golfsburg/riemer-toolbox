@@ -3,6 +3,10 @@
 Zielmanagement: Ziele je Rolle, Mitarbeiter mit individuellen Zielwerten, Bonus/Merit, Jahresverlauf und Dashboard für Teamleiter · #ritl_kpi
 Neueste Version oben.
 
+## V1.0.8 · 03.12.2026 · DEV
+**Geändert**
+- „Alte Rollenwerte entfernen …“ (VERLAUF) öffnet einen eigenen Dialog mit Knopf **„Backup …“** (öffnet das Backup, danach geht es im Dialog weiter); erst „Entfernen“ löscht die Altwerte des Ziels. Die Altwerte selbst bleiben wie bisher als „Rolle (alt)“ sichtbar (Entscheidung Peter, 03.12.2026).
+
 ## V1.0.7 · 03.12.2026 · DEV
 **Behoben**
 - ROLLENZIELE, BONUS, MERIT: Fortschrittsbalken und Ø Zielerreichung der Rolle beachten die Bewertungsrichtung (bei „Niedriger ist besser“ wächst der Balken mit besserem, also kleinerem Wert). Qualitative Ziele zählen nicht mehr im Ø Zielerreichung der Rolle (Kachel jetzt „Ist / Ziel, ohne qualitative“).
