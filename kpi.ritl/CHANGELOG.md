@@ -3,6 +3,12 @@
 Zielmanagement: Ziele je Rolle, Mitarbeiter mit individuellen Zielwerten, Bonus/Merit, Jahresverlauf und Dashboard für Teamleiter · #ritl_kpi
 Neueste Version oben.
 
+## V1.1.6 · 03.12.2026 · DEV
+**Geändert**
+- **Ältere Zieljahre sind nur lesbar** (Peters Regel „nur das neueste Jahr ist bearbeitbar“): „Mitarbeiter ansehen“ statt „bearbeiten“ (alle Felder gesperrt, kein Speichern), kein „+ Mitarbeiter“, kein Löschen, keine individuellen Zielwerte und kein „Ist heute“ in den Karten, kein „Werte heute“, kein Eintragen oder Löschen unter „Werte …“, kein Ist-Werte-Import – jeweils mit Hinweis.
+- Import Ist-Werte: Zeilen mit Datum in einem älteren Zieljahr melden „Jahr abgeschlossen – nicht übernommen“; eine doppelt vergebene VB-Nummer meldet „VB-Nummer mehrdeutig“.
+- Übersetzungen: neue Meldungen als EN-Vorlage ergänzt.
+
 ## V1.1.5 · 03.12.2026 · DEV
 **Geändert**
 - **Nur das neueste Zieljahr ist bearbeitbar** für Rollenwechsel und Abgleich (Peter, 03.12.2026): In älteren Zieljahren sind „Rolle“ in „Mitarbeiter bearbeiten“ und „Aus STAFF übernehmen“ (Rolle, Name, Team, E-Mail, VB-Nummer, Rolle Zusatz) gesperrt, mit Hinweis. Verglichen wird damit immer gegen das neueste Jahr. Ältere Jahre gelten als abgeschlossen, bis A-135 einen Status je Jahr bringt.

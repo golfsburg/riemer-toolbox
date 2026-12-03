@@ -2,6 +2,12 @@
 
 Personalplanung & Teamstruktur · #ritl_staff · Tool-Typ Datenbank
 
+## V1.0.15 · 03.12.2026 · DEV
+
+### Geändert
+- Abgleich mit KPI nur noch gegen das **neueste KPI-Zieljahr insgesamt**. Personen, die dort fehlen (nur in älteren, abgeschlossenen Jahren), zählen nicht als verknüpft; der Personendialog zeigt „Nicht in KPI.ritl <Jahr> – kein Abgleich“, ohne Abweichung und ohne Übernehmen.
+- Hinweis: Der Excel-Import Personen leert keine Felder – leere Zellen für Rolle, Rolle Zusatz und VB-Nummer lassen den vorhandenen Wert stehen (bewusst so belassen).
+
 ## V1.0.14 · 03.12.2026 · DEV
 
 ### Behoben
