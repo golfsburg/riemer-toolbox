@@ -3,6 +3,12 @@
 Vorlage und Spielwiese für den Skill `/riemer-webapp-design` · #ritl_muster
 Neueste Version oben. Versionen ≤ V2.2 nachträglich aus den veröffentlichten Ständen (Tabelle `tool_versions`) rekonstruiert.
 
+## V3.10.12 · 03.12.2026 · DEV
+**Geändert**
+- **Header am Handy fest oben (A-114):** Bis 860 px ist der Header wie die Tab-Leiste am Rand fixiert, der Inhalt scrollt darunter. Am Computer läuft der Header weiter aus.
+**Geprüft**
+- `check.mjs` S-29: Header am Handy `fixed`, Oberkante 0 nach dem Scrollen.
+
 ## V3.10.11 · 02.12.2026 · DEV
 **Geändert**
 - **Fußzeile klebt am Handy nicht mehr (A-114):** Bis 860 px und in der Home-Bildschirm-App scrollt die Fußzeile am Ende des Inhalts mit (kein `sticky`), damit mehr Bildschirm für den Inhalt bleibt. Bei kurzer Seite sitzt sie weiterhin ganz unten direkt über der Tab-Leiste. Am Computer unverändert.
