@@ -3,6 +3,14 @@
 Quelle: `lizenz/admin.html` (Baustein `admin`) und die SQL-Funktionen am Lizenzserver (Baustein `server`: `verify_license`, `admin_theme`).
 Frühere Änderungen am Admin stehen im CHANGELOG des Loaders (`lizenz/CHANGELOG.md`). Neueste Version oben.
 
+## 1.1.3 · 04.12.2026 · Dev (Vorschau, V4dev I-053 „MODEL.ritl-Register zentral“)
+**Neu**
+- **Lizenz-Dialog › Tool „Platzhalter-Add-in“: Schalter „Register-Admin (MODEL.ritl)“.** Wer ihn hat, darf im Add-in das zentrale MODEL.ritl-Register (Kalibrier- und Knotenregeln) für alle veröffentlichen und alte Stände zurückholen; lesen dürfen alle Lizenzen des Tools. In der Lizenzliste steht am Tool „· Register-Admin“.
+
+**Lizenzserver (Baustein `server`)**
+- `_clean_tool_cfg` behält `register_admin: true` für `platzhalter-addin` (Migration `clean_tool_cfg_register_admin`) – vorher hätte jedes Speichern im Admin das Recht gelöscht. Andere Tools/Schlüssel unverändert.
+- Neu für das Add-in (V4dev 1.0.14): Tabelle `model_register` (Stände mit Kanal, Verlauf), SQL-Funktionen `model_register_holen/_veroeffentlichen/_verlauf/_zurueckholen`, Edge Function `model-register` (eigene Lizenzprüfung, belegt keinen Geräteplatz). Beschreibung im Repo des Add-ins unter `docs/server/model-register/`.
+
 ## 1.1.2 · 03.12.2026 · Dev (Vorschau, A-131 „Alte DEV-Versionen löschen“)
 **Neu**
 - **Versionen-Dialog › „Alte DEV-Versionen löschen …“** (für das Tool) und **„… alle Tools“**: löscht Versionen im Kanal **Dev**, die nicht die aktuelle Dev-Version ihrer Edition sind. Je Edition bleiben die aktuelle und die letzten 2 weiteren Dev-Versionen stehen (Zahl im Dialog änderbar). Beta und Stabil werden nie angefasst.
