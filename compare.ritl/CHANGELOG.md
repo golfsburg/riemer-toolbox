@@ -3,6 +3,15 @@
 Produktvergleich Montagesysteme: Produktdatenbank je Kategorie mit Quelle und Stand je Kennwert · #ritl_compare
 Neueste Version oben.
 
+## V1.0.2 · 04.12.2026 · DEV
+**Neu** (Idee I-059, Schritt ②)
+- **VERGLEICH.ritl:** Jeder Vergleich hat genau ein **Referenzprodukt** (Schienen oder Träger). Beim Wählen der Referenz schlägt das Tool je Hersteller und System das **naheliegendste** Produkt vor – nächste Punktlast bei 1 m aus der einheitlichen Nachrechnung, bei Gleichstand nächstes Wy (ist ein System nicht berechenbar: Herstellerwert 1 m bzw. Wy, steht am Produkt). Produkte **manuell hinzufügen/entfernen**; Filter Hersteller, System, Größe (Höhe).
+- **Vergleich speichern/laden** als Satz mit Namen – in der Datenbank, damit lokal und im Backup.
+- **Einheitliche Nachrechnung** für alle gleich: Einfeldträger L = 1 m und 2 m, Punktlast Feldmitte und Streckenlast (Gesamtlast) aus Wy, Iy, fy und Eigengewicht; Spannungsnachweis mit γG = 1,35, γQ = 1,5, γM0 = 1,0 (EN 1990, EN 1993-1-1/-1-3) und Durchbiegung ≤ L/200; maßgebender Nachweis (σ/f) je Wert. Fehlen Kennwerte: „nicht berechenbar“ mit Angabe, was fehlt (nie 0). Rechenregeln sichtbar in Box 04 und in der Anleitung.
+- **Vergleichstabelle** Referenz gegen Vergleichsprodukte: je Kennwert absolut und Δ % (grün besser, rot schlechter, Gewicht/Maße neutral), Herstellerwerte mit Rechenregel daneben, **Abweichung Hersteller ↔ Nachrechnung** (> 10 % markiert), Querschnittswerte; ungeprüfte Werte gekennzeichnet. Export als XLSX/PPTX mit Rechenregel und Hinweis.
+- **Balkendiagramme je Kennwert** (Punkt-/Streckenlast 1 m/2 m Nachrechnung, Punktlast 1 m Herstellerwert, Wy).
+- Hinweis „Herstellerangaben, ohne Gewähr – kein statischer Nachweis“ im Modul, in der Tabelle und im Export.
+
 ## V1.0.1 · 04.12.2026 · DEV
 **Neu**
 - **Datei-Upload im Mindestformat** (XLSX oder CSV, eine Zeile je Produkt – Format der „Datenbank v3.0“): hersteller, kategorie, produktbezeichnung, artikelnummer, punktlast_1m, punktlast_2m, streckenlast_1m, streckenlast_2m, widerstandsmoment_wy1, link; weitere Spalten optional (Maße, Querschnittswerte, Werkstoff, Rechenregel, Rohrschellen-Werte). Produkte werden über Artikelnummer bzw. Hersteller + Bezeichnung zugeordnet; jeder Wert bekommt die Quelle „Datei-Upload …“ mit Zeilennummer. 0 und leere Zellen löschen nichts.
