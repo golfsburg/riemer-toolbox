@@ -6,7 +6,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<meta name="ritl-admin" content="1.1.3">
+<meta name="ritl-admin" content="1.1.4">
 <title>Lizenz-Admin – RIEMER Toolbox</title>
 <script>
   /* Theme vor dem ersten Zeichnen setzen (kein Aufblitzen) */
@@ -1865,7 +1865,8 @@
     var tag = function (id, label) {
       var t = toolById(id), c = cfg[id] || {};
       return '<span class="tag">' + esc(label || (t ? t.name : id)) +
-        (c.edition ? edPill(t, c.edition) : "") + (c.channel ? chPill(c.channel) : "") + "</span>";
+        (c.edition ? edPill(t, c.edition) : "") + (c.channel ? chPill(c.channel) : "") +
+        (c.register_admin ? ' <span class="hint" title="Register-Admin: darf das MODEL.ritl-Register veröffentlichen">· Register-Admin</span>' : "") + "</span>";
     };
     return '<span class="tagdef">' + chPill(l.channel) + ' <span class="hint">Standard</span></span>' +
       (all ? '<span class="tag">alle Tools</span>' : "") + ids.map(function (id) { return tag(id); }).join("");
@@ -1995,6 +1996,8 @@
     b.addEventListener("click", function () { closeDlg(b.closest("dialog")); });
   });
   dlg.addEventListener("close", function () { if (created) load(); created = false; });
+  // I-053: Recht „Register-Admin“ für das zentrale MODEL.ritl-Register (tool_cfg['platzhalter-addin'].register_admin)
+  var REG_TOOL = "platzhalter-addin";
   function licTools(l) {
     var cfg = (l && l.tool_cfg) || {}, sel = (l && l.tools) || [];
     return state.tools.filter(function (t) { return !t.free || sel.indexOf(t.id) >= 0; });
@@ -2039,7 +2042,8 @@
       var c = cfg[t.id] || {}, priv = t.listed === false, on = sel.indexOf(t.id) >= 0 || (all && !priv);
       return '<tr data-tool="' + esc(t.id) + '"><td><input type="checkbox" class="tsel" aria-label="' + esc(t.name) + ' freischalten"' + (on ? " checked" : "") + "></td>" +
         "<td><b>" + esc(t.name) + '</b><br><span class="hint mono">' + esc(t.id) + "</span>" +
-          (priv ? '<br><span class="hint">ausgeblendet · Haken = in myTOOLBOX zeigen</span>' : "") + "</td>" +
+          (priv ? '<br><span class="hint">ausgeblendet · Haken = in myTOOLBOX zeigen</span>' : "") +
+          (t.id === REG_TOOL ? '<br><label class="hint" style="display:inline-flex;align-items:center;gap:6px;margin:4px 0 0;text-transform:none;letter-spacing:0;font:inherit;font-size:12px" title="Darf das zentrale MODEL.ritl-Register (Kalibrier- und Knotenregeln) für alle veröffentlichen und alte Stände zurückholen. Lesen dürfen alle Lizenzen des Tools."><input type="checkbox" class="treg"' + (c.register_admin ? " checked" : "") + ">Register-Admin (MODEL.ritl-Register)</label>" : "") + "</td>" +
         '<td><select class="tch" aria-label="Kanal ' + esc(t.name) + '"><option value="">Standard</option>' +
           ["stable", "beta", "dev"].map(function (k) { return '<option value="' + k + '"' + (c.channel === k ? " selected" : "") + ">" + CH[k] + "</option>"; }).join("") + "</select></td>" +
         '<td><select class="ted" aria-label="Edition ' + esc(t.name) + '"><option value="">Standard</option>' +
@@ -2062,6 +2066,7 @@
       cb.disabled = all && !priv;
       var on = cb.checked || all; if (cb.checked) n++;
       tr.classList.toggle("dis", !on); tch.disabled = !on; ted.disabled = !on || !(t.editions || []).length;
+      var treg = tr.querySelector(".treg"); if (treg) treg.disabled = !on;
       tch.options[0].textContent = "Standard (" + CH[def] + ")";
       var ch = tch.value || def, ed = ted.value || "standard", r = deliver(t, ch, ed), get = tr.querySelector(".get");
       if (!on) get.innerHTML = '<span class="hint">–</span>';
@@ -2105,7 +2110,8 @@
       var c = {}, ch = tr.querySelector(".tch").value, ed = tr.querySelector(".ted").value, ob = tr.querySelector(".ob");
       if (ch) c.channel = ch; if (ed) c.edition = ed;
       if (ob && ob.dataset.olink) c.ordner = oKeep({ link: ob.dataset.oalt, name: ob.dataset.oname }, ob.dataset.olink);
-      if (ch || ed || c.ordner) cfg[tr.dataset.tool] = c;
+      var treg = tr.querySelector(".treg"); if (treg && treg.checked) c.register_admin = true;
+      if (ch || ed || c.ordner || c.register_admin) cfg[tr.dataset.tool] = c;
     });
     // Alle Tools: "*" + ausgeblendete Tools, die ausdrücklich in myTOOLBOX erscheinen sollen
     if (lf.all.checked) tools = ["*"].concat([].filter.call($("lic-tools").querySelectorAll("tr[data-tool]"), function (tr) {
