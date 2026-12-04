@@ -3,9 +3,25 @@
 Engineering Navigator: Kundenvergleich, Besuchspriorisierung und Gebiets-Review aus JFC-Reports · #ritl_jfc
 Neueste Version oben. Versionen ≤ V3.6 als „JFC Engineering Navigator“.
 
-## V4.1 · 02.12.2026 · BETA
+## V4.1 · 04.12.2026 · BETA
+Freigabe-Fassung, entspricht V4.0.19 (DEV) – nur umbenannt, Inhalt unverändert. Zusammenfassung der Neuerungen seit der letzten Beta (V4.1 vom 02.12.2026 = V4.0.10):
+
+**Neu**
+- **Bezug „Vorjahr“ (Standard):** Neuer Schalter „Bezug“ in der Filterleiste. Du wählst nur den Datenstand BIS, verglichen wird mit demselben Monat ein Jahr davor. Fehlt der Vorjahresmonat oder ein Kunde darin, steht „kein VJ“ (neutral, nicht 0 und nicht Verlust). Alle Bezugszeilen, Spaltenüberschriften und Exporte nennen den Bezug.
+- **Monatswerte aus kumulierten Werten:** Events FE, gewonnenes Business und Spec gewonnen werden als Monatswert verglichen; fehlt der Vormonat, steht „kein Monatswert“. Vergleichsart je Kennzahl (Monat gegen Vorjahresmonat bzw. Stichtag gegen Stichtag), Heatmap mit Vorjahreswert je Zelle.
+- **Verteilung Produktmix** (Ring-Diagramm über alle Kunden im Filter).
+- **Export XLSX/PPTX für jede Tabelle und jedes Diagramm** sowie Gesamt-Export mit Auswahl der Bereiche (ritl-export).
+
 **Geändert**
-- Freigabe-Fassung, entspricht V4.0.10 (DEV) – nur umbenannt, Inhalt unverändert.
+- Steckbrief, VB-Report und Produktmix folgen dem Bezug; das Diagramm im Steckbrief zeigt die gewählte Kennzahl.
+- Bereichsfarben: Boxen und KPI-Kacheln zeigen ihre Funktion in vier Farben.
+- Scrollen nach Ebenen: Hinter offenen Dialogen und Menüs bleibt die Seite stehen; Tabellen halten das Scrollen nicht fest. Esc schließt zuerst Auswahlmenüs.
+- Enter löst in Dialogen den Hauptknopf aus; Sprungleiste kompakt und wischbar.
+- Tool-Typ „Datenbank“; Backup über ritl-bk aktualisiert.
+
+**Behoben**
+- Kunden ohne Monatswert zeigen eine Lücke statt 0 (Steckbrief, VB-Report, PowerPoint).
+- Produktmix über den Jahreswechsel, Bezug mit VON nach BIS, Bezugszeile im Gebiets-Review als PowerPoint.
 
 ## V4.0.19 · 28.11.2026 · DEV
 **Neu**
