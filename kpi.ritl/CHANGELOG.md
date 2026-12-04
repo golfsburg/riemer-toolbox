@@ -3,6 +3,22 @@
 Zielmanagement: Ziele je Rolle, Mitarbeiter mit individuellen Zielwerten, Bonus/Merit, Jahresverlauf und Dashboard für Teamleiter · #ritl_kpi
 Neueste Version oben.
 
+## V1.1.10 · 03.12.2026 · DEV
+**Geändert**
+- VB-Nummer (Peter, 03.12.2026): Die Nummer eines **ausgeschiedenen** Mitarbeiters darf neu vergeben werden – Ausgeschiedene zählen bei der Eindeutigkeit nicht mehr mit (Dialog, „Aus STAFF übernehmen“). Ihre Nummer bleibt bei ihnen gespeichert. Ordnet der Ist-Werte-Import über eine VB-Nummer zu, die ein Ausgeschiedener und ein aktiver Mitarbeiter haben, gilt der aktive.
+
+## V1.1.9 · 03.12.2026 · DEV
+**Geändert**
+- VB-Nummer: Bestehende ungültige Nummern (z. B. „VB-1001“ aus der alten Excel-Vorlage) zeigt die Mitarbeiterkarte als Badge **„VB-Nr. ungültig“**. Speichern blockiert nur noch, wenn das Feld VB-Nummer selbst geändert wurde – andere Änderungen an der Person bleiben möglich.
+- Aufgefüllt wird **nur im XLSX-Import** und nur bei einer Zahlenzelle mit 3 Stellen (601 → 0601, Hinweis „VB-Nummer aufgefüllt“ in der Importzeile). 1- und 2-stellige Werte sind ungültig. Beim Lesen von STAFF wird nicht mehr aufgefüllt (keine Dauer-Abweichung „0601“ ↔ „601“).
+- „Aus STAFF übernehmen“: Eine VB-Nummer, die im Zieljahr schon eine andere Person hat, wird nicht übernommen, gezählt und gemeldet.
+
+## V1.1.8 · 03.12.2026 · DEV
+**Geändert**
+- **VB-Nummer = genau 4 Ziffern** (z. B. 9601, Peter 03.12.2026): Feld mit Zifferntastatur, höchstens 4 Zeichen; Speichern prüft das Format und lehnt eine im Zieljahr schon vergebene Nummer ab. Leer bleibt erlaubt.
+- „Aus STAFF übernehmen“ übernimmt nur gültige VB-Nummern; aus Excel kommende Zahlen ohne führende Null werden ergänzt (601 → 0601). Der Ist-Werte-Import findet Personen auch über so eine Zahl.
+- Bereits gespeicherte Nummern in anderem Format bleiben stehen und müssen beim nächsten Speichern korrigiert werden.
+
 ## V1.1.7 · 03.12.2026 · DEV
 **Neu**
 - **Neues Jahr aus Vorjahr anlegen** (I-057 ②, Zieljahr-Dialog): „Inhalt“ = **Kopie aus** einem bestehenden Jahr (Vorschlag: das letzte Jahr davor) oder **Startvorlage** (Basis 2026). Die Kopie ist eine tiefe Kopie mit Rollen, Zielen (gleiche Ziel-ID wie im Vorjahr), Gewichten und Schwellen – Änderungen wirken nicht auf das Vorjahr.

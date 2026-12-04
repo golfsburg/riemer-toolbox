@@ -2,6 +2,26 @@
 
 Personalplanung & Teamstruktur · #ritl_staff · Tool-Typ Datenbank
 
+## V1.0.18 · 03.12.2026 · DEV
+
+### Geändert
+- VB-Nummer (Peter, 03.12.2026): Die Nummer einer **ausgetretenen** Person (Austritt vor heute) darf neu vergeben werden – sie zählt bei der Eindeutigkeit nicht mehr mit (Personendialog, Excel-Import). Ihre Nummer bleibt bei ihr gespeichert.
+
+## V1.0.17 · 03.12.2026 · DEV
+
+### Geändert
+- **Bezugsjahr KPI:** das neueste KPI-Zieljahr, dessen Status nicht „Planung“ ist (KPI ab V1.1.7: Status je Jahr); gibt es keins, das neueste. Ein gerade angelegtes Planungsjahr ohne übernommene Mitarbeiter macht so nicht alle Personen zu „nicht in KPI“. Hilfetext angepasst.
+- VB-Nummer: Ungültige Nummern im Bestand zeigt PEOPLE als Badge **„VB-Nr. ungültig“**; der Personendialog blockiert nur, wenn das Feld VB-Nummer geändert wurde.
+- Excel-Import Personen: aufgefüllt wird nur eine Zahlenzelle mit 3 Stellen (601 → 0601, Hinweis je Zeile); 1- und 2-stellige oder sonst ungültige Werte werden mit Hinweis nicht übernommen; schon vergebene Nummern werden nicht übernommen und im Protokoll gezählt. Eine leere Zelle lässt die vorhandene Nummer stehen (Hilfe und Spaltenhinweis sagen das).
+- Beim Lesen von KPI wird nicht aufgefüllt.
+
+## V1.0.16 · 03.12.2026 · DEV
+
+### Geändert
+- **VB-Nummer = genau 4 Ziffern** (z. B. 9601, Peter 03.12.2026): Personendialog prüft beim Speichern Format und Eindeutigkeit; Zifferntastatur, höchstens 4 Zeichen. Leer bleibt erlaubt.
+- Excel-Import Personen: Zahlen ohne führende Null werden ergänzt (601 → 0601); ungültige VB-Nummern werden nicht übernommen und im Import-Protokoll gezählt. Vorlage mit Beispiel 9601.
+- Abgleich mit KPI berücksichtigt nur gültige VB-Nummern.
+
 ## V1.0.15 · 03.12.2026 · DEV
 
 ### Geändert
