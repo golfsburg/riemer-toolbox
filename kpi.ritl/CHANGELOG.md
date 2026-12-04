@@ -3,6 +3,13 @@
 Zielmanagement: Ziele je Rolle, Mitarbeiter mit individuellen Zielwerten, Bonus/Merit, Jahresverlauf und Dashboard für Teamleiter · #ritl_kpi
 Neueste Version oben.
 
+## V1.1.15 · 04.12.2026 · DEV
+**Geändert**
+- Zielübersicht, Teamsumme: „x von n MA mit Ist“ steht jetzt in einem eigenen Textelement – damit greift die EN-Übersetzung („x of n employees with actual“).
+
+**Behoben**
+- Team ohne jedes Ist zeigte die Bewertung „Limited“ (farbig) statt „–“.
+
 ## V1.1.14 · 04.12.2026 · DEV
 **Geändert**
 - **Dashboard je Mitarbeiter:** „Ø Erreichung (gewichtet)“ zeigt „–“, wenn die Summe der Gewichte der Ziele mit Ist 0 ist (statt still ungewichtet zu rechnen).
