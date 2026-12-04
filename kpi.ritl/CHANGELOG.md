@@ -3,6 +3,19 @@
 Zielmanagement: Ziele je Rolle, Mitarbeiter mit individuellen Zielwerten, Bonus/Merit, Jahresverlauf und Dashboard für Teamleiter · #ritl_kpi
 Neueste Version oben.
 
+## V1.1.12 · 04.12.2026 · DEV
+**Neu**
+- **Dashboard „Je Ziel · alle Mitarbeiter“** (I-058 ②, neue Box 04 im DASHBOARD): ein Ziel wählen (gleichnamige Ziele mehrerer Rollen zusammen; es gelten die Filter Jahr, Teamleiter und Rolle). Je Person ein **Balken mit dem Ist** (letzter Monat) gegen das **eigene Ziel** (gestrichelte Marke, aus der Aufteilung bzw. dem Rollenziel) und **Outstanding** (punktierte Marke), Farbe = Rating (Outstanding/Strong/Limited), daneben Ist, Erreichung in % und Zielwert. Sortiert nach Erreichung.
+- **Summenziele (€, Anzahl):** zusätzlich je Rolle **Σ Team gegen das Rollenziel** (Σ Ist der Personen mit Wert, Σ der individuellen Ziele, Hinweis „nur Personen im Filter“, wenn der Teamleiter-Filter einen Teil der Rolle zeigt).
+- **Monatsverlauf je Mitarbeiter** als Linien (Erreichung in % des eigenen Ziels, qualitative Ziele mit Wert 0–2): höchstens **8 Personen farbig** (beste Erreichung), alle weiteren **grau** im Hintergrund. „Hervorheben im Verlauf“ oder ein Klick auf einen Namen in der Legende zeigt eine Person allein.
+- **Export** am Panel und im Gesamt-Export: **XLSX** (je Person Ist, indiv. Ziel und Outstanding, Erreichung, Rating, Monatswerte; Zeilen „Σ Team“) und **PPTX** (Balken als Folienformen, je Folie bis 16 Personen; Teamsumme; Verlauf als Bild mit Legende).
+
+**Geändert**
+- Aufteilen-Dialog: Knopf heißt jetzt **„Aufteilung übernehmen“** (eindeutig – „Übernehmen“ wurde im Englischen als „Import“ übersetzt, A-140).
+- **€-Ziele werden auf Cent genau aufgeteilt** (2 Nachkommastellen statt ganzer Euro); €-Beträge mit Cent werden mit Cent angezeigt. Bei Rollenzielen mit Cent entsteht so keine Scheinabweichung mehr (A-140).
+- **Individuelle Werte aus der Zeit vor V1.1.11** (ohne Markierung „aufgeteilt“/„von Hand“) gelten beim Aufteilen einmalig wie Handwerte: Sie bleiben fest, sind in der Vorschau als **„bisheriger Wert“** markiert, und **↺** ersetzt sie durch den berechneten Wert (A-140).
+- Hilfe: Abschnitt „Dashboard je Ziel“.
+
 ## V1.1.11 · 03.12.2026 · DEV
 **Neu**
 - **Rollenziel auf Mitarbeiter aufteilen** (I-058 ①, Knopf „Aufteilen …“ an jedem Rollenziel, nicht bei qualitativen Zielen): Vorschau je Person mit **Indiv. Ziel** und **Outstanding**, „Übernehmen“ schreibt die Werte in die individuellen Zielwerte.
