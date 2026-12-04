@@ -3,6 +3,14 @@
 Zielmanagement: Ziele je Rolle, Mitarbeiter mit individuellen Zielwerten, Bonus/Merit, Jahresverlauf und Dashboard für Teamleiter · #ritl_kpi
 Neueste Version oben.
 
+## V1.1.14 · 04.12.2026 · DEV
+**Geändert**
+- **Dashboard je Mitarbeiter:** „Ø Erreichung (gewichtet)“ zeigt „–“, wenn die Summe der Gewichte der Ziele mit Ist 0 ist (statt still ungewichtet zu rechnen).
+- **Dashboard je Ziel, Summenziel:** Die Teamsumme zählt nur aktive Mitarbeiter (Ausgeschiedene sind aus n, Σ Ist und Σ indiv. Ziele raus); „nur Personen im Filter (n/alle)“ stimmt damit. Fehlen Ist-Werte, steht „x von n MA mit Ist“.
+- Limited-Balken und Legende kontrastreicher (neues Token `--limited`, hell und dunkel).
+- Verläufe: Tippen auf einen Punkt zeigt den Wert als Hinweis (auch auf Touch).
+- Übersetzungen: neue Texte als EN-Vorlage (nicht eingespielt).
+
 ## V1.1.13 · 04.12.2026 · DEV
 **Neu**
 - **Dashboard „Je Mitarbeiter · alle Ziele“** (I-058 ③, neue Box 05 im DASHBOARD): eine Person wählen (Filter Jahr, Teamleiter und Rolle gelten). Je Ziel ein **Balken mit der Erreichung in %** des eigenen Ziels (100 % = Strong; Marke = eigenes Outstanding; qualitative Ziele: Ist 1 = 100 %, 2 = 200 %), Farbe = Rating, daneben Ist / Ziel und Gewicht.
