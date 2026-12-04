@@ -3,13 +3,24 @@
 Quelle: `lizenz/admin.html` (Baustein `admin`) und die SQL-Funktionen am Lizenzserver (Baustein `server`: `verify_license`, `admin_theme`).
 Frühere Änderungen am Admin stehen im CHANGELOG des Loaders (`lizenz/CHANGELOG.md`). Neueste Version oben.
 
-## 1.1.3 · 04.12.2026 · Dev (Vorschau, V4dev I-053 „MODEL.ritl-Register zentral“)
+## 1.1.4 · 04.12.2026 · Dev (Vorschau, V4dev I-053 „MODEL.ritl-Register zentral“)
 **Neu**
 - **Lizenz-Dialog › Tool „Platzhalter-Add-in“: Schalter „Register-Admin (MODEL.ritl)“.** Wer ihn hat, darf im Add-in das zentrale MODEL.ritl-Register (Kalibrier- und Knotenregeln) für alle veröffentlichen und alte Stände zurückholen; lesen dürfen alle Lizenzen des Tools. In der Lizenzliste steht am Tool „· Register-Admin“.
 
 **Lizenzserver (Baustein `server`)**
 - `_clean_tool_cfg` behält `register_admin: true` für `platzhalter-addin` (Migration `clean_tool_cfg_register_admin`) – vorher hätte jedes Speichern im Admin das Recht gelöscht. Andere Tools/Schlüssel unverändert.
 - Neu für das Add-in (V4dev 1.0.14): Tabelle `model_register` (Stände mit Kanal, Verlauf), SQL-Funktionen `model_register_holen/_veroeffentlichen/_verlauf/_zurueckholen`, Edge Function `model-register` (eigene Lizenzprüfung, belegt keinen Geräteplatz). Beschreibung im Repo des Add-ins unter `docs/server/model-register/`.
+
+## 1.1.3 · 04.12.2026 · Dev (Vorschau, A-147 „Freigabe-Automatik ②“)
+**Neu**
+- **Versionen-Dialog › „Als Beta freigeben …“** (an Dev-Versionen) und **„Als Stabil freigeben …“** (an Beta-Versionen) ersetzen „Freigeben →“. Vor dem Kanalwechsel wird die **Versionsregel** geprüft: auf Beta/Stabil nur **V#.#** (zwei Stellen, ohne `-beta` oder anderes Suffix). Eine Dev-Nummer V#.#.# wird abgelehnt mit dem Hinweis „Zuerst Freigabe-Fassung bauen (Leitstand: ‚<tool> beta‘)“. Nicht freigebbare Versionen haben einen blassen Knopf mit Begründung im Tooltip.
+- **Rückfrage vor der Freigabe** mit Tool, Version, Edition, Kanalwechsel und bisheriger Beta/Stabil der Edition.
+- **Dieselbe Prüfung beim Umstellen des Kanals in der Tabelle** (Auswahl Kanal) – bei Ablehnung springt die Auswahl zurück.
+- **„n Dev-Versionen seit Beta/Stabil …“** je Tool (Reiter Tools: Kurzform in der Zeile, ausführlich in den Details) und oben im Versionen-Dialog, je Edition. Gezählt werden Dev-Versionen mit höherer Nummer als die höchste Beta/Stabil; hat die keine Regelnummer, zählt das Freigabedatum.
+- **Altformate werden erkannt und nur angezeigt** (nicht geändert): `„V“-Präfix` (z. B. lab-ritl, muster-ritl), `kein Regelformat` (z. B. fcpf-ergebnisse 2.0-beta.4), `dreistellig auf Beta/Stabil`. Eine Version mit „V“-Präfix und zwei Stellen darf freigegeben werden; die Rückfrage nennt das Altformat.
+
+**Server**
+- Keine Änderung: der Kanalwechsel läuft wie bisher über die vorhandene Aktion `version_set`. Kein Deploy nötig.
 
 ## 1.1.2 · 03.12.2026 · Dev (Vorschau, A-131 „Alte DEV-Versionen löschen“)
 **Neu**
