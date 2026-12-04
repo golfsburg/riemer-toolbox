@@ -3,6 +3,20 @@
 Produktvergleich Montagesysteme: Produktdatenbank je Kategorie mit Quelle und Stand je Kennwert · #ritl_compare
 Neueste Version oben.
 
+## V1.0.1 · 04.12.2026 · DEV
+**Neu**
+- **Datei-Upload im Mindestformat** (XLSX oder CSV, eine Zeile je Produkt – Format der „Datenbank v3.0“): hersteller, kategorie, produktbezeichnung, artikelnummer, punktlast_1m, punktlast_2m, streckenlast_1m, streckenlast_2m, widerstandsmoment_wy1, link; weitere Spalten optional (Maße, Querschnittswerte, Werkstoff, Rechenregel, Rohrschellen-Werte). Produkte werden über Artikelnummer bzw. Hersteller + Bezeichnung zugeordnet; jeder Wert bekommt die Quelle „Datei-Upload …“ mit Zeilennummer. 0 und leere Zellen löschen nichts.
+- **Abweichungen beim Upload:** Die Vorschau listet Werte, die von vorhandenen abweichen; wählbar „Werte aus Datei übernehmen“ oder „Vorhandene Werte behalten“. Gleiche Werte behalten ihre Fundstelle und ihren Prüfstatus.
+- **Kategorie Träger** neben Montageschienen und Rohrschellen (gleiche Kennwerte wie Schienen); Kategorie ist Spalte im Upload (Schiene, Träger, Rohrschelle).
+- **Link je Produkt** (Produktseite/Katalog) – in der Tabelle, im Bearbeiten-Fenster und im Export.
+- Export und Vorlage im **Mindestformat** (Standard) oder im Vollformat (Quelle, Stand, geprüft je Wert); beide lassen sich wieder hochladen.
+- **Startdaten aus der Datenbank v3.0 übernommen:** 117 Artikel (Hilti MT/MQ inkl. Längen- und OC-Varianten, Hilti MT-70…MT-100, Sikla MS 41, siMetrix PRO 46, siFramo TP F, Würth Varifix und W-IP, IPE 100–160), zusammengeführt mit den Handbuchwerten aus V1.0.0 – insgesamt 130 Produkte, alle ungeprüft.
+- EN-Texte (200) eingespielt.
+
+**Geändert**
+- **Streckenlast** wird als **Gesamtlast auf der Stützweite in kN** geführt (wie Datenbank v3.0). Hilti MQ 2 m und siMetrix entsprechend umgestellt.
+- Sikla-Schienen ohne Präfix „MS“ benannt (System „MS 41“), wie in der Datenbank v3.0.
+
 ## V1.0.0 · 03.12.2026 · DEV
 **Neu** (Idee I-059, Schritt ①)
 - Neues Tool COMPARE.ritl (Tool-Typ Datenbank, nach MUSTER.ritl): RITL-UI-Header, Backup ritl-bk (A Lokal · B Ordner · C Server), Export ritl-export, Hell/Dunkel, DE/EN, Home-Bildschirm-App.
