@@ -2,6 +2,14 @@
 
 Personalplanung & Teamstruktur · #ritl_staff · Tool-Typ Datenbank
 
+## V1.0.19 · 03.12.2026 · DEV
+
+### Behoben
+- „Mit KPI abgleichen …“ übernahm die VB-Nummer aus KPI ohne Eindeutigkeitsprüfung. Jetzt wird eine Nummer, die schon eine aktive Person hat, übersprungen und gemeldet („… VB-Nummer ist schon vergeben – nicht übernommen.“); die übrigen Felder der Person werden trotzdem abgeglichen.
+
+### Neu
+- Warnung bei **Reaktivierung**: Wird bei einer ausgetretenen Person das Austrittsdatum geleert oder in die Zukunft gesetzt und hat ihre VB-Nummer inzwischen eine aktive Person, fragt STAFF vor dem Speichern nach („Trotzdem speichern? Die Nummer ist dann doppelt …“).
+
 ## V1.0.18 · 03.12.2026 · DEV
 
 ### Geändert
