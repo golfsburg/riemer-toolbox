@@ -6,7 +6,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<meta name="ritl-admin" content="1.1.2">
+<meta name="ritl-admin" content="1.1.3">
 <title>Lizenz-Admin – RIEMER Toolbox</title>
 <script>
   /* Theme vor dem ersten Zeichnen setzen (kein Aufblitzen) */
@@ -106,6 +106,11 @@
   .vline{display:flex;align-items:center;gap:6px;white-space:nowrap}
   .vline .vv{min-width:84px}
   .vline .ch{min-width:58px;text-align:center}
+  .p-dev{background:color-mix(in srgb,var(--alt-orange) 12%,transparent);color:var(--warn-tx)}
+  .relinfo{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+  .relinfo:empty{display:none}
+  .relp{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+  .b.rel-no{opacity:.62}
   .ch-std{background:color-mix(in srgb,var(--muted) 16%,transparent);color:var(--muted)}
   tr.off td{opacity:.5}
   select{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:var(--radius-ctl);background:var(--field);color:inherit;font:400 14px/20px var(--sans)}
@@ -661,7 +666,8 @@
   <div class="frame">
     <div class="dlg-head"><h2 id="ver-title">Versionen</h2><button type="button" class="ib" data-close aria-label="Schließen" title="Schließen">✕</button></div>
     <div class="dlg-body">
-<p class="hint" style="margin:-8px 0 12px">Jede Lizenz bekommt die neueste aktive Version aus ihrem Kanal und ihrer Edition (Dev sieht Dev + Beta + Stabil, Beta sieht Beta + Stabil; fehlt eine Edition, gilt Standard). Kanal und Edition lassen sich direkt in der Tabelle umstellen. „Freigeben“ verschiebt eine Version in den nächsten Kanal, „Zurückziehen“ nimmt sie aus der Auslieferung – dann gilt automatisch wieder die vorige. „Archivieren“ legt HTML und Quellen einer älteren Version im Archiv (Speicher) ab und spart Platz in der Datenbank; die Zeile bleibt, ausgeliefert wird sie nicht mehr. „Wiederherstellen“ holt sie zurück.</p>
+<p class="hint" style="margin:-8px 0 12px">Jede Lizenz bekommt die neueste aktive Version aus ihrem Kanal und ihrer Edition (Dev sieht Dev + Beta + Stabil, Beta sieht Beta + Stabil; fehlt eine Edition, gilt Standard). Kanal und Edition lassen sich direkt in der Tabelle umstellen. „Als Beta freigeben …“ bzw. „Als Stabil freigeben …“ verschiebt eine Version in den nächsten Kanal – nur Versionen im Format V#.# (zwei Stellen, ohne Suffix); eine Dev-Nummer V#.#.# wird abgelehnt (zuerst Freigabe-Fassung bauen). Dieselbe Prüfung gilt beim Umstellen des Kanals in der Tabelle. „Zurückziehen“ nimmt sie aus der Auslieferung – dann gilt automatisch wieder die vorige. „Archivieren“ legt HTML und Quellen einer älteren Version im Archiv (Speicher) ab und spart Platz in der Datenbank; die Zeile bleibt, ausgeliefert wird sie nicht mehr. „Wiederherstellen“ holt sie zurück.</p>
+        <div class="relinfo" id="ver-rel"></div>
         <div class="wrap"><table data-rz="ver">
           <thead><tr><th>Version</th><th>Edition</th><th>Kanal</th><th>Freigegeben</th><th>Größe</th><th>Aufrufe</th><th>Notiz</th><th>Quellen</th><th></th></tr></thead>
           <tbody id="verrows"></tbody>
@@ -825,6 +831,63 @@
     return r;
   }
   var NEXT = { dev: "beta", beta: "stable" };
+  /* ── Freigabe-Automatik (A-147): Versionsregel, Dev-Zähler, Altformate ──
+     Regel (Peter 02.12.2026): Dev = V#.#.#, Beta/Stabil IMMER V#.# (zwei Stellen, ohne Suffix). Altformate werden nur angezeigt, nie geändert. */
+  function vNum(s) { var m = /^V?(\d+)\.(\d+)(?:\.(\d+))?$/.exec(String(s || "").trim()); return m ? [+m[1], +m[2]].concat(m[3] != null ? [+m[3]] : []) : null; }
+  function vCmp(a, b) { for (var i = 0; i < 3; i++) { var d = (a[i] || 0) - (b[i] || 0); if (d) return d; } return a.length - b.length; }
+  function vAlt(s, ch) { // Hinweis auf Altformat oder ""
+    s = String(s || "").trim();
+    if (!vNum(s)) return "kein Regelformat";
+    if (s.charAt(0) === "V") return "„V“-Präfix";
+    if (ch && ch !== "dev" && vNum(s).length > 2) return "dreistellig auf " + CH[ch];
+    return "";
+  }
+  function relCheck(tool, ver, to) { // null = erlaubt, sonst Begründung
+    var s = String(ver || "").trim(), n = vNum(s);
+    if (n && n.length === 2) return null;
+    if (n) return "„" + s + "“ ist eine Dev-Nummer (V#.#.#). Auf " + CH[to] + " darf nur V#.# (zwei Stellen).\n\nZuerst Freigabe-Fassung bauen (Leitstand: ‚" + tool + " " + to + "‘).";
+    return "„" + s + "“ entspricht nicht der Versionsregel. Auf " + CH[to] + " darf nur V#.# (zwei Stellen, ohne -beta oder anderes Suffix).\n\nZuerst Freigabe-Fassung bauen (Leitstand: ‚" + tool + " " + to + "‘).";
+  }
+  // Dev-Versionen je Edition, die neuer sind als die höchste Beta/Stabil derselben Edition (fehlt dort eine, gilt Standard)
+  function relInfo(versions) {
+    var by = {}, out = { eds: {}, alt: [] }, seen = {};
+    versions.forEach(function (v) { var ed = v.edition || "standard"; (by[ed] = by[ed] || []).push(v);
+      var a = vAlt(v.version, v.channel); if (a && !seen[v.version + a]) { seen[v.version + a] = 1; out.alt.push({ v: v.version, ch: v.channel, why: a }); } });
+    // höchste Beta/Stabil nach Nummer; ohne Regelformat (z. B. 2.0-beta.4) die jüngste nach Datum – gezählt wird dann nach Datum
+    var at = function (v) { return Date.parse(v.released_at || v.created_at || 0) || 0; };
+    function top(list) { var r = null, d = null; (list || []).forEach(function (v) { if (v.channel === "dev") return; var n = vNum(v.version);
+        if (n && (!r || vCmp(n, r.n) > 0)) r = { v: v.version, ch: v.channel, n: n, at: at(v) };
+        if (!d || at(v) > d.at) d = { v: v.version, ch: v.channel, n: null, at: at(v) }; }); return r || d; }
+    var stdTop = top(by.standard);
+    Object.keys(by).forEach(function (ed) {
+      var ref = top(by[ed]) || (ed !== "standard" ? stdTop : null), dev = by[ed].filter(function (v) { return v.channel === "dev"; });
+      if (!dev.length) return;
+      var n = ref ? dev.filter(function (v) { var x = vNum(v.version); return ref.n && x ? vCmp(x, ref.n) > 0 : at(v) > ref.at; }).length : dev.length;
+      out.eds[ed] = { n: n, ref: ref };
+    });
+    return out;
+  }
+  function relText(e) {
+    return e.n + " Dev-Version" + (e.n === 1 ? "" : "en") + (e.ref ? " seit " + CH[e.ref.ch] + " " + e.ref.v : ", noch keine Beta/Stabil");
+  }
+  state.rel = {};
+  function relLoad() { // einmal nach dem ersten Laden, nacheinander (nur lesen)
+    if (state.relLoading) return; state.relLoading = 1;
+    var L = state.tools.filter(function (t) { return t.versions; }).map(function (t) { return t.id; }), i = 0;
+    (function next() {
+      if (i >= L.length) { renderTools(); return; }
+      var id = L[i++];
+      api("versions", { tool_id: id }).then(function (r) { if (r.ok) state.rel[id] = relInfo(r.versions || []); if (i % 6 === 0 || i >= L.length) renderTools(); next(); });
+    })();
+  }
+  function relPills(t, short) {
+    var x = state.rel[t.id]; if (!x) return "";
+    var out = "";
+    Object.keys(x.eds).forEach(function (ed) { var e = x.eds[ed]; if (!e.n || (short && ed !== "standard")) return;
+      out += '<span class="pill p-dev" title="' + esc(relText(e) + (ed !== "standard" ? " · Edition " + edName(t, ed) : "")) + '">' + (short ? e.n + " Dev seit " + (e.ref ? CH[e.ref.ch] : "–") : esc(relText(e)) + (ed !== "standard" ? " · " + esc(edName(t, ed)) : "")) + "</span>"; });
+    if (x.alt.length) out += '<span class="pill p-warn" title="' + esc("Altformat (nur Hinweis, wird nicht geändert):\n" + x.alt.map(function (a) { return a.v + " · " + CH[a.ch] + " – " + a.why; }).join("\n")) + '">' + (short ? "Altformat" : "Altformat: " + esc(x.alt.map(function (a) { return a.v; }).join(", "))) + "</span>";
+    return out;
+  }
   function chPill(c) { c = c || "stable"; return '<span class="ch ch-' + c + '">' + (CH[c] || c).toUpperCase() + "</span>"; }
   // Versionen-Spalte: je Zeile VERSION · EDITION · KANAL (aktuelle aktive Version je Edition und Kanal)
   function chSummary(t) {
@@ -839,24 +902,39 @@
     });
     return out ? '<div class="vlist">' + out + "</div>" : '<span class="hint">keine aktive Version</span>';
   }
-  var verTool = null;
+  var verTool = null, VERS = [], LIVE = {};
+  function verById(id) { return VERS.filter(function (v) { return String(v.id) === String(id); })[0]; }
+  // Rückfrage vor Beta/Stabil: Versionsregel, dann Tool, Version, Edition, bisherige Beta/Stabil (testbar über window.confirm/alert)
+  function relConfirm(v, to) {
+    var t = toolById(verTool) || { id: verTool, name: verTool }, ed = v.edition || "standard", bad = relCheck(t.id, v.version, to);
+    if (bad) { alert("Freigabe abgelehnt\n\n" + bad); return false; }
+    var alt = vAlt(v.version), nb = LIVE[ed + "|beta"], ns = LIVE[ed + "|stable"];
+    return confirm("Als " + CH[to] + " freigeben?\n\nTool: " + t.name + " (" + t.id + ")\nVersion: " + v.version + (alt ? "  (Altformat: " + alt + ")" : "") +
+      "\nEdition: " + edName(t, ed) + "\nKanal: " + CH[v.channel] + " → " + CH[to] +
+      "\n\nBisher Beta: " + (nb || "–") + "\nBisher Stabil: " + (ns || "–") +
+      "\n\nLizenzen im Kanal " + CH[to] + " bekommen die Version beim nächsten Laden.");
+  }
   function openVersions(id) {
-    var t = state.tools.filter(function (x) { return x.id === id; })[0];
-    verTool = id;
+    var t = state.tools.filter(function (x) { return x.id === id; })[0], t0 = t;
+    verTool = id; $("ver-rel").innerHTML = "";
     $("ver-title").textContent = "Versionen: " + (t ? t.name : id);
     $("verrows").innerHTML = '<tr><td colspan="7" class="hint">Lade …</td></tr>';
     if (!$("vercard").open) $("vercard").showModal();
     return Promise.all([api("versions", { tool_id: id }), api("source_list", { tool_id: id })]).then(function (rs) {
       var r = rs[0], srcs = (rs[1] && rs[1].ok && rs[1].sources) || [];
       if (!r.ok) return;
-      SRC = srcs; srcSummary(srcs, r.versions);
+      SRC = srcs; srcSummary(srcs, r.versions); VERS = r.versions;
+      var ri = state.rel[id] = relInfo(r.versions); renderTools();
+      $("ver-rel").innerHTML = Object.keys(ri.eds).map(function (ed) { var e = ri.eds[ed];
+          return '<span class="pill ' + (e.n ? "p-dev" : "") + '">' + esc(relText(e)) + (ed !== "standard" ? " · " + esc(edName(t0, ed)) : "") + "</span>"; }).join("") +
+        (ri.alt.length ? '<span class="pill p-warn" title="Nur Hinweis – Altformate werden nicht geändert.">Altformat: ' + esc(ri.alt.map(function (a) { return a.v + " (" + a.why + ")"; }).join(", ")) + "</span>" : "");
       var srcOf = function (v) { var ed = v.edition || "standard"; return srcs.filter(function (x) { return x.version === v.version && (x.edition || "standard") === ed; }); };
       var live = {}, t = toolById(id), eds = ["standard"].concat(((t && t.editions) || []).map(function (e) { return e.id; }));
       // „aktuell“ = was der Server ausliefert: je Edition und Kanal die aktive Version mit dem jüngsten Freigabedatum (released_at) –
       // unabhängig von der Reihenfolge der Liste. Die Liste selbst steht streng nach Versionsnummer (neueste oben).
-      var liveAt = {};
+      var liveAt = {}; LIVE = {};
       r.versions.forEach(function (v) { var k = (v.edition || "standard") + "|" + v.channel, at = Date.parse(v.released_at || v.created_at || 0) || 0;
-        if (v.active && !v.archived_at && (!(k in liveAt) || at > liveAt[k] || (at === liveAt[k] && v.id > live[k]))) { live[k] = v.id; liveAt[k] = at; } });
+        if (v.active && !v.archived_at && (!(k in liveAt) || at > liveAt[k] || (at === liveAt[k] && v.id > live[k]))) { live[k] = v.id; liveAt[k] = at; LIVE[k] = v.version; } });
       var vnum = function (x) { return String(x || "").replace(/^[^0-9]*/, "").split(/[^0-9]+/).filter(Boolean).map(Number); };
       r.versions.sort(function (a, b) { var x = vnum(a.version), y = vnum(b.version);
         for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (y[i] || 0) - (x[i] || 0); if (d) return d; }
@@ -866,7 +944,9 @@
         var arch = !!v.archived_at, isLive = live[(v.edition || "standard") + "|" + v.channel] === v.id;
         var acts = arch ? '<button class="b" data-vact="restore" data-vid="' + v.id + '" title="HTML aus dem Archiv zurück in die Datenbank holen">↺ Wiederherstellen</button>' : '<button class="b" data-vact="open" data-vid="' + v.id + '" title="Diese Version in einem neuen Tab öffnen (Admin-Vorschau, Daten als Kopie)">↗ Öffnen</button>' +
           '<button class="b" data-vact="offline" data-vid="' + v.id + '" title="Diese Version als Offline-HTML herunterladen (ohne Lizenzprüfung, ohne Server-Backup)">⬇ Offline</button>', ed = v.edition || "standard";
-        if (!arch && v.active && NEXT[v.channel]) acts += '<button class="b pri" data-vact="promote" data-vid="' + v.id + '" data-to="' + NEXT[v.channel] + '">Freigeben → ' + CH[NEXT[v.channel]] + "</button>";
+        if (!arch && v.active && NEXT[v.channel]) { var bad = relCheck(id, v.version, NEXT[v.channel]);
+          acts += '<button class="b ' + (bad ? "rel-no" : "pri") + '" data-vact="promote" data-vid="' + v.id + '" data-to="' + NEXT[v.channel] + '" title="' +
+            esc(bad ? "Nicht freigebbar: " + bad.replace(/\n+/g, " ") : "Versionsregel ✓ – nach Rückfrage in den Kanal " + CH[NEXT[v.channel]] + " verschieben") + '">Als ' + CH[NEXT[v.channel]] + " freigeben …</button>"; }
         if (!arch && !isLive) acts += '<button class="b" data-vact="arch" data-vid="' + v.id + '" title="HTML und Quellen ins Archiv (Speicher) legen – spart Platz in der Datenbank">Archivieren</button>';
         if (!arch) acts += v.active ? '<button class="b" data-vact="off" data-vid="' + v.id + '">Zurückziehen</button>'
                          : '<button class="b" data-vact="on" data-vid="' + v.id + '">Reaktivieren</button>';
@@ -878,7 +958,8 @@
         var chSel = '<select class="vsel" data-vsel="channel" data-vid="' + v.id + '" aria-label="Kanal">' + ["stable", "beta", "dev"].map(function (c) {
               return '<option value="' + c + '"' + (c === v.channel ? " selected" : "") + ">" + CH[c] + "</option>"; }).join("") + "</select>";
         return '<tr class="' + (v.active ? "" : "off") + (arch ? " arch" : "") + '"><td class="mono"><b>' + esc(v.version) + "</b>" +
-          (live[ed + "|" + v.channel] === v.id ? ' <span class="pill p-ok">aktuell</span>' : "") + (v.active ? "" : ' <span class="pill p-bad">zurückgezogen</span>') + (arch ? ' <span class="pill p-arch" title="Archiviert ' + esc(fmtDT(v.archived_at)) + '">archiviert</span>' : "") + "</td>" +
+          (live[ed + "|" + v.channel] === v.id ? ' <span class="pill p-ok">aktuell</span>' : "") + (v.active ? "" : ' <span class="pill p-bad">zurückgezogen</span>') + (arch ? ' <span class="pill p-arch" title="Archiviert ' + esc(fmtDT(v.archived_at)) + '">archiviert</span>' : "") +
+          (vAlt(v.version, v.channel) ? ' <span class="pill p-warn" title="Altformat – nur Hinweis, wird nicht geändert">' + esc(vAlt(v.version, v.channel)) + "</span>" : "") + "</td>" +
           "<td>" + edSel + "</td><td>" + chSel + "</td><td>" + fmtDT(v.released_at) + "</td><td>" + (arch ? '<span class="hint">Archiv</span>' : v.kb + " KB") + "</td><td>" + v.opens + "</td>" +
           '<td class="hint">' + esc(v.notes || "") + "</td><td>" + srcCell(srcOf(v), v) + '</td><td><div class="acts">' + acts + "</div></td></tr>";
       }).join("") || '<tr><td colspan="9" class="hint">Noch keine Versionen.</td></tr>';
@@ -887,6 +968,8 @@
   $("verrows").addEventListener("change", function (e) {
     var sel = e.target.closest("select[data-vsel]"); if (!sel) return;
     var d = { version_id: sel.dataset.vid }; d[sel.dataset.vsel] = sel.value;
+    var v = verById(sel.dataset.vid);
+    if (v && sel.dataset.vsel === "channel" && sel.value !== "dev" && sel.value !== v.channel && !relConfirm(v, sel.value)) { sel.value = v.channel; return; }
     api("version_set", d).then(function (r) { if (r.ok) { toast("Gespeichert ✓"); load().then(function () { openVersions(verTool); }); } });
   });
   /* ── Quellen (Sicherung der Quelldateien je Version) ── */
@@ -1044,7 +1127,9 @@
     var id = b.dataset.vid, a = b.dataset.vact, p;
     if (a === "open") { openVersion(id); return; }
     if (a === "offline") { offOpen(id); return; }
-    if (a === "promote") p = api("version_set", { version_id: id, channel: b.dataset.to });
+    if (a === "promote") { var pv = verById(id); if (!pv || !relConfirm(pv, b.dataset.to)) return;
+      b.disabled = true; p = api("version_set", { version_id: id, channel: b.dataset.to }).then(function (r) {
+        if (r.ok) toast(pv.version + " als " + CH[b.dataset.to] + " freigegeben ✓"); else b.disabled = false; return { ok: r.ok, quiet: 1 }; }); }
     if (a === "off") { if (!confirm("Version zurückziehen? Sie wird nicht mehr ausgeliefert.")) return; p = api("version_set", { version_id: id, active: false }); }
     if (a === "on") p = api("version_set", { version_id: id, active: true });
     if (a === "del") { if (!confirm("Version endgültig löschen?")) return; p = api("version_delete", { version_id: id }); }
@@ -1865,7 +1950,7 @@
   function load() {
     return Promise.all([api("list"), api("typ_list")]).then(function (a) {
       var r = a[0]; state.typ = a[1].ok ? (a[1].typ || {}) : null; state.typen = a[1].ok && a[1].typen ? a[1].typen : null;
-      if (r.ok) { state.licenses = r.licenses; state.tools = r.tools; renderAll(); loadClubs(); } return r; });
+      if (r.ok) { state.licenses = r.licenses; state.tools = r.tools; renderAll(); loadClubs(); relLoad(); } return r; });
   }
   function loadLog() {
     api("log").then(function (r) {
@@ -2135,7 +2220,7 @@
     var m = (t.matrix || {}).standard || {}, out = "";
     ["stable", "beta", "dev"].forEach(function (k) { var x = m[k]; if (x) out += '<span class="vv">' + esc(x.v) + "</span>" + chPill(k); });
     var ne = (t.editions || []).length;
-    return (out || '<span class="vv">v' + esc(t.version) + "</span>") + (ne ? '<span class="pill" title="weitere Editionen">+' + ne + " Ed.</span>" : "");
+    return (out || '<span class="vv">v' + esc(t.version) + "</span>") + (ne ? '<span class="pill" title="weitere Editionen">+' + ne + " Ed.</span>" : "") + relPills(t, true);
   }
   function tFlags(t) {
     return (t.free ? '<span class="pill p-ok">Demo</span>' : '<span class="pill" style="background:color-mix(in srgb,var(--brand) 14%,transparent);color:var(--accent-text)">Lizenz</span>') +
@@ -2203,7 +2288,7 @@
             '<div class="tbody">' + (t.description ? '<p class="tdesc">' + esc(t.description) + "</p>" : "") +
               "<dl><dt>Kategorie</dt><dd>" + esc(t.category || "–") + '</dd><dt>Link</dt><dd class="mono" style="font-size:12px">' + esc(t.url || "–") +
               "</dd><dt>Sort.</dt><dd>" + t.sort + "</dd>" + tTypDetail(t) + "<dt>Vorschau</dt><dd>" + (t.teaser ? "✓ Vorschaubild" : "–") + "</dd><dt>Version</dt><dd class=\"mono\">v" + esc(t.version) + "</dd></dl>" +
-              '<div><dl><dt>Versionen</dt><dd>' + chSummary(t) + "</dd></dl></div>" +
+              '<div><dl><dt>Versionen</dt><dd>' + chSummary(t) + (state.rel[t.id] ? '<div class="relp">' + relPills(t, false) + "</div>" : "") + "</dd></dl></div>" +
               '<div class="acts">' + tActs(t, true) + "</div></div></article>";
         }).join("") + "</div></section>";
     }).join("") || '<p class="hint">' + (q ? "Kein Tool passt zur Suche." : "Noch keine Tools.") + "</p>";

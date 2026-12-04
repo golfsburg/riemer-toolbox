@@ -3,6 +3,17 @@
 Quelle: `lizenz/admin.html` (Baustein `admin`) und die SQL-Funktionen am Lizenzserver (Baustein `server`: `verify_license`, `admin_theme`).
 Frühere Änderungen am Admin stehen im CHANGELOG des Loaders (`lizenz/CHANGELOG.md`). Neueste Version oben.
 
+## 1.1.3 · 04.12.2026 · Dev (Vorschau, A-147 „Freigabe-Automatik ②“)
+**Neu**
+- **Versionen-Dialog › „Als Beta freigeben …“** (an Dev-Versionen) und **„Als Stabil freigeben …“** (an Beta-Versionen) ersetzen „Freigeben →“. Vor dem Kanalwechsel wird die **Versionsregel** geprüft: auf Beta/Stabil nur **V#.#** (zwei Stellen, ohne `-beta` oder anderes Suffix). Eine Dev-Nummer V#.#.# wird abgelehnt mit dem Hinweis „Zuerst Freigabe-Fassung bauen (Leitstand: ‚<tool> beta‘)“. Nicht freigebbare Versionen haben einen blassen Knopf mit Begründung im Tooltip.
+- **Rückfrage vor der Freigabe** mit Tool, Version, Edition, Kanalwechsel und bisheriger Beta/Stabil der Edition.
+- **Dieselbe Prüfung beim Umstellen des Kanals in der Tabelle** (Auswahl Kanal) – bei Ablehnung springt die Auswahl zurück.
+- **„n Dev-Versionen seit Beta/Stabil …“** je Tool (Reiter Tools: Kurzform in der Zeile, ausführlich in den Details) und oben im Versionen-Dialog, je Edition. Gezählt werden Dev-Versionen mit höherer Nummer als die höchste Beta/Stabil; hat die keine Regelnummer, zählt das Freigabedatum.
+- **Altformate werden erkannt und nur angezeigt** (nicht geändert): `„V“-Präfix` (z. B. lab-ritl, muster-ritl), `kein Regelformat` (z. B. fcpf-ergebnisse 2.0-beta.4), `dreistellig auf Beta/Stabil`. Eine Version mit „V“-Präfix und zwei Stellen darf freigegeben werden; die Rückfrage nennt das Altformat.
+
+**Server**
+- Keine Änderung: der Kanalwechsel läuft wie bisher über die vorhandene Aktion `version_set`. Kein Deploy nötig.
+
 ## 1.1.2 · 03.12.2026 · Dev (Vorschau, A-131 „Alte DEV-Versionen löschen“)
 **Neu**
 - **Versionen-Dialog › „Alte DEV-Versionen löschen …“** (für das Tool) und **„… alle Tools“**: löscht Versionen im Kanal **Dev**, die nicht die aktuelle Dev-Version ihrer Edition sind. Je Edition bleiben die aktuelle und die letzten 2 weiteren Dev-Versionen stehen (Zahl im Dialog änderbar). Beta und Stabil werden nie angefasst.
