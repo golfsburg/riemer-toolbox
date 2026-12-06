@@ -2,6 +2,13 @@
 
 Zentraler Backup-Baustein aller RIEMER Tools (Regel S-17). Neueste Version oben.
 
+## 2.15 · 06.12.2026 · DEV
+**Neu**
+- **Adapter-Schalter `zentralMax:'settings'`:** Das Tool kann die zentrale Stufe (Server/zentrales Backup, Datenquelle C) auf Stufe 1 · settings begrenzen. Lokal und Ordner bleiben bis zum Lizenz-Maximum frei. Für Tools mit Kundendaten (IPC.ritl), die nie zentral gesichert werden dürfen.
+
+**Unverändert**
+- Alles ohne `zentralMax` wie 2.14.
+
 ## 2.14 · 26.11.2026 · DEV
 **Geändert**
 - **Dialoge als überlagernde Ebene gekennzeichnet** (`data-ritl-overlay` an „Backup“, „Backup einrichten“ und „Neuerer Stand am Server“): Mit RITL-UI 1.7 scrollt die Seite dahinter nicht mehr – weder Rad noch Touch noch Tastatur. `overscroll-behavior:contain` nur im Dialoginhalt.
