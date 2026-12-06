@@ -6,6 +6,8 @@ Zentraler Backup-Baustein aller RIEMER Tools (Regel S-17). Neueste Version oben.
 **Neu**
 - **Adapter-Schalter `zentralMax:'settings'`:** Das Tool kann die zentrale Stufe (Server/zentrales Backup, Datenquelle C) auf Stufe 1 · settings begrenzen. Lokal und Ordner bleiben bis zum Lizenz-Maximum frei. Für Tools mit Kundendaten (IPC.ritl), die nie zentral gesichert werden dürfen.
 
+- Das Einrichtungsfenster sperrt am Server datenbank/storage („Kundendaten bleiben lokal“); bei Datenquelle lokal/Ordner bleibt die Lizenz-Stufe erhalten (kein Kappen von `SRV.stufe` außerhalb des Servermodus).
+
 **Unverändert**
 - Alles ohne `zentralMax` wie 2.14.
 

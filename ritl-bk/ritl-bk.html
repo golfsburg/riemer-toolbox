@@ -15,8 +15,8 @@
      2.12: Tool-Typ (Adapter typ bzw. backup.typ vom Server): „dokument“ = Projekte sind eigene Dateien (ritl-doc), das Backup sichert nur Einstellungen
            und „Zuletzt geöffnet“ (ohne Handles) – keine Stufen datenbank/storage, keine Ordner-Datenbank; „datenbank“ = Verhalten wie 2.11.
      2.13: Ordner der Firma nur noch als Link (kein Ordnername): beim Verknüpfen keine Namensprüfung/Warnung mehr, das Backup liegt direkt im gewählten Ordner.
-     2.15: Adapter-Schalter zentralMax:'settings' – zentral (Server/zentral-Backup) nur Stufe 1, lokal/Ordner weiter bis Lizenz-Maximum (Kundendaten bleiben lokal).
      2.14: Dialoge als überlagernde Ebene gekennzeichnet (data-ritl-overlay, RITL-UI 1.7 sperrt die Seite dahinter); overscroll-behavior:contain nur im Dialoginhalt. -->
+     2.15: Adapter-Schalter zentralMax:'settings' – zentral (Server/zentral-Backup) nur Stufe 1, lokal/Ordner weiter bis Lizenz-Maximum (Kundendaten bleiben lokal).
 <!--ritl-bk:start-->
 <style id="ritl-bk-css">
 /* ritl-bk 2.15 · 06.12.2026 – einheitliches Backup der RIEMER Tools (Regel S-17). Nichts Tool-Spezifisches hier ändern.
@@ -379,7 +379,7 @@ let LIC=null;try{LIC=JSON.parse(LS(K('bklic'))||'null')}catch(e){}
 //       und „Zuletzt geöffnet“ (ohne Handles); keine Stufen datenbank/storage, B · Ordner ist keine Datenbank. „datenbank“ = wie 2.11.
 //       Vorrang: backup.typ vom Server (ab A-011), sonst Adapter A.typ.
 const TYP=()=>{const t=(LIC&&LIC.typ)||A.typ;return t==='dokument'?'dokument':'datenbank'},DOK=()=>TYP()==='dokument';
-function dokCap(){if(!DOK()){if(A.zentralMax==='settings'){CFG.zentral.stufe='settings';if(SRV.stufe)SRV.stufe='settings';if(LIC&&LIC.stufen&&LIC.stufen.server)LIC.stufen={...LIC.stufen,server:'settings'}}return}CFG.lokal.stufe='settings';CFG.zentral.stufe='settings';if(SRV.stufe)SRV.stufe='settings';
+function dokCap(){if(!DOK()){if(A.zentralMax==='settings'){CFG.zentral.stufe='settings';if(SRV.stufe&&SRV.mode==='server')SRV.stufe='settings';if(LIC&&LIC.stufen&&LIC.stufen.server)LIC.stufen={...LIC.stufen,server:'settings'}}return}CFG.lokal.stufe='settings';CFG.zentral.stufe='settings';if(SRV.stufe)SRV.stufe='settings';
  if(LIC&&LIC.stufen){const g={};DQ.forEach(d=>{if(LIC.stufen[d]&&d!=='ordner')g[d]='settings'});LIC.stufen=g}}
 dokCap();
 const docZul=()=>{try{const D=window.RITL_DOC;return D&&typeof D.zuletztExport==='function'?D.zuletztExport():[]}catch(e){return[]}};
@@ -662,12 +662,12 @@ function selInit(){if(DOK()){SEL={dq:'lokal',st:'settings'};DQ.forEach(d=>SELS[d
 const rk=(l,v)=>l.indexOf(v);
 // 2.4: Lizenz-Matrix – je angebotener Datenquelle die höchste Stufe ({lokal:'storage',ordner:'datenbank',server:'settings'}); ohne Matrix wie 2.2
 const MXL=()=>LIC&&LIC.matrix&&typeof LIC.matrix==='object'?LIC.matrix:null;
-const mxSt=dq=>{const m=MXL();return m?m[dq]||null:LIC&&LIC.max?LIC.max.stufe:null};
+const mxSt=dq=>{const m=MXL(),g=m?m[dq]||null:LIC&&LIC.max?LIC.max.stufe:null;return g&&dq==='server'&&A.zentralMax==='settings'?'settings':g};
 const mxKurz=()=>{const m=MXL();return m?DQ.filter(d=>m[d]).map(d=>kurz(d,m[d])).join(' · '):LIC&&LIC.max?kurz(LIC.max.datenquelle,LIC.max.stufe):'–'};
 function setupHtml(){const lic=zbOk(),pv=PREVIEW(),mx=lic&&LIC&&LIC.max?LIC.max:null,sz=SZ,m=lic?MXL():null;
  const why=dq=>dq==='lokal'?'':OFFLINE?'nicht in der Offline-Version':pv?'Admin-Vorschau':!lic?'nur mit Lizenz':m?(m[dq]?'':'durch die Lizenz nicht angeboten'):mx&&rk(DQ,dq)>rk(DQ,mx.datenquelle)?'durch die Lizenz begrenzt':'';
  // 2.5: jede Kombination Datenquelle × Stufe einzeln – gesperrt, wenn die Datenquelle nicht angeboten ist oder die Stufe über der Stufe dieser Datenquelle liegt
- const whyC=(dq,st)=>{const w=why(dq);if(w)return w;if(!lic||!mx)return '';const g=mxSt(dq);return g&&rk(ST3,st)>rk(ST3,g)?`durch die Lizenz begrenzt (${DQL[dq][0]} bis Stufe ${STN[g]})`:''};
+ const whyC=(dq,st)=>{const w=why(dq);if(w)return w;if(!lic||!mx)return '';const g=mxSt(dq);return g&&rk(ST3,st)>rk(ST3,g)?(dq==='server'&&A.zentralMax==='settings'?'Kundendaten bleiben lokal – am Server nur Einstellungen':`durch die Lizenz begrenzt (${DQL[dq][0]} bis Stufe ${STN[g]})`):''};
  const dok=DOK(),STV=dok?['settings']:ST3;
  const dqD=dok?{lokal:'Einstellungen in diesem Browser · „Backup speichern“ als Datei',ordner:'Projekte liegen als eigene Dateien im Ordner (Speichern unter …) – hier keine Datenbank',server:'Einstellungen und „Zuletzt geöffnet“ über den Server zwischen allen Geräten'}:{lokal:'in diesem Browser · „Backup speichern“ als Datei',ordner:`Datei <code class="notr">${esc(BKNAME)}</code> im OneDrive/SharePoint-Ordner ist der Datenstand (Datenhoheit) · nur Chrome/Edge am Computer`,server:'Abgleich über den Server zwischen allen Geräten (RITL-Sync) · Historie 10 Tage'};
  // 2.7: was jede Datenquelle in ihrer Stufe bekommt
