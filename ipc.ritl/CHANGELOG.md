@@ -3,6 +3,15 @@
 IPC-Report auswerten: Kategorien, Kategorie-Δ je Kunde, Cross-Selling-Lücken und Kunden-Steckbrief · #ritl_ipc
 Neueste Version oben.
 
+## V0.1.5 · 06.12.2026 · DEV
+**Geändert**
+- Import: Die Report-Gruppen „MT Medium“ und „MT Heavy“ werden der Kategorie „MT Profile & Komponenten“ aus „IPC-Disc-Groups“ zugeordnet (Untergruppen davon, ohne eigene Discount-Group-Codes) und erscheinen nicht mehr als „ohne Treffer“; in der Kategorienliste gilt „MT Profile & Komponenten“ als im Report enthalten.
+
+## V0.1.4 · 06.12.2026 · DEV
+**Geändert**
+- Import-Protokoll: Report-Gruppen ohne Treffer in „IPC-Disc-Groups“ werden jetzt mit Namen in der Warnung genannt und mit dem ähnlichsten, noch nicht zugeordneten Disc-Group-Eintrag als Hinweis („ähnlich: …“) angezeigt – nur Hinweis, nichts wird automatisch zugeordnet.
+- Ursache der Lücken im Beispielreport geklärt: kein Erkennungsfehler, sondern Namensunterschiede zwischen den Blättern (z. B. „MM Schienen“ im Report vs. „MM Schellen“ in IPC-Disc-Groups; „MT Medium/Heavy“ im Report vs. „MT Profile & Komponenten“; „DX Verbrauchsmaterial“ fehlt im SHK-Block).
+
 ## V0.1.3 · 06.12.2026 · DEV
 **Behoben**
 - Backup bei Datenquelle „lokal“ und „Ordner“ behält die Lizenz-Stufe (datenbank/storage); nur Server/zentral ist auf Einstellungen begrenzt (ritl-bk 2.15 nachgebessert).
