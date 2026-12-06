@@ -3,6 +3,10 @@
 IPC-Report auswerten: Kategorien, Kategorie-Δ je Kunde, Cross-Selling-Lücken und Kunden-Steckbrief · #ritl_ipc
 Neueste Version oben.
 
+## V0.1.5 · 06.12.2026 · DEV
+**Geändert**
+- Import: Die Report-Gruppen „MT Medium“ und „MT Heavy“ werden der Kategorie „MT Profile & Komponenten“ aus „IPC-Disc-Groups“ zugeordnet (Untergruppen davon, ohne eigene Discount-Group-Codes) und erscheinen nicht mehr als „ohne Treffer“; in der Kategorienliste gilt „MT Profile & Komponenten“ als im Report enthalten.
+
 ## V0.1.4 · 06.12.2026 · DEV
 **Geändert**
 - Import-Protokoll: Report-Gruppen ohne Treffer in „IPC-Disc-Groups“ werden jetzt mit Namen in der Warnung genannt und mit dem ähnlichsten, noch nicht zugeordneten Disc-Group-Eintrag als Hinweis („ähnlich: …“) angezeigt – nur Hinweis, nichts wird automatisch zugeordnet.
