@@ -130,6 +130,10 @@ window.RITL_BK = {
    (C3 ohne Wahl, Wahl B2 + zweites Gerät, Maximum, A1, C3 mit Datei, Stand löschen, alte Backup-Dateien, Offline, Vorschau, Hell/Dunkel, 1920/1280/390).
 
 
+## Neu in 2.15 – `zentralMax` (optional)
+
+`zentralMax:'settings'` im Adapter begrenzt die **zentrale** Stufe (C · Server und zentrales Backup) auf Stufe 1 · settings – für Tools mit Kundendaten (z. B. IPC.ritl). Lokal (A) und Ordner (B) bleiben bis zum Lizenz-Maximum frei. Das Einrichtungsfenster sperrt am Server datenbank/storage mit dem Hinweis „Kundendaten bleiben lokal“. Ohne den Schalter verhält sich der Baustein wie 2.14.
+
 ## Neu in 2.1 – zusätzliche Angaben im Adapter (alle optional)
 
 Ohne diese Angaben verhält sich 2.1 genau wie 2.0. Der Lizenzserver liefert 2.1 an alle Tools des Kanals aus – die heutigen Adapter laufen unverändert weiter.
