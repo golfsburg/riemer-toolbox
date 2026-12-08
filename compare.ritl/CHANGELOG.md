@@ -3,6 +3,11 @@
 Produktvergleich Montagesysteme: Produktdatenbank je Kategorie mit Quelle und Stand je Kennwert · #ritl_compare
 Neueste Version oben.
 
+## V1.0.3 · 08.12.2026 · DEV
+**Geändert**
+- Toasts „… hinzugefügt“ und „… naheliegende Produkte je Hersteller und System“ laufen über die Übersetzung (Textmuster mit Platzhalter, Zahl/Name getrennt) – EN-Texte liegen als Vorschlag in `translations_en.sql`.
+- Regeltext/Hilfe im VERGLEICH: Hinweis, dass Herstellerwerte meist ohne Eigengewicht gelten und die Abweichung Hersteller ↔ Nachrechnung deshalb systematisch ist.
+
 ## V1.0.1 · 04.12.2026 · DEV
 **Neu**
 - **Datei-Upload im Mindestformat** (XLSX oder CSV, eine Zeile je Produkt – Format der „Datenbank v3.0“): hersteller, kategorie, produktbezeichnung, artikelnummer, punktlast_1m, punktlast_2m, streckenlast_1m, streckenlast_2m, widerstandsmoment_wy1, link; weitere Spalten optional (Maße, Querschnittswerte, Werkstoff, Rechenregel, Rohrschellen-Werte). Produkte werden über Artikelnummer bzw. Hersteller + Bezeichnung zugeordnet; jeder Wert bekommt die Quelle „Datei-Upload …“ mit Zeilennummer. 0 und leere Zellen löschen nichts.
