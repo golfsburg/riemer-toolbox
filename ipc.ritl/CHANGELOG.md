@@ -3,6 +3,15 @@
 IPC-Report auswerten: Kategorien, Kategorie-Δ je Kunde, Cross-Selling-Lücken und Kunden-Steckbrief · #ritl_ipc
 Neueste Version oben.
 
+## V0.1.6 · 08.12.2026 · DEV
+**Behoben**
+- Kategorienliste: Gehört eine Disc-Group-Kategorie mehreren Report-Gruppen (z. B. „MT Profile & Komponenten“ ← „MT Medium“ und „MT Heavy“), werden jetzt alle angezeigt, nicht nur die erste.
+- Import-Protokoll: Eine über Alias (MT Medium/Heavy) belegte Kategorie gilt als belegt und wird nicht mehr als „ähnlich“ zu einer anderen Report-Gruppe vorgeschlagen.
+- V0.1.4 enthielt versehentlich ritl-bk 2.14 – ab V0.1.5 wieder 2.15.
+
+**Geändert (Entwicklung)**
+- Build-Skript: Ergebnisdatei wird robust übernommen (genau eine Datei, sonst klarer Fehler) und baut nur noch gegen den Stand von `origin/main` des öffentlichen Repos (ritl-ui, ritl-bk, ritl-export), sonst Abbruch – damit kein veralteter Baustein mehr in eine Fassung gelangt.
+
 ## V0.1.5 · 06.12.2026 · DEV
 **Geändert**
 - Import: Die Report-Gruppen „MT Medium“ und „MT Heavy“ werden der Kategorie „MT Profile & Komponenten“ aus „IPC-Disc-Groups“ zugeordnet (Untergruppen davon, ohne eigene Discount-Group-Codes) und erscheinen nicht mehr als „ohne Treffer“; in der Kategorienliste gilt „MT Profile & Komponenten“ als im Report enthalten.
