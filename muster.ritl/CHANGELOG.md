@@ -3,6 +3,50 @@
 Vorlage und Spielwiese für den Skill `/riemer-webapp-design` · #ritl_muster
 Neueste Version oben. Versionen ≤ V2.2 nachträglich aus den veröffentlichten Ständen (Tabelle `tool_versions`) rekonstruiert.
 
+## V3.10.14 · 03.12.2026 · DEV
+**Geändert**
+- **Header am Handy in einer Zeile (A-119, RITL-UI 1.9):** Bis 620 px zeigt der Header links Zurück, App-Bild, Name und Badges, rechts Apps-Kachel, „Speichern“ (nur im Modul DOC) und „⋯“. Alle übrigen Knöpfe (Favoriten, Export, Backup, Neu beginnen, Neu, Öffnen, Speichern unter, Anleitung, Sprache, Hell/Dunkel, Abmelden) stehen im Bottom-Sheet hinter „⋯“. Mehr Platz für den Inhalt.
+- **Ziehen zum Neuladen im Safari-Tab wieder möglich:** Das Abschalten des Gummibands gilt nur noch in der Home-Bildschirm-App (dort eigenes Ziehen-zum-Aktualisieren).
+**Geprüft**
+- `check.mjs` S-29: Header am Handy ≤ 64 px und einzeilig, Tippziele ≥ 44 px, „⋯“-Bottom-Sheet über Header und Tab-Leiste, Seite gesperrt, Esc schließt. Stapelfolge Header (46) gegen Tab-Leiste, Toast, Popups, fixierte Arbeitsfläche und Dialoge geprüft.
+
+## V3.10.13 · 03.12.2026 · DEV
+**Neu**
+- **Ziehen zum Aktualisieren (A-114):** In der Home-Bildschirm-App lädt MUSTER neu, wenn man ganz oben auf der Seite deutlich nach unten zieht. Eine Pille zeigt „Zum Aktualisieren ziehen“, ab genügend langem Zug „Loslassen zum Aktualisieren“. Kurzes Ziehen löst nichts aus (erst ab etwa 230 px Fingerweg). Nicht aktiv in Eingabefeldern, Dialogen, der fixierten Arbeitsfläche und auf großen Grafiken. Mit ritl-bk-Abgleich zeigt die Pille „Gleiche ab …“.
+
+## V3.10.12 · 03.12.2026 · DEV
+**Geändert**
+- **Header am Handy fest oben (A-114):** Bis 860 px ist der Header wie die Tab-Leiste am Rand fixiert, der Inhalt scrollt darunter. Am Computer läuft der Header weiter aus.
+**Geprüft**
+- `check.mjs` S-29: Header am Handy `fixed`, Oberkante 0 nach dem Scrollen.
+
+## V3.10.11 · 02.12.2026 · DEV
+**Geändert**
+- **Fußzeile klebt am Handy nicht mehr (A-114):** Bis 860 px und in der Home-Bildschirm-App scrollt die Fußzeile am Ende des Inhalts mit (kein `sticky`), damit mehr Bildschirm für den Inhalt bleibt. Bei kurzer Seite sitzt sie weiterhin ganz unten direkt über der Tab-Leiste. Am Computer unverändert.
+**Geprüft**
+- `check.mjs` S-29: Fußzeile nie `sticky`/`fixed`; bei kurzer Seite Fußzeilen-Unterkante = Tab-Leisten-Oberkante.
+
+## V3.10.10 · 02.12.2026 · DEV
+**Behoben**
+- **Fußzeile und Tab-Leiste am iPhone (App, A-114):** Bei kurzer Seite hing die Fußzeile mitten auf der Seite. Jetzt ist `.app` mindestens `100dvh − Tab-Leiste` hoch, die Fußzeile sitzt mit `margin-top:auto` direkt über der Tab-Leiste (ab V3.10.11 ohne Kleben). `html`/`body` haben `min-height:100dvh`, der App-Hintergrund ist `--surface-muted` (kein weißer Streifen unter der Leiste).
+**Geprüft**
+- `check.mjs` S-29 prüft neu: Fußzeilen-Unterkante = Tab-Leisten-Oberkante, Tab-Leiste ganz unten.
+
+## V3.10.9 · 02.12.2026 · DEV
+**Neu**
+- **MUSTER mobil – Home-Bildschirm-App (Idee I-050 ①+②, Vorlage für Regel S-29):** MUSTER.ritl läuft vom iPhone-Home-Bildschirm wie eine App.
+  - **Web-App-Manifest** im Loader-Ordner (`manifest.webmanifest` mit Name, Startadresse, Vollbild, Farben, Symbolen 180/192/512 + maskable), verlinkt in Loader-Seite und Tool.
+  - **Statusleiste durchscheinend** (`black-translucent`): Inhalt bis ganz oben, dunkler Streifen unter der Uhrzeit; kein Weißblitz beim Start (Hintergrund hell/dunkel, Startbild des Loaders).
+  - **Tab-Leiste unten** bis 860 px: die fünf Module als feste Leiste am unteren Rand (Symbol + Kurzname, Safe-Area); Toast und Hinweise sitzen darüber; Fenster als Bottom-Sheet.
+  - **Zurück in der App:** Zurück-Knopf links im Header nach jedem Modulwechsel (RITL-UI 1.8).
+  - **Erststart in der App:** Ohne Daten fragt MUSTER beim ersten Start „Daten aus Backup übernehmen …“ oder „Leer beginnen“ – die App hat einen eigenen Speicher, getrennt von Safari.
+  - **Offline-Kennzeichen** im Header, solange keine Verbindung besteht.
+  - Einstellungen › **03 App auf dem Home-Bildschirm**: Modus, Verbindung, Speicher sowie Knöpfe für Installationshinweis, Erststart, Bottom-Sheet und Toast.
+- Beim Zurückkommen nach mehr als 5 Minuten stößt MUSTER den Abgleich (ritl-bk) an; dauerhafter Speicher wird in der App angefragt.
+
+**Geändert**
+- Header-Baustein RITL-UI 1.8 (Installationshinweis „Zum Home-Bildschirm“ in Safari, einmal je Gerät).
+
 ## V3.10.8 · 27.11.2026 · DEV
 **Behoben**
 - **Kontrast Beziehungsart-Kennzeichnung (A-080):** `.rpill` in MAP › Beziehungen (z. B. „entscheidet“) hatte nur 2,54:1. Der Text steht jetzt in `--ink2` (≥ 4,5:1 hell und dunkel), die Datenfarbe der Beziehungsart färbt nur noch den Strich. Dasselbe gilt für die Beschriftungen an den Linien im Beziehungsgraphen (Text neutral, Farbe nur am Rand der Beschriftung).

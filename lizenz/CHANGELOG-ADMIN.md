@@ -3,6 +3,48 @@
 Quelle: `lizenz/admin.html` (Baustein `admin`) und die SQL-Funktionen am Lizenzserver (Baustein `server`: `verify_license`, `admin_theme`).
 Frühere Änderungen am Admin stehen im CHANGELOG des Loaders (`lizenz/CHANGELOG.md`). Neueste Version oben.
 
+## 1.1.4 · 04.12.2026 · Dev (Vorschau, V4dev I-053 „MODEL.ritl-Register zentral“)
+**Neu**
+- **Lizenz-Dialog › Tool „Platzhalter-Add-in“: Schalter „Register-Admin (MODEL.ritl)“.** Wer ihn hat, darf im Add-in das zentrale MODEL.ritl-Register (Kalibrier- und Knotenregeln) für alle veröffentlichen und alte Stände zurückholen; lesen dürfen alle Lizenzen des Tools. In der Lizenzliste steht am Tool „· Register-Admin“.
+
+**Lizenzserver (Baustein `server`)**
+- `_clean_tool_cfg` behält `register_admin: true` für `platzhalter-addin` (Migration `clean_tool_cfg_register_admin`) – vorher hätte jedes Speichern im Admin das Recht gelöscht. Andere Tools/Schlüssel unverändert.
+- Neu für das Add-in (V4dev 1.0.14): Tabelle `model_register` (Stände mit Kanal, Verlauf), SQL-Funktionen `model_register_holen/_veroeffentlichen/_verlauf/_zurueckholen`, Edge Function `model-register` (eigene Lizenzprüfung, belegt keinen Geräteplatz). Beschreibung im Repo des Add-ins unter `docs/server/model-register/`.
+
+## 1.1.3 · 04.12.2026 · Dev (Vorschau, A-147 „Freigabe-Automatik ②“)
+**Neu**
+- **Versionen-Dialog › „Als Beta freigeben …“** (an Dev-Versionen) und **„Als Stabil freigeben …“** (an Beta-Versionen) ersetzen „Freigeben →“. Vor dem Kanalwechsel wird die **Versionsregel** geprüft: auf Beta/Stabil nur **V#.#** (zwei Stellen, ohne `-beta` oder anderes Suffix). Eine Dev-Nummer V#.#.# wird abgelehnt mit dem Hinweis „Zuerst Freigabe-Fassung bauen (Leitstand: ‚<tool> beta‘)“. Nicht freigebbare Versionen haben einen blassen Knopf mit Begründung im Tooltip.
+- **Rückfrage vor der Freigabe** mit Tool, Version, Edition, Kanalwechsel und bisheriger Beta/Stabil der Edition.
+- **Dieselbe Prüfung beim Umstellen des Kanals in der Tabelle** (Auswahl Kanal) – bei Ablehnung springt die Auswahl zurück.
+- **„n Dev-Versionen seit Beta/Stabil …“** je Tool (Reiter Tools: Kurzform in der Zeile, ausführlich in den Details) und oben im Versionen-Dialog, je Edition. Gezählt werden Dev-Versionen mit höherer Nummer als die höchste Beta/Stabil; hat die keine Regelnummer, zählt das Freigabedatum.
+- **Altformate werden erkannt und nur angezeigt** (nicht geändert): `„V“-Präfix` (z. B. lab-ritl, muster-ritl), `kein Regelformat` (z. B. fcpf-ergebnisse 2.0-beta.4), `dreistellig auf Beta/Stabil`. Eine Version mit „V“-Präfix und zwei Stellen darf freigegeben werden; die Rückfrage nennt das Altformat.
+
+**Server**
+- Keine Änderung: der Kanalwechsel läuft wie bisher über die vorhandene Aktion `version_set`. Kein Deploy nötig.
+
+## 1.1.2 · 03.12.2026 · Dev (Vorschau, A-131 „Alte DEV-Versionen löschen“)
+**Neu**
+- **Versionen-Dialog › „Alte DEV-Versionen löschen …“** (für das Tool) und **„… alle Tools“**: löscht Versionen im Kanal **Dev**, die nicht die aktuelle Dev-Version ihrer Edition sind. Je Edition bleiben die aktuelle und die letzten 2 weiteren Dev-Versionen stehen (Zahl im Dialog änderbar). Beta und Stabil werden nie angefasst.
+- **Vorschau vor dem Löschen:** Liste mit Tool, Version, Edition, Datum, HTML-Größe, Quellen und „archiviert“, dazu die Summe; Bestätigung mit Hinweis „nicht rückgängig“.
+- **Quellen mitlöschen (Häkchen, an):** Quellen der gelöschten Versionen und vorhandene „Quellen ohne passende Version“. Ablauf nacheinander über die bestehenden Aktionen mit Fortschritt im Hinweis, wie bei „Ältere archivieren“.
+
+**Server**
+- Seit der Edge Function `license-admin` v19 werden beim Löschen einer Version oder Quelle auch ihre Dateien im Archiv-Speicher (`tool-archive`) entfernt. Bereits früher verwaiste Dateien bleiben liegen; ein Abgleich Speicher gegen Tabellen ist nicht geplant.
+
+## 1.1.1 · 03.12.2026 · Dev (Vorschau, A-121 / Idee I-054 ① „Tool-Typ-Schalter nur wo das Tool es kann“)
+**Geändert**
+- **Typ-Schalter (Reiter Tools) nur noch, wo das Tool beide Typen kann:** Kann ein Tool nur *Datenbank* oder nur *Dokument*, ist der Schalter **gesperrt** (🔒) mit dem Hinweis „Tool kann nur … – Umstellung = Umbau im Code (Auftrag über den Leitstand)“. Kein halber Zustand mehr (z. B. Datenbank-Tool auf „Dokument“ → Backup sichert nur noch Einstellungen).
+- **Server-Typ passt nicht zum Tool** (z. B. PM: im Code Dokument, am Server noch Datenbank): Schalter bleibt aktiv, aber nur auf einen erlaubten Typ; der falsche Typ steht als „(nicht unterstützt)“ da und ist orange markiert.
+- Tool-Details zeigen jetzt **Typ** und **„kann: …“** mit dem Hinweis – auch am Handy lesbar (Tooltip allein reicht dort nicht).
+
+**Lizenzserver (Baustein `server`, Migration `20261203_a121_tools_typen` – wartet auf Peters OK)**
+- Neue Spalte **`tools.typen`** (welche Typen das Tool im Code kann; Quelle `ritl.json` „typen“ im privaten Repo). Stand: Dokument = MESH, MSX, PDF, PM, PPTX, Platzhalter-Add-in · beide = MUSTER · alle anderen Datenbank.
+- **`typ_set` lehnt Typen ab, die das Tool nicht kann** (`typ_nicht_unterstuetzt`) – Schutz auch ohne Admin-Oberfläche. `typ_list` liefert zusätzlich `typen`. Kein Deploy der Edge Function nötig.
+- Solange die Migration fehlt, liefert der Server keine `typen` – der Admin sperrt dann alle Typ-Schalter mit Hinweis „Migration A-121 fehlt“.
+
+**Unverändert**
+- `tools.typ` selbst wird nicht geändert; was ein Tool im Code kann, ändert nur ein Umbau (Auftrag über den Leitstand).
+
 ## 1.1 · 01.12.2026 · Dev (Vorschau, A-104 / Idee I-044 „Bereichsfarben-Spektrum im Admin“)
 **Neu**
 - **Bereichsfarben je Lizenz und Tool:** Lizenz bearbeiten › unter „Farben · Corporate Design“ der Abschnitt **Bereichsfarben** – Standard (RIEMER) · Gedeckt · Kräftig · Aus Markenfarbe · Manuell (vier Farben mit Farbwähler/Hex). Gilt für ein Tool oder `*` (alle Tools der Lizenz).

@@ -4,6 +4,15 @@ Quelle: `lizenz/loader.js` (alle Tool-Startseiten) und die eigene Anmeldeseite `
 Der Loader prüft den Lizenzschlüssel am Lizenzserver (`license-check`) und startet danach das Tool-HTML per `document.write`.
 Neueste Version oben.
 
+## 1.2.1 · 02.12.2026 · Dev (A-112 / Idee I-050 „Home-Bildschirm-App“, Regel S-29)
+**Neu**
+- **Startbild statt weißer Seite:** Während „Lizenz wird geprüft …“ zeigt der Loader App-Symbol und Namen des Tools auf hellem bzw. dunklem Hintergrund – kein Weißblitz beim Start der App.
+- **Manifest bleibt erhalten:** Verlinkt die Loader-Seite ein Manifest (`<link rel="manifest">`) und das ausgelieferte Tool nicht, setzt der Loader den Link (feste URL) in den Tool-Head, bevor er das Tool anzeigt – „Zum Home-Bildschirm“ übernimmt so Name, Startadresse und Symbole.
+- **In der App (Home-Bildschirm):** `html[data-ritl-app]`, dunkler Streifen unter der Statusleiste (`black-translucent`), Safe-Area im Lizenzformular und der Hinweis, dass die App einen eigenen Speicher hat (Lizenz dort einmal eingeben, Daten über Backup).
+
+**Unverändert**
+- Tageskopie, Startsperre und Demo wie 1.2; Kennung an den Server bleibt `loader: "1.2"`. Offline-Start (Service Worker) folgt in einem eigenen Schritt.
+
 ## 1.2 · 01.12.2026 · Dev (Vorschau, A-101 / Idee I-040 „Schutz der WebApps“)
 **Neu**
 - **Tageskopie verschlüsselt:** Die Kopie des Tages in IndexedDB (`riemer-lizenz-cache`, bei MSX `riemer_lizenz`) liegt nur noch verschlüsselt im Gerät – AES-GCM 256 über WebCrypto. Der Schlüssel wird bei jedem Öffnen aus Lizenzschlüssel + Geräte-Kennung + Tool abgeleitet (HKDF) und nie gespeichert; ohne beides ist die Kopie wertlos. Statt des Lizenzschlüssels steht nur noch ein Prüfwert (SHA-256) in der Kopie.

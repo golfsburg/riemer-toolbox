@@ -4,6 +4,16 @@ Lieferscheine automatisch auslesen und je Lieferant im eigenen Archivordner able
 Tool-ID `ls-manager` · Download-Datei `RIEMER-Tools_LS-Manager_V#.#.html`
 Neueste Version oben. Versionen ≤ V1.0 nachträglich rekonstruiert (Repo-Historie golfsburg/riemer-toolbox, `tool_versions`).
 
+## V1.7.9 · 03.12.2026 · DEV
+**Neu**
+- **Positionen je Lieferschein** (Idee I-012, Schnitt ①): Im Editor gibt es unter den Kopffeldern eine Tabelle „Positionen“ mit Artikel, Menge, Einheit (Vorschläge Stk, Paar, Pkg …), Einzelpreis und berechneter Summe (Menge × Preis; ohne Menge zählt der Preis einmal). „＋ Position“ fügt eine Zeile an, Enter in der letzten Zeile ebenfalls, „×“ entfernt sie. Unten steht die Summe der Positionen; weicht der Gesamtbetrag im Kopf ab, wird die Differenz angezeigt.
+- Positionen werden mit dem Lieferschein gespeichert: in der `.json` neben der Datei im Archivordner (`positionen` inkl. `summe`), bei neuen Lieferscheinen im Eingang (Browser) und damit im Backup. Alte Lieferscheine ohne Positionen laden unverändert.
+- **Export:** neues Blatt „Positionen“ (Datum, Lieferant, Lieferscheinnummer, Pos., Artikel, Menge, Einheit, Preis, Summe, Status) im Export-Dialog und im Gesamt-Export (XLSX/PPTX); „Daten als JSON“ enthält die Positionen ebenfalls.
+- Suche findet auch Artikel aus den Positionen.
+
+**Geändert**
+- Mobil (Handy): Positionen als Karten untereinander (Artikel oben, Menge/Einheit/Preis darunter), Eingaben 16 px, Entfernen-Knopf mit großer Trefferfläche.
+
 ## V1.7.8 · 01.12.2026 · DEV
 **Neu**
 - **Gesamt-Export:** Die bisherigen Exporte „Übersicht als CSV“ und „Daten als JSON“ stehen jetzt auch im Export-Dialog (als eigene Einträge). Die alten Knöpfe bleiben.

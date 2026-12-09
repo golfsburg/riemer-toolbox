@@ -4,6 +4,31 @@ Quelle: `ritl-ui/ritl-ui.html` · verwaltet im Lizenz-Admin unter **Header · RI
 Der Lizenzserver ersetzt in jedem Tool den Block `<!--ritl-ui:start--> … <!--ritl-ui:end-->` beim Ausliefern durch die neueste aktive Version aus dem Kanal der Lizenz (Dev sieht Dev + Beta + Stabil, Beta sieht Beta + Stabil).
 Neueste Version oben.
 
+## 1.9 · 03.12.2026 · Dev
+**Neu – Header am Handy einzeilig (A-119, Regel S-29)**
+- **Eine Zeile bis 620 px:** 56 px hoch (plus Safe-Area in der App) statt bisher bis zu drei Zeilen. Links Zurück-Chip (nur App), App-Bild, `NAME.ritl` (kürzt mit „…“) und Badges; rechts **Apps-Kachel** (Toolbox), angeheftete Tool-Knöpfe und **„⋯“**.
+- **„⋯“ öffnet ein Bottom-Sheet** (`#ritl-more-sh`) mit Name, Version · Datum und Projektname im Kopf, allen übrigen Tool-Knöpfen (Symbol, Text, Erklärung) und den System-Knöpfen **Anleitung, Sprache, Hell/Dunkel, Anmelden/Abmelden, Kontakt**. Ein Eintrag löst den Original-Knopf aus – Tools brauchen keinen eigenen Code. Schließen mit ×, Tippen daneben oder Esc; die Seite dahinter steht (Overlay-Sperre aus 1.7).
+- **Anheften (optional, höchstens zwei):** `data-ritl-pin` am Knopf in `[data-ritl-actions]` oder am Header eine ID-Liste, z. B. `data-ritl-pin="ritl-doc-spe"` für „Speichern“ bei Dokument-Tools. Ohne Angabe bleiben nur Apps-Kachel und „⋯“ sichtbar.
+- **Tippziele 44 px** für Zurück, Apps-Kachel, Pins und „⋯“.
+- Badges sparen Platz: Edition „Standard“ ab 420 px Breite ausgeblendet, Projektname dort nur als „•“ (ungespeichert), voller Name im Sheet-Kopf.
+- API `RITLUI.mehr(true|false)`, `RITLUI.pins()`; Ereignis `ritl:mehr {offen}`.
+
+**Unverändert**
+- Über 620 px (Tablet, Computer) wie 1.8.
+
+## 1.8 · 02.12.2026 · Dev
+**Neu – Home-Bildschirm-App (Regel S-29, Idee I-050)**
+- **App-Modus:** Vom Home-Bildschirm gestartet (`navigator.standalone` bzw. `display-mode: standalone`) setzt RITL-UI `html[data-ritl-app]` und `RITLUI.app`. Statusleiste `black-translucent`: dunkler Streifen unter der Uhrzeit, Header mit Safe-Area oben, `--ritl-top` für klebende Leisten.
+- **Zurück-Knopf** `#ritl-back` links im Header – nur in der App: führt zum vorigen Modul (Verlaufsschritte des Tools) oder ruft den obersten Handler aus `RITLUI.zurueck(fn)` (Unteransichten des Tools).
+- **Offline-Kennzeichen** `OFFLINE` im Titel, solange keine Verbindung besteht (Ereignis `ritl:netz {online}`).
+- **Installationshinweis** „Teilen → Zum Home-Bildschirm“: nur in Safari auf iPhone/iPad, nicht in der App, einmal je Gerät; `RITLUI.homescreen()` zeigt ihn jederzeit.
+- **Erststart in der App:** `RITLUI.erststart({leer, backup})` – Lizenzstand und „Daten aus Backup übernehmen …“ (ritl-bk) oder „Leer beginnen“, einmal je App.
+- **Lebenszyklus:** `ritl:sichern {grund}` beim Verlassen (`visibilitychange`, `pagehide`), `ritl:zurueck {weg, persisted}` beim Zurückkommen; in der App an einem neuen Tag einmal neu laden (Lizenzprüfung) – nie während einer Eingabe oder bei offenem Fenster, nur online.
+- `theme-color` folgt dem Hell/Dunkel-Wechsel.
+
+**Unverändert**
+- Ohne App-Modus und außerhalb von Safari am iPhone verhält sich der Header wie 1.7.
+
 ## 1.7 · 26.11.2026 · Dev
 **Neu**
 - **Overlay-Sperre (neue Scrollregel, ersetzt „Scrollen nur im Bereich der Maus“):** Solange eine überlagernde Ebene offen ist – Dialog (`showModal`), Popup, Dropdown/Menü, Bottom-Sheet, Startbildschirm, Hilfe, Toast-Menü mit Inhalt, fixierte Arbeitsfläche –, scrollt die Seite im Hintergrund **nie**: weder Mausrad noch Touch (iPhone/iPad/Android) noch Tastatur (Leertaste, Bild↑/↓, Pos1/Ende, Pfeile). Der Inhalt der Ebene scrollt in sich und reicht am Ende nicht an die Seite weiter.

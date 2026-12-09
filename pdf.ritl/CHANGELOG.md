@@ -3,6 +3,10 @@
 PDF-Dokumente aus Lesezeichen-Abschnitten und Einzelseiten zusammenstellen – mit verlinktem Inhaltsverzeichnis · #ritl_pdf
 Neueste Version oben. Versionen ≤ V1.3 nachträglich rekonstruiert (aus `tool_versions` und Entwicklungsverlauf).
 
+## V2.3 · 02.12.2026 · BETA
+**Geändert**
+- Freigabe-Fassung, entspricht V2.1.3 (DEV) – nur umbenannt, Inhalt unverändert. (V2.2 war als V2.2.0 schon vergeben.)
+
 ## V2.2.2 · 27.11.2026 · DEV
 **Neu**
 - **Export (S-27, R-23):** Neuer Knopf **Export** im Header (öffnet den Gesamt-Export mit Auswahl, die Auswahl bleibt erhalten und steckt im Backup). Tabellen als **XLSX und PPTX**: Bibliothek (Dateien und Abschnitte), Storyboard, Planstände und Planseiten (Zuordnung und Deckung je Version). Die **Vergleichsansicht** (aktueller Ausschnitt) lässt sich als PPTX-Folie exportieren. Je Box ein kleiner XLSX/PPTX-Knopf im Kopf. Zahlen sind nie `NaN` oder `null`. Baustein ritl-export 1.0.1 (JSZip 3.10.1 war schon eingebettet).

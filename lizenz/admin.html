@@ -6,7 +6,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<meta name="ritl-admin" content="1.1">
+<meta name="ritl-admin" content="1.1.4">
 <title>Lizenz-Admin – RIEMER Toolbox</title>
 <script>
   /* Theme vor dem ersten Zeichnen setzen (kein Aufblitzen) */
@@ -106,6 +106,11 @@
   .vline{display:flex;align-items:center;gap:6px;white-space:nowrap}
   .vline .vv{min-width:84px}
   .vline .ch{min-width:58px;text-align:center}
+  .p-dev{background:color-mix(in srgb,var(--alt-orange) 12%,transparent);color:var(--warn-tx)}
+  .relinfo{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+  .relinfo:empty{display:none}
+  .relp{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+  .b.rel-no{opacity:.62}
   .ch-std{background:color-mix(in srgb,var(--muted) 16%,transparent);color:var(--muted)}
   tr.off td{opacity:.5}
   select{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:var(--radius-ctl);background:var(--field);color:inherit;font:400 14px/20px var(--sans)}
@@ -248,7 +253,10 @@
   .edlist input{padding:6px 8px}
   .vsel{padding:5px 8px!important;font-size:13px!important;min-width:110px}
   .tyl{display:inline-flex;align-items:center;gap:6px;margin:0;cursor:default}
-  .tyl .hint{margin:0;font:500 11px/16px var(--mono);text-transform:uppercase;letter-spacing:.6px}
+  .tyl .hint{margin:0;font:500 11px/16px var(--mono);text-transform:uppercase;letter-spacing:.6px;white-space:nowrap}
+  .tyl.gesperrt select{opacity:.7;cursor:not-allowed}
+  .tyl.falsch select{border-color:var(--warn-tx)!important}
+  .tyhint{display:block;margin:2px 0 0;word-break:normal}.tyhint.warn{color:var(--warn-tx)}
   .hide{display:none!important}
   /* SCORE.ritl – Vereine */
   .mtab td{vertical-align:top}
@@ -417,7 +425,7 @@
 
     <section id="t-doc" class="card hide">
       <h2>Dokument-Baustein · RITL-DOC</h2>
-      <p class="hint" style="margin:-8px 0 12px">Tools vom Typ <b>Dokument</b> (eine Projektdatei je Vorgang, z.&nbsp;B. <code>Angebot.pdf.ritl</code>) bekommen den Block <code>&lt;!--ritl-doc:start--&gt; … &lt;!--ritl-doc:end--&gt;</code> beim Ausliefern durch die neueste aktive Version aus dem Kanal der Lizenz ersetzt – wie RITL-BK. Ohne Version bleibt der Block, der im Tool steckt. Zuerst in Dev testen, dann freigeben. Den Typ je Tool stellst du im Reiter <b>Tools</b> ein. Quelle im Repo: <code>ritl-doc/ritl-doc.html</code>.</p>
+      <p class="hint" style="margin:-8px 0 12px">Tools vom Typ <b>Dokument</b> (eine Projektdatei je Vorgang, z.&nbsp;B. <code>Angebot.pdf.ritl</code>) bekommen den Block <code>&lt;!--ritl-doc:start--&gt; … &lt;!--ritl-doc:end--&gt;</code> beim Ausliefern durch die neueste aktive Version aus dem Kanal der Lizenz ersetzt – wie RITL-BK. Ohne Version bleibt der Block, der im Tool steckt. Zuerst in Dev testen, dann freigeben. Den Typ je Tool stellst du im Reiter <b>Tools</b> ein – umstellbar nur bei Tools, die beide Typen können (sonst gesperrt: Umbau im Code). Quelle im Repo: <code>ritl-doc/ritl-doc.html</code>.</p>
       <div class="srcsum" id="doc-live"></div>
       <div class="wrap"><table data-rz="doc">
         <thead><tr><th>Version</th><th>Kanal</th><th>Freigegeben</th><th>Größe</th><th>Notiz</th><th></th></tr></thead>
@@ -658,7 +666,8 @@
   <div class="frame">
     <div class="dlg-head"><h2 id="ver-title">Versionen</h2><button type="button" class="ib" data-close aria-label="Schließen" title="Schließen">✕</button></div>
     <div class="dlg-body">
-<p class="hint" style="margin:-8px 0 12px">Jede Lizenz bekommt die neueste aktive Version aus ihrem Kanal und ihrer Edition (Dev sieht Dev + Beta + Stabil, Beta sieht Beta + Stabil; fehlt eine Edition, gilt Standard). Kanal und Edition lassen sich direkt in der Tabelle umstellen. „Freigeben“ verschiebt eine Version in den nächsten Kanal, „Zurückziehen“ nimmt sie aus der Auslieferung – dann gilt automatisch wieder die vorige. „Archivieren“ legt HTML und Quellen einer älteren Version im Archiv (Speicher) ab und spart Platz in der Datenbank; die Zeile bleibt, ausgeliefert wird sie nicht mehr. „Wiederherstellen“ holt sie zurück.</p>
+<p class="hint" style="margin:-8px 0 12px">Jede Lizenz bekommt die neueste aktive Version aus ihrem Kanal und ihrer Edition (Dev sieht Dev + Beta + Stabil, Beta sieht Beta + Stabil; fehlt eine Edition, gilt Standard). Kanal und Edition lassen sich direkt in der Tabelle umstellen. „Als Beta freigeben …“ bzw. „Als Stabil freigeben …“ verschiebt eine Version in den nächsten Kanal – nur Versionen im Format V#.# (zwei Stellen, ohne Suffix); eine Dev-Nummer V#.#.# wird abgelehnt (zuerst Freigabe-Fassung bauen). Dieselbe Prüfung gilt beim Umstellen des Kanals in der Tabelle. „Zurückziehen“ nimmt sie aus der Auslieferung – dann gilt automatisch wieder die vorige. „Archivieren“ legt HTML und Quellen einer älteren Version im Archiv (Speicher) ab und spart Platz in der Datenbank; die Zeile bleibt, ausgeliefert wird sie nicht mehr. „Wiederherstellen“ holt sie zurück.</p>
+        <div class="relinfo" id="ver-rel"></div>
         <div class="wrap"><table data-rz="ver">
           <thead><tr><th>Version</th><th>Edition</th><th>Kanal</th><th>Freigegeben</th><th>Größe</th><th>Aufrufe</th><th>Notiz</th><th>Quellen</th><th></th></tr></thead>
           <tbody id="verrows"></tbody>
@@ -669,7 +678,26 @@
         <input type="file" id="src-file" hidden>
         
     </div>
-    <div class="dlg-foot"><button class="b" type="button" id="ver-arch" title="Spart Platz in der Datenbank: HTML und Quellen älterer Versionen wandern ins Archiv (Speicher). Behalten werden je Kanal und Edition die aktuelle Version und die letzten 3.">Ältere archivieren …</button><button class="b" type="button" id="ver-arch-all" title="Wie „Ältere archivieren“, aber für alle Tools">… alle Tools</button><span class="sp"></span><button class="b" type="button" id="ver-close">Schließen</button></div>
+    <div class="dlg-foot"><button class="b" type="button" id="ver-arch" title="Spart Platz in der Datenbank: HTML und Quellen älterer Versionen wandern ins Archiv (Speicher). Behalten werden je Kanal und Edition die aktuelle Version und die letzten 3.">Ältere archivieren …</button><button class="b" type="button" id="ver-arch-all" title="Wie „Ältere archivieren“, aber für alle Tools">… alle Tools</button><button class="b dan" type="button" id="ver-del-dev" title="Löscht alte Versionen im Kanal Dev dieses Tools endgültig (Vorschau vorher). Beta und Stabil bleiben unberührt.">Alte DEV-Versionen löschen …</button><button class="b dan" type="button" id="ver-del-dev-all" title="Wie „Alte DEV-Versionen löschen“, aber für alle Tools">… alle Tools</button><span class="sp"></span><button class="b" type="button" id="ver-close">Schließen</button></div>
+  </div>
+</dialog>
+<dialog id="dddlg" class="dlg" aria-labelledby="dd-title">
+  <div class="frame">
+    <div class="dlg-head"><h2 id="dd-title">Alte DEV-Versionen löschen</h2><button type="button" class="ib" data-close aria-label="Schließen" title="Schließen">✕</button></div>
+    <div class="dlg-body">
+      <p class="hint" style="margin:0 0 12px">Gelöscht werden nur Versionen im Kanal <b>Dev</b>. Je Edition bleiben die aktuelle Dev-Version und die neuesten weiteren Dev-Versionen (Zahl unten) stehen. Beta und Stabil werden nie angefasst.</p>
+      <div class="row" style="align-items:center;gap:16px;margin-bottom:12px">
+        <label for="dd-keep" style="margin:0">Zusätzlich behalten</label><input id="dd-keep" type="number" min="0" max="50" value="2" style="width:80px">
+        <label style="display:flex;gap:8px;align-items:center;margin:0;text-transform:none;letter-spacing:0;font:400 14px/20px var(--sans,inherit);flex:1;min-width:220px"><input id="dd-src" type="checkbox" checked> Quellen dieser Versionen und verwaiste Quellen mitlöschen</label>
+      </div>
+      <div class="srcsum" id="dd-sum"></div>
+      <div class="wrap"><table data-rz="dd">
+        <thead><tr><th>Tool</th><th>Version</th><th>Edition</th><th>Datum</th><th>HTML</th><th>Quellen</th><th>Archiviert</th></tr></thead>
+        <tbody id="dd-rows"></tbody>
+      </table></div>
+      <p class="hint" style="margin-top:10px"><b>Nicht rückgängig zu machen.</b> Archivierte Versionen: Die Zeilen in der Datenbank werden gelöscht; Dateien im Archiv-Speicher können dabei liegen bleiben.</p>
+    </div>
+    <div class="dlg-foot"><span class="sp"></span><button type="button" class="b" data-close>Abbrechen</button><button type="button" class="b dan" id="dd-go">Endgültig löschen</button></div>
   </div>
 </dialog>
 <dialog id="eddlg" class="dlg sm" aria-labelledby="ed-title">
@@ -746,7 +774,7 @@
 
   function toast(msg) { var t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove("show"); }, 2600); }
 
-  var ERR = { key_not_stored: "Für diese Lizenz ist kein Klartext gespeichert.", unauthorized: "Admin-Token ungültig.", invalid_tool: "Ungültige Tool-ID oder leere Datei.", server_error: "Serverfehler.", network: "Keine Verbindung zum Server.", invalid_edition: "Ungültige Edition.", invalid_source: "Quelldatei unvollständig.", too_large: "Datei zu groß (max. 50 MB).", not_found: "Nicht gefunden.", edition_in_use: "Edition hat noch Versionen – zuerst die Versionen löschen oder auf Standard umstellen." };
+  var ERR = { key_not_stored: "Für diese Lizenz ist kein Klartext gespeichert.", unauthorized: "Admin-Token ungültig.", invalid_tool: "Ungültige Tool-ID oder leere Datei.", server_error: "Serverfehler.", network: "Keine Verbindung zum Server.", invalid_edition: "Ungültige Edition.", invalid_source: "Quelldatei unvollständig.", too_large: "Datei zu groß (max. 50 MB).", not_found: "Nicht gefunden.", edition_in_use: "Edition hat noch Versionen – zuerst die Versionen löschen oder auf Standard umstellen.", invalid_typ: "Ungültiger Typ.", typ_nicht_unterstuetzt: "Das Tool kann diesen Typ nicht – Umstellung = Umbau im Code (Auftrag über den Leitstand)." };
 
   function api(action, data) {
     return fetch(API, { method: "POST", headers: { "Content-Type": "application/json", "x-admin-token": token },
@@ -803,6 +831,63 @@
     return r;
   }
   var NEXT = { dev: "beta", beta: "stable" };
+  /* ── Freigabe-Automatik (A-147): Versionsregel, Dev-Zähler, Altformate ──
+     Regel (Peter 02.12.2026): Dev = V#.#.#, Beta/Stabil IMMER V#.# (zwei Stellen, ohne Suffix). Altformate werden nur angezeigt, nie geändert. */
+  function vNum(s) { var m = /^V?(\d+)\.(\d+)(?:\.(\d+))?$/.exec(String(s || "").trim()); return m ? [+m[1], +m[2]].concat(m[3] != null ? [+m[3]] : []) : null; }
+  function vCmp(a, b) { for (var i = 0; i < 3; i++) { var d = (a[i] || 0) - (b[i] || 0); if (d) return d; } return a.length - b.length; }
+  function vAlt(s, ch) { // Hinweis auf Altformat oder ""
+    s = String(s || "").trim();
+    if (!vNum(s)) return "kein Regelformat";
+    if (s.charAt(0) === "V") return "„V“-Präfix";
+    if (ch && ch !== "dev" && vNum(s).length > 2) return "dreistellig auf " + CH[ch];
+    return "";
+  }
+  function relCheck(tool, ver, to) { // null = erlaubt, sonst Begründung
+    var s = String(ver || "").trim(), n = vNum(s);
+    if (n && n.length === 2) return null;
+    if (n) return "„" + s + "“ ist eine Dev-Nummer (V#.#.#). Auf " + CH[to] + " darf nur V#.# (zwei Stellen).\n\nZuerst Freigabe-Fassung bauen (Leitstand: ‚" + tool + " " + to + "‘).";
+    return "„" + s + "“ entspricht nicht der Versionsregel. Auf " + CH[to] + " darf nur V#.# (zwei Stellen, ohne -beta oder anderes Suffix).\n\nZuerst Freigabe-Fassung bauen (Leitstand: ‚" + tool + " " + to + "‘).";
+  }
+  // Dev-Versionen je Edition, die neuer sind als die höchste Beta/Stabil derselben Edition (fehlt dort eine, gilt Standard)
+  function relInfo(versions) {
+    var by = {}, out = { eds: {}, alt: [] }, seen = {};
+    versions.forEach(function (v) { var ed = v.edition || "standard"; (by[ed] = by[ed] || []).push(v);
+      var a = vAlt(v.version, v.channel); if (a && !seen[v.version + a]) { seen[v.version + a] = 1; out.alt.push({ v: v.version, ch: v.channel, why: a }); } });
+    // höchste Beta/Stabil nach Nummer; ohne Regelformat (z. B. 2.0-beta.4) die jüngste nach Datum – gezählt wird dann nach Datum
+    var at = function (v) { return Date.parse(v.released_at || v.created_at || 0) || 0; };
+    function top(list) { var r = null, d = null; (list || []).forEach(function (v) { if (v.channel === "dev") return; var n = vNum(v.version);
+        if (n && (!r || vCmp(n, r.n) > 0)) r = { v: v.version, ch: v.channel, n: n, at: at(v) };
+        if (!d || at(v) > d.at) d = { v: v.version, ch: v.channel, n: null, at: at(v) }; }); return r || d; }
+    var stdTop = top(by.standard);
+    Object.keys(by).forEach(function (ed) {
+      var ref = top(by[ed]) || (ed !== "standard" ? stdTop : null), dev = by[ed].filter(function (v) { return v.channel === "dev"; });
+      if (!dev.length) return;
+      var n = ref ? dev.filter(function (v) { var x = vNum(v.version); return ref.n && x ? vCmp(x, ref.n) > 0 : at(v) > ref.at; }).length : dev.length;
+      out.eds[ed] = { n: n, ref: ref };
+    });
+    return out;
+  }
+  function relText(e) {
+    return e.n + " Dev-Version" + (e.n === 1 ? "" : "en") + (e.ref ? " seit " + CH[e.ref.ch] + " " + e.ref.v : ", noch keine Beta/Stabil");
+  }
+  state.rel = {};
+  function relLoad() { // einmal nach dem ersten Laden, nacheinander (nur lesen)
+    if (state.relLoading) return; state.relLoading = 1;
+    var L = state.tools.filter(function (t) { return t.versions; }).map(function (t) { return t.id; }), i = 0;
+    (function next() {
+      if (i >= L.length) { renderTools(); return; }
+      var id = L[i++];
+      api("versions", { tool_id: id }).then(function (r) { if (r.ok) state.rel[id] = relInfo(r.versions || []); if (i % 6 === 0 || i >= L.length) renderTools(); next(); });
+    })();
+  }
+  function relPills(t, short) {
+    var x = state.rel[t.id]; if (!x) return "";
+    var out = "";
+    Object.keys(x.eds).forEach(function (ed) { var e = x.eds[ed]; if (!e.n || (short && ed !== "standard")) return;
+      out += '<span class="pill p-dev" title="' + esc(relText(e) + (ed !== "standard" ? " · Edition " + edName(t, ed) : "")) + '">' + (short ? e.n + " Dev seit " + (e.ref ? CH[e.ref.ch] : "–") : esc(relText(e)) + (ed !== "standard" ? " · " + esc(edName(t, ed)) : "")) + "</span>"; });
+    if (x.alt.length) out += '<span class="pill p-warn" title="' + esc("Altformat (nur Hinweis, wird nicht geändert):\n" + x.alt.map(function (a) { return a.v + " · " + CH[a.ch] + " – " + a.why; }).join("\n")) + '">' + (short ? "Altformat" : "Altformat: " + esc(x.alt.map(function (a) { return a.v; }).join(", "))) + "</span>";
+    return out;
+  }
   function chPill(c) { c = c || "stable"; return '<span class="ch ch-' + c + '">' + (CH[c] || c).toUpperCase() + "</span>"; }
   // Versionen-Spalte: je Zeile VERSION · EDITION · KANAL (aktuelle aktive Version je Edition und Kanal)
   function chSummary(t) {
@@ -817,24 +902,39 @@
     });
     return out ? '<div class="vlist">' + out + "</div>" : '<span class="hint">keine aktive Version</span>';
   }
-  var verTool = null;
+  var verTool = null, VERS = [], LIVE = {};
+  function verById(id) { return VERS.filter(function (v) { return String(v.id) === String(id); })[0]; }
+  // Rückfrage vor Beta/Stabil: Versionsregel, dann Tool, Version, Edition, bisherige Beta/Stabil (testbar über window.confirm/alert)
+  function relConfirm(v, to) {
+    var t = toolById(verTool) || { id: verTool, name: verTool }, ed = v.edition || "standard", bad = relCheck(t.id, v.version, to);
+    if (bad) { alert("Freigabe abgelehnt\n\n" + bad); return false; }
+    var alt = vAlt(v.version), nb = LIVE[ed + "|beta"], ns = LIVE[ed + "|stable"];
+    return confirm("Als " + CH[to] + " freigeben?\n\nTool: " + t.name + " (" + t.id + ")\nVersion: " + v.version + (alt ? "  (Altformat: " + alt + ")" : "") +
+      "\nEdition: " + edName(t, ed) + "\nKanal: " + CH[v.channel] + " → " + CH[to] +
+      "\n\nBisher Beta: " + (nb || "–") + "\nBisher Stabil: " + (ns || "–") +
+      "\n\nLizenzen im Kanal " + CH[to] + " bekommen die Version beim nächsten Laden.");
+  }
   function openVersions(id) {
-    var t = state.tools.filter(function (x) { return x.id === id; })[0];
-    verTool = id;
+    var t = state.tools.filter(function (x) { return x.id === id; })[0], t0 = t;
+    verTool = id; $("ver-rel").innerHTML = "";
     $("ver-title").textContent = "Versionen: " + (t ? t.name : id);
     $("verrows").innerHTML = '<tr><td colspan="7" class="hint">Lade …</td></tr>';
     if (!$("vercard").open) $("vercard").showModal();
     return Promise.all([api("versions", { tool_id: id }), api("source_list", { tool_id: id })]).then(function (rs) {
       var r = rs[0], srcs = (rs[1] && rs[1].ok && rs[1].sources) || [];
       if (!r.ok) return;
-      SRC = srcs; srcSummary(srcs, r.versions);
+      SRC = srcs; srcSummary(srcs, r.versions); VERS = r.versions;
+      var ri = state.rel[id] = relInfo(r.versions); renderTools();
+      $("ver-rel").innerHTML = Object.keys(ri.eds).map(function (ed) { var e = ri.eds[ed];
+          return '<span class="pill ' + (e.n ? "p-dev" : "") + '">' + esc(relText(e)) + (ed !== "standard" ? " · " + esc(edName(t0, ed)) : "") + "</span>"; }).join("") +
+        (ri.alt.length ? '<span class="pill p-warn" title="Nur Hinweis – Altformate werden nicht geändert.">Altformat: ' + esc(ri.alt.map(function (a) { return a.v + " (" + a.why + ")"; }).join(", ")) + "</span>" : "");
       var srcOf = function (v) { var ed = v.edition || "standard"; return srcs.filter(function (x) { return x.version === v.version && (x.edition || "standard") === ed; }); };
       var live = {}, t = toolById(id), eds = ["standard"].concat(((t && t.editions) || []).map(function (e) { return e.id; }));
       // „aktuell“ = was der Server ausliefert: je Edition und Kanal die aktive Version mit dem jüngsten Freigabedatum (released_at) –
       // unabhängig von der Reihenfolge der Liste. Die Liste selbst steht streng nach Versionsnummer (neueste oben).
-      var liveAt = {};
+      var liveAt = {}; LIVE = {};
       r.versions.forEach(function (v) { var k = (v.edition || "standard") + "|" + v.channel, at = Date.parse(v.released_at || v.created_at || 0) || 0;
-        if (v.active && !v.archived_at && (!(k in liveAt) || at > liveAt[k] || (at === liveAt[k] && v.id > live[k]))) { live[k] = v.id; liveAt[k] = at; } });
+        if (v.active && !v.archived_at && (!(k in liveAt) || at > liveAt[k] || (at === liveAt[k] && v.id > live[k]))) { live[k] = v.id; liveAt[k] = at; LIVE[k] = v.version; } });
       var vnum = function (x) { return String(x || "").replace(/^[^0-9]*/, "").split(/[^0-9]+/).filter(Boolean).map(Number); };
       r.versions.sort(function (a, b) { var x = vnum(a.version), y = vnum(b.version);
         for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (y[i] || 0) - (x[i] || 0); if (d) return d; }
@@ -844,7 +944,9 @@
         var arch = !!v.archived_at, isLive = live[(v.edition || "standard") + "|" + v.channel] === v.id;
         var acts = arch ? '<button class="b" data-vact="restore" data-vid="' + v.id + '" title="HTML aus dem Archiv zurück in die Datenbank holen">↺ Wiederherstellen</button>' : '<button class="b" data-vact="open" data-vid="' + v.id + '" title="Diese Version in einem neuen Tab öffnen (Admin-Vorschau, Daten als Kopie)">↗ Öffnen</button>' +
           '<button class="b" data-vact="offline" data-vid="' + v.id + '" title="Diese Version als Offline-HTML herunterladen (ohne Lizenzprüfung, ohne Server-Backup)">⬇ Offline</button>', ed = v.edition || "standard";
-        if (!arch && v.active && NEXT[v.channel]) acts += '<button class="b pri" data-vact="promote" data-vid="' + v.id + '" data-to="' + NEXT[v.channel] + '">Freigeben → ' + CH[NEXT[v.channel]] + "</button>";
+        if (!arch && v.active && NEXT[v.channel]) { var bad = relCheck(id, v.version, NEXT[v.channel]);
+          acts += '<button class="b ' + (bad ? "rel-no" : "pri") + '" data-vact="promote" data-vid="' + v.id + '" data-to="' + NEXT[v.channel] + '" title="' +
+            esc(bad ? "Nicht freigebbar: " + bad.replace(/\n+/g, " ") : "Versionsregel ✓ – nach Rückfrage in den Kanal " + CH[NEXT[v.channel]] + " verschieben") + '">Als ' + CH[NEXT[v.channel]] + " freigeben …</button>"; }
         if (!arch && !isLive) acts += '<button class="b" data-vact="arch" data-vid="' + v.id + '" title="HTML und Quellen ins Archiv (Speicher) legen – spart Platz in der Datenbank">Archivieren</button>';
         if (!arch) acts += v.active ? '<button class="b" data-vact="off" data-vid="' + v.id + '">Zurückziehen</button>'
                          : '<button class="b" data-vact="on" data-vid="' + v.id + '">Reaktivieren</button>';
@@ -856,7 +958,8 @@
         var chSel = '<select class="vsel" data-vsel="channel" data-vid="' + v.id + '" aria-label="Kanal">' + ["stable", "beta", "dev"].map(function (c) {
               return '<option value="' + c + '"' + (c === v.channel ? " selected" : "") + ">" + CH[c] + "</option>"; }).join("") + "</select>";
         return '<tr class="' + (v.active ? "" : "off") + (arch ? " arch" : "") + '"><td class="mono"><b>' + esc(v.version) + "</b>" +
-          (live[ed + "|" + v.channel] === v.id ? ' <span class="pill p-ok">aktuell</span>' : "") + (v.active ? "" : ' <span class="pill p-bad">zurückgezogen</span>') + (arch ? ' <span class="pill p-arch" title="Archiviert ' + esc(fmtDT(v.archived_at)) + '">archiviert</span>' : "") + "</td>" +
+          (live[ed + "|" + v.channel] === v.id ? ' <span class="pill p-ok">aktuell</span>' : "") + (v.active ? "" : ' <span class="pill p-bad">zurückgezogen</span>') + (arch ? ' <span class="pill p-arch" title="Archiviert ' + esc(fmtDT(v.archived_at)) + '">archiviert</span>' : "") +
+          (vAlt(v.version, v.channel) ? ' <span class="pill p-warn" title="Altformat – nur Hinweis, wird nicht geändert">' + esc(vAlt(v.version, v.channel)) + "</span>" : "") + "</td>" +
           "<td>" + edSel + "</td><td>" + chSel + "</td><td>" + fmtDT(v.released_at) + "</td><td>" + (arch ? '<span class="hint">Archiv</span>' : v.kb + " KB") + "</td><td>" + v.opens + "</td>" +
           '<td class="hint">' + esc(v.notes || "") + "</td><td>" + srcCell(srcOf(v), v) + '</td><td><div class="acts">' + acts + "</div></td></tr>";
       }).join("") || '<tr><td colspan="9" class="hint">Noch keine Versionen.</td></tr>';
@@ -865,6 +968,8 @@
   $("verrows").addEventListener("change", function (e) {
     var sel = e.target.closest("select[data-vsel]"); if (!sel) return;
     var d = { version_id: sel.dataset.vid }; d[sel.dataset.vsel] = sel.value;
+    var v = verById(sel.dataset.vid);
+    if (v && sel.dataset.vsel === "channel" && sel.value !== "dev" && sel.value !== v.channel && !relConfirm(v, sel.value)) { sel.value = v.channel; return; }
     api("version_set", d).then(function (r) { if (r.ok) { toast("Gespeichert ✓"); load().then(function () { openVersions(verTool); }); } });
   });
   /* ── Quellen (Sicherung der Quelldateien je Version) ── */
@@ -1022,7 +1127,9 @@
     var id = b.dataset.vid, a = b.dataset.vact, p;
     if (a === "open") { openVersion(id); return; }
     if (a === "offline") { offOpen(id); return; }
-    if (a === "promote") p = api("version_set", { version_id: id, channel: b.dataset.to });
+    if (a === "promote") { var pv = verById(id); if (!pv || !relConfirm(pv, b.dataset.to)) return;
+      b.disabled = true; p = api("version_set", { version_id: id, channel: b.dataset.to }).then(function (r) {
+        if (r.ok) toast(pv.version + " als " + CH[b.dataset.to] + " freigegeben ✓"); else b.disabled = false; return { ok: r.ok, quiet: 1 }; }); }
     if (a === "off") { if (!confirm("Version zurückziehen? Sie wird nicht mehr ausgeliefert.")) return; p = api("version_set", { version_id: id, active: false }); }
     if (a === "on") p = api("version_set", { version_id: id, active: true });
     if (a === "del") { if (!confirm("Version endgültig löschen?")) return; p = api("version_delete", { version_id: id }); }
@@ -1053,6 +1160,80 @@
   }
   $("ver-arch").addEventListener("click", function () { if (verTool) archBulk(verTool); });
   $("ver-arch-all").addEventListener("click", function () { archBulk(null); });
+
+  /* ── Alte DEV-Versionen löschen (A-131): nur Kanal Dev; je Edition bleiben die aktuelle und die letzten N weiteren ── */
+  var DD = null;
+  function vnumOf(x) { return String(x || "").replace(/^[^0-9]*/, "").split(/[^0-9]+/).filter(Boolean).map(Number); }
+  function vcmpDesc(a, b) { var x = vnumOf(a.version), y = vnumOf(b.version);
+    for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (y[i] || 0) - (x[i] || 0); if (d) return d; }
+    return (x.length !== y.length) ? y.length - x.length : (b.id - a.id); }
+  function ddPlan(keep, withSrc) {
+    var dels = [], srcDel = [], seen = {};
+    DD.tools.forEach(function (t) {
+      var byEd = {}, left = {};
+      t.versions.forEach(function (v) { if (v.channel === "dev") (byEd[v.edition || "standard"] = byEd[v.edition || "standard"] || []).push(v); });
+      var liveAt = {}, live = {};
+      t.versions.forEach(function (v) { var k = (v.edition || "standard") + "|" + v.channel, at = Date.parse(v.released_at || v.created_at || 0) || 0;
+        if (v.active && !v.archived_at && (!(k in liveAt) || at > liveAt[k] || (at === liveAt[k] && v.id > live[k]))) { live[k] = v.id; liveAt[k] = at; } });
+      Object.keys(byEd).forEach(function (ed) {
+        var L = byEd[ed].sort(vcmpDesc), lv = live[ed + "|dev"] || (L[0] && L[0].id), rest = L.filter(function (v) { return v.id !== lv; });
+        rest.slice(keep).forEach(function (v) { dels.push({ tool_id: t.id, v: v }); });
+      });
+      var gone = {}; dels.forEach(function (d) { if (d.tool_id === t.id) gone[d.v.id] = 1; });
+      var has = {}; t.versions.forEach(function (v) { if (!gone[v.id]) has[v.version + "|" + (v.edition || "standard")] = 1; });
+      var delKey = {}; dels.forEach(function (d) { if (d.tool_id === t.id) delKey[d.v.version + "|" + (d.v.edition || "standard")] = d; });
+      DD.srcs.forEach(function (x) { if (x.tool_id !== t.id) return; var k = x.version + "|" + (x.edition || "standard");
+        if (has[k]) return; var d = delKey[k]; if (d) (d.src = d.src || []).push(x); else srcDel.push(x); });
+    });
+    dels.forEach(function (d) { d.src = d.src || []; });
+    dels.sort(function (a, b) { return a.tool_id < b.tool_id ? -1 : a.tool_id > b.tool_id ? 1 : (a.v.edition || "").localeCompare(b.v.edition || "") || vcmpDesc(a.v, b.v); });
+    return { dels: dels, orph: srcDel, withSrc: withSrc };
+  }
+  function ddRender() {
+    var keep = Math.max(0, Math.min(50, parseInt($("dd-keep").value, 10) || 0)), withSrc = $("dd-src").checked, P = DD.plan = ddPlan(keep, withSrc), rows = [], kb = 0, qkb = 0, qn = 0;
+    P.dels.forEach(function (d) { var sk = d.src.reduce(function (a, x) { return a + Number(x.kb || 0); }, 0); kb += Number(d.v.kb || 0); if (withSrc) { qkb += sk; qn += d.src.length; }
+      rows.push("<tr><td class=\"mono\">" + esc(d.tool_id) + "</td><td class=\"mono\"><b>" + esc(d.v.version) + "</b></td><td>" + esc(d.v.edition || "standard") + "</td><td>" + fmtDT(d.v.released_at || d.v.created_at) +
+        "</td><td>" + (d.v.archived_at ? '<span class="hint">Archiv</span>' : fmtKB(Number(d.v.kb || 0))) + "</td><td>" + (d.src.length ? d.src.length + " · " + fmtKB(sk) + (withSrc ? "" : ' <span class="hint">(bleiben)</span>') : "–") +
+        "</td><td>" + (d.v.archived_at ? "ja" : "nein") + "</td></tr>"); });
+    P.orph.forEach(function (x) { var k = Number(x.kb || 0); if (withSrc) { qkb += k; qn++; }
+      rows.push("<tr><td class=\"mono\">" + esc(x.tool_id) + "</td><td class=\"mono\">" + esc(x.version) + "</td><td>" + esc(x.edition || "standard") + "</td><td>" + fmtDT(x.created_at) + "</td><td>–</td><td>" + esc(x.filename) + " · " + fmtKB(k) + (withSrc ? "" : ' <span class="hint">(bleibt)</span>') + "</td><td>" + (x.archiv ? "ja" : "nein") + ' <span class="hint">· Quelle ohne Version</span></td></tr>'); });
+    $("dd-rows").innerHTML = rows.join("") || '<tr><td colspan="7" class="hint">Nichts zu löschen – die Behalten-Regel greift für alle Dev-Versionen.</td></tr>';
+    $("dd-sum").innerHTML = '<span class="pill">' + P.dels.length + " Version(en) · " + fmtKB(kb) + " HTML" + (withSrc ? " · " + qn + " Quelle(n) " + fmtKB(qkb) : "") + (P.orph.length && withSrc ? " (davon " + P.orph.length + " ohne Version)" : "") + "</span>";
+    $("dd-go").disabled = !(P.dels.length || (withSrc && P.orph.length));
+  }
+  function ddOpen(tool) {
+    var ids = tool ? [tool] : state.tools.map(function (t) { return t.id; });
+    $("dd-title").textContent = tool ? "Alte DEV-Versionen löschen: " + ((toolById(tool) || {}).name || tool) : "Alte DEV-Versionen löschen: alle Tools";
+    $("dd-rows").innerHTML = '<tr><td colspan="7" class="hint">Lade …</td></tr>'; $("dd-sum").innerHTML = ""; $("dd-go").disabled = true;
+    if (!$("dddlg").open) $("dddlg").showModal();
+    Promise.all([api("source_list", tool ? { tool_id: tool } : {})].concat(ids.map(function (id) { return api("versions", { tool_id: id }); }))).then(function (rs) {
+      if (!rs[0] || !rs[0].ok) { toast("Laden fehlgeschlagen"); $("dddlg").close(); return; }
+      DD = { tool: tool, srcs: rs[0].sources || [], tools: [] };
+      for (var i = 0; i < ids.length; i++) { var r = rs[i + 1]; if (!r || !r.ok) { toast("Laden fehlgeschlagen (" + ids[i] + ")"); $("dddlg").close(); return; } DD.tools.push({ id: ids[i], versions: r.versions || [] }); }
+      ddRender();
+    }).catch(function () { toast("Keine Verbindung zum Lizenzserver"); $("dddlg").close(); });
+  }
+  $("dd-keep").addEventListener("input", function () { if (DD) ddRender(); });
+  $("dd-src").addEventListener("change", function () { if (DD) ddRender(); });
+  $("dd-go").addEventListener("click", function () {
+    var P = DD && DD.plan; if (!P) return;
+    var nv = P.dels.length, nq = P.dels.reduce(function (a, d) { return a + (P.withSrc ? d.src.length : 0); }, 0) + (P.withSrc ? P.orph.length : 0);
+    if (!confirm(nv + " Version(en) und " + nq + " Quelle(n) endgültig löschen?\n\nDas ist nicht rückgängig zu machen. Beta und Stabil bleiben unberührt.")) return;
+    var jobs = [];
+    P.dels.forEach(function (d) { jobs.push({ lbl: d.tool_id + " " + d.v.version, act: "version_delete", data: { version_id: d.v.id }, then: P.withSrc ? d.src : [] }); });
+    if (P.withSrc) P.orph.forEach(function (x) { jobs.push({ lbl: x.tool_id + " Quelle " + x.version, act: "source_delete", data: { id: x.id } }); });
+    var i = 0, ok = 0, bad = 0, go = $("dd-go"), keepTool = verTool; go.disabled = true;
+    (function next() {
+      if (i >= jobs.length) { toast("Fertig ✓ " + ok + " gelöscht" + (bad ? ", " + bad + " fehlgeschlagen" : "")); DD = null; $("dddlg").close(); go.disabled = false; load().then(function () { if (keepTool) openVersions(keepTool); }); return; }
+      var j = jobs[i++]; toast("Lösche " + i + "/" + jobs.length + ": " + j.lbl + " …");
+      api(j.act, j.data).then(function (r) {
+        if (!r.ok) { bad++; return; } ok++;
+        return (j.then || []).reduce(function (p, x) { return p.then(function () { return api("source_delete", { id: x.id }); }).then(function (q) { if (q && q.ok) ok++; else bad++; }); }, Promise.resolve());
+      }).then(next, function () { bad++; next(); });
+    })();
+  });
+  $("ver-del-dev").addEventListener("click", function () { if (verTool) ddOpen(verTool); });
+  $("ver-del-dev-all").addEventListener("click", function () { ddOpen(null); });
 
   /* ── Admin-Vorschau einer bestimmten Version („↗ Öffnen“) ──
      Holt das HTML genau dieser Version und öffnet es in einem neuen Tab, in einem isolierten Rahmen (sandbox, eigener Ursprung):
@@ -1684,7 +1865,8 @@
     var tag = function (id, label) {
       var t = toolById(id), c = cfg[id] || {};
       return '<span class="tag">' + esc(label || (t ? t.name : id)) +
-        (c.edition ? edPill(t, c.edition) : "") + (c.channel ? chPill(c.channel) : "") + "</span>";
+        (c.edition ? edPill(t, c.edition) : "") + (c.channel ? chPill(c.channel) : "") +
+        (c.register_admin ? ' <span class="hint" title="Register-Admin: darf das MODEL.ritl-Register veröffentlichen">· Register-Admin</span>' : "") + "</span>";
     };
     return '<span class="tagdef">' + chPill(l.channel) + ' <span class="hint">Standard</span></span>' +
       (all ? '<span class="tag">alle Tools</span>' : "") + ids.map(function (id) { return tag(id); }).join("");
@@ -1768,8 +1950,8 @@
 
   function load() {
     return Promise.all([api("list"), api("typ_list")]).then(function (a) {
-      var r = a[0]; state.typ = a[1].ok ? (a[1].typ || {}) : null;
-      if (r.ok) { state.licenses = r.licenses; state.tools = r.tools; renderAll(); loadClubs(); } return r; });
+      var r = a[0]; state.typ = a[1].ok ? (a[1].typ || {}) : null; state.typen = a[1].ok && a[1].typen ? a[1].typen : null;
+      if (r.ok) { state.licenses = r.licenses; state.tools = r.tools; renderAll(); loadClubs(); relLoad(); } return r; });
   }
   function loadLog() {
     api("log").then(function (r) {
@@ -1814,6 +1996,8 @@
     b.addEventListener("click", function () { closeDlg(b.closest("dialog")); });
   });
   dlg.addEventListener("close", function () { if (created) load(); created = false; });
+  // I-053: Recht „Register-Admin“ für das zentrale MODEL.ritl-Register (tool_cfg['platzhalter-addin'].register_admin)
+  var REG_TOOL = "platzhalter-addin";
   function licTools(l) {
     var cfg = (l && l.tool_cfg) || {}, sel = (l && l.tools) || [];
     return state.tools.filter(function (t) { return !t.free || sel.indexOf(t.id) >= 0; });
@@ -1858,7 +2042,8 @@
       var c = cfg[t.id] || {}, priv = t.listed === false, on = sel.indexOf(t.id) >= 0 || (all && !priv);
       return '<tr data-tool="' + esc(t.id) + '"><td><input type="checkbox" class="tsel" aria-label="' + esc(t.name) + ' freischalten"' + (on ? " checked" : "") + "></td>" +
         "<td><b>" + esc(t.name) + '</b><br><span class="hint mono">' + esc(t.id) + "</span>" +
-          (priv ? '<br><span class="hint">ausgeblendet · Haken = in myTOOLBOX zeigen</span>' : "") + "</td>" +
+          (priv ? '<br><span class="hint">ausgeblendet · Haken = in myTOOLBOX zeigen</span>' : "") +
+          (t.id === REG_TOOL ? '<br><label class="hint" style="display:inline-flex;align-items:center;gap:6px;margin:4px 0 0;text-transform:none;letter-spacing:0;font:inherit;font-size:12px" title="Darf das zentrale MODEL.ritl-Register (Kalibrier- und Knotenregeln) für alle veröffentlichen und alte Stände zurückholen. Lesen dürfen alle Lizenzen des Tools."><input type="checkbox" class="treg"' + (c.register_admin ? " checked" : "") + ">Register-Admin (MODEL.ritl-Register)</label>" : "") + "</td>" +
         '<td><select class="tch" aria-label="Kanal ' + esc(t.name) + '"><option value="">Standard</option>' +
           ["stable", "beta", "dev"].map(function (k) { return '<option value="' + k + '"' + (c.channel === k ? " selected" : "") + ">" + CH[k] + "</option>"; }).join("") + "</select></td>" +
         '<td><select class="ted" aria-label="Edition ' + esc(t.name) + '"><option value="">Standard</option>' +
@@ -1881,6 +2066,7 @@
       cb.disabled = all && !priv;
       var on = cb.checked || all; if (cb.checked) n++;
       tr.classList.toggle("dis", !on); tch.disabled = !on; ted.disabled = !on || !(t.editions || []).length;
+      var treg = tr.querySelector(".treg"); if (treg) treg.disabled = !on;
       tch.options[0].textContent = "Standard (" + CH[def] + ")";
       var ch = tch.value || def, ed = ted.value || "standard", r = deliver(t, ch, ed), get = tr.querySelector(".get");
       if (!on) get.innerHTML = '<span class="hint">–</span>';
@@ -1924,7 +2110,8 @@
       var c = {}, ch = tr.querySelector(".tch").value, ed = tr.querySelector(".ted").value, ob = tr.querySelector(".ob");
       if (ch) c.channel = ch; if (ed) c.edition = ed;
       if (ob && ob.dataset.olink) c.ordner = oKeep({ link: ob.dataset.oalt, name: ob.dataset.oname }, ob.dataset.olink);
-      if (ch || ed || c.ordner) cfg[tr.dataset.tool] = c;
+      var treg = tr.querySelector(".treg"); if (treg && treg.checked) c.register_admin = true;
+      if (ch || ed || c.ordner || c.register_admin) cfg[tr.dataset.tool] = c;
     });
     // Alle Tools: "*" + ausgeblendete Tools, die ausdrücklich in myTOOLBOX erscheinen sollen
     if (lf.all.checked) tools = ["*"].concat([].filter.call($("lic-tools").querySelectorAll("tr[data-tool]"), function (tr) {
@@ -2039,7 +2226,7 @@
     var m = (t.matrix || {}).standard || {}, out = "";
     ["stable", "beta", "dev"].forEach(function (k) { var x = m[k]; if (x) out += '<span class="vv">' + esc(x.v) + "</span>" + chPill(k); });
     var ne = (t.editions || []).length;
-    return (out || '<span class="vv">v' + esc(t.version) + "</span>") + (ne ? '<span class="pill" title="weitere Editionen">+' + ne + " Ed.</span>" : "");
+    return (out || '<span class="vv">v' + esc(t.version) + "</span>") + (ne ? '<span class="pill" title="weitere Editionen">+' + ne + " Ed.</span>" : "") + relPills(t, true);
   }
   function tFlags(t) {
     return (t.free ? '<span class="pill p-ok">Demo</span>' : '<span class="pill" style="background:color-mix(in srgb,var(--brand) 14%,transparent);color:var(--accent-text)">Lizenz</span>') +
@@ -2052,22 +2239,42 @@
   }
   /* Tool-Typ (tools.typ): Dokument = Projektdatei je Vorgang (ritl-doc) · Datenbank = Daten im Browser + Backup (ritl-bk) */
   var TYP = { datenbank: "Datenbank", dokument: "Dokument" };
+  /* A-121 (I-054 ①): Umstellen nur auf Typen, die das Tool im Code kann (tools.typen = ritl.json „typen“).
+     Beide Typen → Schalter frei · Server-Typ nicht unter typen → nur auf einen erlaubten Typ · sonst gesperrt mit Hinweis. */
+  var TYP_UMBAU = "Umstellung = Umbau im Code (Auftrag über den Leitstand)";
+  function tTypInfo(t) {
+    if (!state.typ || !Object.prototype.hasOwnProperty.call(state.typ, t.id)) return null;
+    var cur = state.typ[t.id] || "datenbank", tn = state.typen && state.typen[t.id];
+    if (!tn || !tn.length) return { cur: cur, frei: false, opts: [cur], hinweis: "Typen des Tools am Server unbekannt (Migration A-121 fehlt) – Schalter gesperrt." };
+    if (tn.indexOf(cur) < 0) return { cur: cur, frei: true, falsch: true, opts: [cur].concat(tn),
+      hinweis: "Server-Typ „" + TYP[cur] + "“ passt nicht zum Tool – es kann nur " + tn.map(function (k) { return TYP[k]; }).join(" und ") + ". Bitte umstellen." };
+    if (tn.length > 1) return { cur: cur, frei: true, opts: tn, hinweis: "Tool kann beide Typen – Umstellen möglich." };
+    return { cur: cur, frei: false, opts: [cur], hinweis: "Tool kann nur " + TYP[cur] + " – " + TYP_UMBAU + "." };
+  }
   function tTyp(t) {
-    if (!state.typ || !Object.prototype.hasOwnProperty.call(state.typ, t.id)) return "";
-    var cur = state.typ[t.id] || "datenbank";
-    return '<label class="tyl" title="Tool-Typ: Dokument = eine Projektdatei je Vorgang (ritl-doc) · Datenbank = Daten im Browser mit Backup (ritl-bk)"><span class="hint">Typ</span>' +
-      '<select class="vsel tsel" data-typ="' + esc(t.id) + '" aria-label="Typ von ' + esc(t.name) + '">' + ["datenbank", "dokument"].map(function (k) {
-        return '<option value="' + k + '"' + (k === cur ? " selected" : "") + ">" + TYP[k] + "</option>"; }).join("") + "</select></label>";
+    var i = tTypInfo(t); if (!i) return "";
+    return '<label class="tyl' + (i.frei ? "" : " gesperrt") + (i.falsch ? " falsch" : "") + '" title="' + esc(i.hinweis) + '"><span class="hint">Typ' + (i.frei ? "" : ' <span aria-hidden="true">🔒</span>') + "</span>" +
+      '<select class="vsel tsel" data-typ="' + esc(t.id) + '" aria-label="Typ von ' + esc(t.name) + (i.frei ? "" : " (gesperrt: " + esc(i.hinweis) + ")") + '"' + (i.frei ? "" : " disabled") + ">" + i.opts.map(function (k) {
+        var nein = i.falsch && k === i.cur;
+        return '<option value="' + k + '"' + (k === i.cur ? " selected" : "") + (nein ? " disabled" : "") + ">" + TYP[k] + (nein ? " (nicht unterstützt)" : "") + "</option>"; }).join("") + "</select></label>";
+  }
+  function tTypDetail(t) {
+    var i = tTypInfo(t); if (!i) return "";
+    var tn = state.typen && state.typen[t.id];
+    return "<dt>Typ</dt><dd>" + esc(TYP[i.cur]) + (tn ? ' <span class="hint">· kann: ' + esc(tn.map(function (k) { return TYP[k]; }).join(", ")) + "</span>" : "") +
+      '<span class="hint tyhint' + (i.falsch ? " warn" : "") + '">' + esc(i.hinweis) + "</span></dd>";
   }
   $("toolrows").addEventListener("change", function (e) {
     var sel = e.target.closest("select[data-typ]"); if (!sel) return;
-    var id = sel.dataset.typ, alt = state.typ[id] || "datenbank", neu = sel.value, t = toolById(id);
+    var id = sel.dataset.typ, alt = state.typ[id] || "datenbank", neu = sel.value, t = toolById(id), tn = state.typen && state.typen[id];
+    if (!tn || tn.indexOf(neu) < 0) { sel.value = alt; toast("Typ nicht möglich – " + TYP_UMBAU + "."); return; }
     if (!confirm("Typ von „" + ((t && t.name) || id) + "“ auf „" + TYP[neu] + "“ setzen?\n\nDas Tool bekommt den Typ bei der nächsten Auslieferung (window.RITL.typ) und arbeitet dann " +
       (neu === "dokument" ? "mit einer Projektdatei je Vorgang (ritl-doc)." : "mit Daten im Browser und Backup (ritl-bk)."))) { sel.value = alt; return; }
     sel.disabled = true;
     api("typ_set", { tool_id: id, typ: neu }).then(function (r) {
       sel.disabled = false;
-      if (r.ok) { state.typ[id] = r.typ || neu; toast("Typ gespeichert ✓"); } else sel.value = alt;
+      if (r.ok) { state.typ[id] = r.typ || neu; if (r.typen) state.typen[id] = r.typen; toast("Typ gespeichert ✓"); renderTools(); }
+      else { sel.value = alt; if (r.typen) { state.typen[id] = r.typen; renderTools(); } }
     });
   });
   function renderTools() {
@@ -2086,8 +2293,8 @@
               '<div class="acts">' + tActs(t, false) + "</div></div>" +
             '<div class="tbody">' + (t.description ? '<p class="tdesc">' + esc(t.description) + "</p>" : "") +
               "<dl><dt>Kategorie</dt><dd>" + esc(t.category || "–") + '</dd><dt>Link</dt><dd class="mono" style="font-size:12px">' + esc(t.url || "–") +
-              "</dd><dt>Sort.</dt><dd>" + t.sort + "</dd><dt>Vorschau</dt><dd>" + (t.teaser ? "✓ Vorschaubild" : "–") + "</dd><dt>Version</dt><dd class=\"mono\">v" + esc(t.version) + "</dd></dl>" +
-              '<div><dl><dt>Versionen</dt><dd>' + chSummary(t) + "</dd></dl></div>" +
+              "</dd><dt>Sort.</dt><dd>" + t.sort + "</dd>" + tTypDetail(t) + "<dt>Vorschau</dt><dd>" + (t.teaser ? "✓ Vorschaubild" : "–") + "</dd><dt>Version</dt><dd class=\"mono\">v" + esc(t.version) + "</dd></dl>" +
+              '<div><dl><dt>Versionen</dt><dd>' + chSummary(t) + (state.rel[t.id] ? '<div class="relp">' + relPills(t, false) + "</div>" : "") + "</dd></dl></div>" +
               '<div class="acts">' + tActs(t, true) + "</div></div></article>";
         }).join("") + "</div></section>";
     }).join("") || '<p class="hint">' + (q ? "Kein Tool passt zur Suche." : "Noch keine Tools.") + "</p>";

@@ -24,6 +24,14 @@
  *    eine gespeicherte Kopie ohne diesen Loader startet nicht („Bitte über die RIEMER Toolbox öffnen“).
  *  · Demo ohne Schlüssel: data-demo="1" am Skript-Tag zeigt im Anmeldefenster „Demo ohne Lizenz starten“; ?demo an der
  *    Adresse startet die Demo direkt. Der Code kommt vom Lizenzserver (nur für dort freigegebene Tools, z. B. LS.ritl).
+ *
+ * Loader 1.2.1 – Home-Bildschirm-App (Regel S-29, I-050 ①, A-112):
+ *  · Startbild statt weißer Seite: „Lizenz wird geprüft …“ zeigt App-Symbol und Namen auf Hell/Dunkel (kein Weißblitz).
+ *  · Verlinkt die Loader-Seite ein Manifest (<link rel="manifest">) und das ausgelieferte Tool nicht, setzt der Loader den Link
+ *    (feste URL) in den Tool-Head – document.write ersetzt den <head>, das Manifest bleibt so für „Zum Home-Bildschirm“ erhalten.
+ *  · In der App (Standalone): html[data-ritl-app], Streifen unter der Statusleiste (black-translucent), Safe-Area und Hinweis
+ *    im Lizenzformular, dass die App einen eigenen Speicher hat. Protokollkennung an den Server bleibt loader: "1.2".
+ *  · Offline-Start/Service Worker: noch nicht (eigener Auftrag, Schnitt ③).
  */
 (function () {
   "use strict";
@@ -175,7 +183,29 @@
       return performance.navigation && performance.navigation.type === 1;
     } catch (e) { return false; }
   }
+  var APP = false;
+  try { APP = !!(navigator.standalone || (window.matchMedia && matchMedia("(display-mode: standalone)").matches)); } catch (e) {}
+  if (APP) document.documentElement.setAttribute("data-ritl-app", "");
+  var MANIFEST = (function () { var l = document.querySelector('link[rel="manifest"]'); return l ? l.href : ""; })();
+  var ICON = (function () { var l = document.querySelector('link[rel="apple-touch-icon"]'); return l ? l.href : ""; })();
+  var APPCSS = 'html[data-ritl-app]::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#1B1F24;z-index:2147483600;pointer-events:none}';
+  function withManifest(html) {
+    if (!MANIFEST || typeof html !== "string" || /<link[^>]+rel=["']?manifest/i.test(html)) return html;
+    var tag = '<link rel="manifest" href="' + MANIFEST + '">';
+    return /<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, function (m) { return m + tag; }) : html;
+  }
+  /* Startbild während der Prüfung: App-Symbol + Name auf Hell/Dunkel (S-29, kein Weißblitz) */
+  function splash() {
+    var dk = document.documentElement.getAttribute("data-theme") === "dark";
+    document.body.innerHTML = '<style>html,body{margin:0;background:' + (dk ? "#1B1F24" : "#FFFFFF") + '}' + APPCSS +
+      '.rsp{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;' +
+      'font:500 13px/18px ui-monospace,"JetBrains Mono",monospace;letter-spacing:2px;text-transform:uppercase;color:#9AA3AF}' +
+      '.rsp img{width:84px;height:84px;border-radius:19px;box-shadow:0 6px 24px rgba(0,0,0,' + (dk ? ".5" : ".14") + ')}' +
+      '.rsp b{font:800 20px/1.2 system-ui,sans-serif;letter-spacing:-.01em;text-transform:none;color:' + (dk ? "#F4F5F7" : "#1B1F24") + '}</style>' +
+      '<div class="rsp" role="status">' + (ICON ? '<img src="' + ICON + '" alt="">' : "") + "<b>" + NAME + "</b><span>Lizenz wird geprüft …</span></div>";
+  }
   function show(html, gate) {
+    html = withManifest(html);
     if (gate) {
       try { Object.defineProperty(window, "__ritlGate", { value: gate, configurable: true }); } catch (e) { window.__ritlGate = gate; }
       try { sessionStorage.setItem("ritl-gate:" + TOOL, gate); } catch (e) {}
@@ -205,7 +235,8 @@
       '--line:#E3E6EB;--field:#FFFFFF;--danger:#B42318;--sans:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;color-scheme:light}' +
       '[data-theme="dark"]{--accent-text:#6EA2FF;--ink:#F4F5F7;--muted:#9AA3AF;--surface:#1B1F24;--surface-muted:#23272E;' +
       '--line:#323843;--field:#1B1F24;--danger:#F97066;color-scheme:dark}' +
-      '*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:16px;' +
+      APPCSS + 'html{background:var(--surface)}' +
+      '*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px));' +
       'font:400 14px/20px var(--sans);background:var(--surface);color:var(--ink)}' +
       '.card{background:var(--surface-muted);width:100%;max-width:440px;padding:40px;border-radius:16px;border:1px solid var(--line)}' +
       '.tblink{display:inline-flex;line-height:0;border-radius:10px;margin-bottom:16px}.tblink:focus-visible{outline:2px solid var(--brand);outline-offset:2px}' +
@@ -227,6 +258,7 @@
       'button.alt{background:transparent;color:var(--accent-text);border:1px solid var(--line);font-weight:600}button.alt:hover{background:var(--surface)}' +
       '.or{margin:16px 0 0;text-align:center;font-size:13px;color:var(--muted)}' +
       '.err{margin-top:16px;padding:10px 12px;border-radius:3px;background:color-mix(in srgb,var(--danger) 14%,transparent);color:var(--danger)}' +
+      '.appnote{margin:-12px 0 20px;padding:10px 12px;border-radius:8px;background:var(--surface);border:1px solid var(--line);color:var(--muted);font-size:13px}' +
       '.foot{margin-top:24px;font-size:13px;color:var(--muted);text-align:center}.foot a{color:var(--muted)}.foot a:hover{color:var(--accent-text)}' +
       '</style>' +
       '<form class="card" id="f" method="post" action="#">' +
@@ -234,6 +266,7 @@
       '<p class="eyebrow">RIEMER Tools · 🔒 Lizenz</p>' +
       '<h1>' + NAME + '</h1>' +
       '<p class="sub">Für dieses Tool ist eine gültige Lizenz erforderlich.</p>' +
+      (APP ? '<p class="appnote">Die App vom Home-Bildschirm hat einen eigenen Speicher, getrennt von Safari: Lizenz hier einmal eingeben. Deine Daten übernimmst du danach im Tool über „Backup“.</p>' : '') +
       '<label for="em">E-Mail-Adresse</label>' +
       '<input id="em" type="email" name="email" autocomplete="username" placeholder="name@firma.at" spellcheck="false" autocapitalize="off" required>' +
       '<label for="k" style="margin-top:14px">Lizenzschlüssel</label>' +
@@ -328,7 +361,7 @@
     if (saved && formatKey(saved) !== saved) { saved = formatKey(saved); store(KEY_STORE, saved); }
     if (saved) {
       var check = function () {
-        document.body.innerHTML = '<p style="font:500 13px/18px ui-monospace,monospace;letter-spacing:2px;text-transform:uppercase;text-align:center;margin-top:40vh;color:#9AA3AF">Lizenz wird geprüft …</p>';
+        splash();
         unlock(saved, store(EMAIL_STORE), false);
       };
       if (wantsFresh()) return check();

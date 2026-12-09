@@ -6,7 +6,14 @@ Kurzbeschreibung des Tools.
 **Lizenz:** MIT – siehe [LICENSE](LICENSE)
 
 ## Nutzung
-1. `index.html` im Browser öffnen – oder online aufrufen.
+`index.html` ist nur die **Loader-Seite**: Sie prüft die Lizenz und lädt danach das Tool vom Lizenzserver.
+
+## Home-Bildschirm-App (Regel S-29)
+- `manifest.webmanifest` (Name, Startadresse, `display: standalone`, Farben, Symbole) liegt im Ordner und ist in
+  `index.html` **und** im Tool-Head verlinkt (Tool: feste URL, weil der Loader den `<head>` ersetzt).
+- Statusleiste `black-translucent`, `viewport-fit=cover`, Hintergrund hell/dunkel ohne Weißblitz.
+- Symbole: `apple-touch-icon.png` (180), `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` –
+  erzeugt im privaten Repo mit `node scripts/app_icons.mjs <tool-id>` und `node scripts/app_manifest.mjs <tool-id>`.
 
 ## Neues Tool aus dieser Vorlage anlegen
 1. Ordner `_vorlage-tool` kopieren und umbenennen (Kleinbuchstaben, Bindestriche, z. B. `rohr-rechner`).

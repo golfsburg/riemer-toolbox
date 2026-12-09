@@ -2,6 +2,67 @@
 
 Personalplanung & Teamstruktur · #ritl_staff · Tool-Typ Datenbank
 
+## V1.0.19 · 03.12.2026 · DEV
+
+### Behoben
+- „Mit KPI abgleichen …“ übernahm die VB-Nummer aus KPI ohne Eindeutigkeitsprüfung. Jetzt wird eine Nummer, die schon eine aktive Person hat, übersprungen und gemeldet („… VB-Nummer ist schon vergeben – nicht übernommen.“); die übrigen Felder der Person werden trotzdem abgeglichen.
+
+### Neu
+- Warnung bei **Reaktivierung**: Wird bei einer ausgetretenen Person das Austrittsdatum geleert oder in die Zukunft gesetzt und hat ihre VB-Nummer inzwischen eine aktive Person, fragt STAFF vor dem Speichern nach („Trotzdem speichern? Die Nummer ist dann doppelt …“).
+
+## V1.0.18 · 03.12.2026 · DEV
+
+### Geändert
+- VB-Nummer (Peter, 03.12.2026): Die Nummer einer **ausgetretenen** Person (Austritt vor heute) darf neu vergeben werden – sie zählt bei der Eindeutigkeit nicht mehr mit (Personendialog, Excel-Import). Ihre Nummer bleibt bei ihr gespeichert.
+
+## V1.0.17 · 03.12.2026 · DEV
+
+### Geändert
+- **Bezugsjahr KPI:** das neueste KPI-Zieljahr, dessen Status nicht „Planung“ ist (KPI ab V1.1.7: Status je Jahr); gibt es keins, das neueste. Ein gerade angelegtes Planungsjahr ohne übernommene Mitarbeiter macht so nicht alle Personen zu „nicht in KPI“. Hilfetext angepasst.
+- VB-Nummer: Ungültige Nummern im Bestand zeigt PEOPLE als Badge **„VB-Nr. ungültig“**; der Personendialog blockiert nur, wenn das Feld VB-Nummer geändert wurde.
+- Excel-Import Personen: aufgefüllt wird nur eine Zahlenzelle mit 3 Stellen (601 → 0601, Hinweis je Zeile); 1- und 2-stellige oder sonst ungültige Werte werden mit Hinweis nicht übernommen; schon vergebene Nummern werden nicht übernommen und im Protokoll gezählt. Eine leere Zelle lässt die vorhandene Nummer stehen (Hilfe und Spaltenhinweis sagen das).
+- Beim Lesen von KPI wird nicht aufgefüllt.
+
+## V1.0.16 · 03.12.2026 · DEV
+
+### Geändert
+- **VB-Nummer = genau 4 Ziffern** (z. B. 9601, Peter 03.12.2026): Personendialog prüft beim Speichern Format und Eindeutigkeit; Zifferntastatur, höchstens 4 Zeichen. Leer bleibt erlaubt.
+- Excel-Import Personen: Zahlen ohne führende Null werden ergänzt (601 → 0601); ungültige VB-Nummern werden nicht übernommen und im Import-Protokoll gezählt. Vorlage mit Beispiel 9601.
+- Abgleich mit KPI berücksichtigt nur gültige VB-Nummern.
+
+## V1.0.15 · 03.12.2026 · DEV
+
+### Geändert
+- Abgleich mit KPI nur noch gegen das **neueste KPI-Zieljahr insgesamt**. Personen, die dort fehlen (nur in älteren, abgeschlossenen Jahren), zählen nicht als verknüpft; der Personendialog zeigt „Nicht in KPI.ritl <Jahr> – kein Abgleich“, ohne Abweichung und ohne Übernehmen.
+- Hinweis: Der Excel-Import Personen leert keine Felder – leere Zellen für Rolle, Rolle Zusatz und VB-Nummer lassen den vorhandenen Wert stehen (bewusst so belassen).
+
+## V1.0.14 · 03.12.2026 · DEV
+
+### Behoben
+- Abgleich mit KPI: Steht hier das KPI-**Kürzel** (z. B. „FE“) oder „FE · Field Engineer“, gilt die Rolle jetzt als gleich – vorher blieb das Badge „KPI: …“ stehen und „Übernehmen“ hätte das Kürzel überschrieben.
+
+### Geändert
+- Bezugsjahr für den Abgleich ist jetzt immer das **neueste Zieljahr**, in dem die Person in KPI steht (vorher bevorzugt das laufende Kalenderjahr) – passend zur Regel, dass in KPI nur das neueste Jahr bearbeitbar ist.
+- Namen gehen weiter nur von STAFF nach KPI; STAFF bleibt dafür führend (Peter, 03.12.2026).
+- Übersetzungen: Statuszeile, Abgleich-Dialog und Personendialog als ganze Textstücke; EN-Vorlage neu abgeglichen.
+
+## V1.0.13 · 03.12.2026 · DEV
+
+### Neu
+- Personen: Felder **Rolle Zusatz** (z. B. Region, Schwerpunkt) und **VB-Nummer** im Personendialog; PEOPLE zeigt Spalte VB-Nr. und den Zusatz bei der Rolle; Suche findet beide.
+- Excel-Datensatz Personen (Export, Vorlage, Import) und PEOPLE-Export mit Spalten „Rolle Zusatz“ und „VB-Nummer“.
+
+### Geändert
+- Abgleich mit KPI.ritl umfasst jetzt Rolle, Rolle Zusatz und VB-Nummer: Statuszeile und Knopf „Mit KPI abgleichen …“, Badge „KPI: …“ nennt das abweichende Feld; der Personendialog übernimmt alle drei Werte mit „übernehmen“. Nur KPI-Felder mit Wert zählen als Abweichung.
+
+## V1.0.12 · 03.12.2026 · DEV
+
+### Neu
+- **Rolle mit KPI.ritl abgleichen:** Wird KPI.ritl im selben Browser gepflegt, liest STAFF die dort verknüpften Mitarbeiter (nur lesen, KPI bleibt unverändert). Bezugsjahr: laufendes Jahr, wenn die Person dort in KPI steht, sonst das jüngste Zieljahr (ab V1.0.14: immer das neueste Zieljahr).
+  - PEOPLE: Statuszeile „KPI.ritl: … verknüpft · … mit anderer Rolle“ und Badge „KPI: …“ in der Spalte Rolle; „Rollen abgleichen …“ übernimmt die KPI-Rollenbezeichnung für angehakte Personen.
+  - „Person bearbeiten“: KPI-Rolle mit „übernehmen“; das Feld Rolle schlägt die KPI-Rollen vor.
+- Anleitung: Abschnitt „Rolle und KPI.ritl“.
+
 ## V1.0.11 · 27.11.2026 · DEV
 
 ### Neu

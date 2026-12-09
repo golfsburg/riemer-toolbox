@@ -4,6 +4,43 @@
 Start: index.html im Browser öffnen (Chrome/Edge/Firefox) oder auf GitHub Pages ablegen.
 Ein neues Projekt startet mit einer leeren Zeichnung (ab V5.9.9 ohne Beispielzeichnung).
 
+## V5.12.1 · 03.12.2026 · DEV
+**Neu**
+- **Home-Bildschirm-App (S-29):** MSX-Builder lässt sich am iPhone über Teilen → „Zum Home-Bildschirm“ als App ablegen (Manifest, Symbole, Statusleiste `black-translucent`, kein Weißblitz). Erststart in der App mit „Daten aus Backup übernehmen“, Ziehen nach unten (deutlich) lädt neu.
+**Geändert**
+- RITL-UI 1.9 (Header am Handy einzeilig).
+
+## V5.12 · 03.12.2026 · BETA
+Fasst die DEV-Versionen V5.10.4 bis V5.10.6 seit Beta V5.11 (= V5.10.3) zusammen (Details in den Einträgen darunter).
+
+**Neu**
+- **Stahlträger in allen Größen:** Reihen IPE, HEA und HEB (IPE 80–600, HEA/HEB 100–1000). Export in die MSX nur für **IPE 100–330 und HEA/HEB 100–300** (PROFIS-IDs); die übrigen Größen kannst du zeichnen, der Export ist dann gesperrt.
+- **Erkennung aus der Zeichnung:** I-Kontur in DWG/DXF/PDF wird gemessen und als Stahlträger mit der nächsten Größe vorgeschlagen.
+- **Fang an Stahlträgern** für alle Werkzeuge (Eckpunkte, Flanschmitten, Stegmitte, Kanten).
+- **Einfügepunkt wählbar:** sieben Punkte im I-Symbol (Außenecken, Flanschmitte oben/unten, Stegmitte), Tab / Shift+Tab zum Wechseln.
+- **Bild-Schnitte:** Decke, Wand und Kabelkanal/Lüftungskanal werden aus Schraffuren und Flächen erkannt (Layer „Bild-Flächen“).
+
+**Behoben**
+- Keine Fehltexte mehr in Schraffuren, sehr kleine Rohre werden gefunden, reine Schwarz/Weiß-Bilder werden ausgewertet.
+
+## V5.11 · 02.12.2026 · BETA
+**Geändert**
+- Freigabe-Fassung, entspricht V5.10.3 (DEV) – nur umbenannt, Inhalt unverändert.
+
+## V5.10.6 · 02.12.2026 · DEV
+**Neu**
+- **Decke und Wand aus Bildern:** Beim Laden eines Schnitts als Bild (PNG/JPG …) werden schraffierte bzw. strukturierte Flächen (z. B. Beton) als Fläche erkannt – liegend als **Decke**, stehend als **Wand**, auch ohne Kalibrieren. Der Hinweis „Keine Decke und keine Wand erkannt“ entfällt damit bei solchen Schnitten.
+- **Kabelkanal aus Bildern:** Ein gefüllter flacher Balken wird als **Kabelkanal** erkannt, eine gleichmäßig gefüllte Fläche (z. B. grauer Kanal) als **Lüftungskanal**. Ein offenes **U-Profil** (Boden und zwei Seiten, ohne Deckel) gilt ebenfalls als Kabelkanal.
+- Die erkannten Flächen liegen im neuen Layer **„Bild-Flächen“**; der Typ lässt sich wie gewohnt unter „Bauteile, Lüftungs- und Kabelkanäle“ ändern.
+
+**Behoben**
+- **Keine Fehltexte mehr in Schraffuren:** Die Fläche wird vor der Text-, Linien- und Kreiserkennung ausgeblendet. In der Demo-Zeichnung fand „Text erkennen“ bisher 59 falsche Texte in der Beton-Schraffur, jetzt keinen.
+- **Sehr kleine Rohre** (Ø unter ca. 14 Bildpunkte) werden im Bild wieder gefunden – in der Demo-Zeichnung fehlte bisher das 13. Rohr.
+- Bilder in **reinem Schwarz/Weiß** (ohne Graustufen) ergaben bei „Schwelle automatisch“ keine Linien und Kreise – jetzt werden sie ausgewertet.
+
+**Hinweis**
+- DWG, DXF und Vektor-PDF werden unverändert erkannt; die Änderungen betreffen nur Bilder und gescannte PDF-Seiten.
+
 ## V5.10.5 · 30.11.2026 · DEV
 **Neu**
 - **Einfügepunkt beim Stahlträger wählbar:** Im Werkzeug „+ Stahlträger“ steht neben der Größe ein kleines I-Symbol mit sieben Punkten – die **vier Außenecken** der Flansche, **Flanschmitte oben**, **Flanschmitte unten** und **Stegmitte** (Mitte). Der gewählte Punkt sitzt beim Klick genau am Mauszeiger bzw. am Fangpunkt. So hängst du einen Träger z. B. mit der Flanschmitte oben direkt an die Deckenunterkante oder setzt ihn mit einer Außenecke an eine Wandecke. Die Vorschau zeigt den Träger schon an der richtigen Stelle.

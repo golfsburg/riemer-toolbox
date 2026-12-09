@@ -3,6 +3,17 @@
 Speisekarten- & Menü-Designer: Sets, Gänge, Speisendatenbank mit Allergenen (LMIV), 6 Druckformate, Export als PDF, PPTX und Druck in exakt einer Seite · #ritl_menu
 Neueste Version oben. Versionen ≤ V1.7 nachträglich rekonstruiert (aus `tool_versions`, Quellen-ZIPs und Repo-Historie).
 
+## V3.0.39 · 03.12.2026 · DEV
+**Neu**
+- **Home-Bildschirm-App (Regel S-29, Rollout R-25, Mobil-Umfang voll):** MENU.ritl läuft vom iPhone-Home-Bildschirm wie eine App – Manifest und Symbole im Loader-Ordner, Statusleiste `black-translucent`, kein Weißblitz beim Start, Installationshinweis (Teilen → „Zum Home-Bildschirm“) einmal je Gerät.
+- **Zurück-Weg in jeder Ansicht:** Modulwechsel (SETS · MAP · CARD · STYLE · DISHES) und die fixierte Arbeitsfläche (🔒) haben in der App den Zurück-Chip links im Kopf.
+- **Erststart in der App:** Auf einem leeren Gerät bietet MENU Lizenz und „Daten aus Backup übernehmen“ an.
+- **Lebenszyklus:** Beim Verlassen der App wird der Stand sofort gesichert (nicht erst nach 300 ms); nach längerer Pause wird beim Zurückkommen der Backup-Abgleich angestoßen. Ziehen nach unten (deutlich, ab ca. 110 px) lädt in der App neu.
+
+**Geändert**
+- **Handy-Layout (≤ 860 px):** Modul-Ribbon wird zur Tab-Leiste unten (5 Reiter, Symbol über Kurzname, 58 px, Safe-Area), Header fest oben, Toast über der Tab-Leiste, Fußzeile scrollt mit dem Inhalt. Fenster ≤ 620 px als Bottom-Sheet, Eingaben 16 px.
+- Header einzeilig am Handy mit **⋯**-Bottom-Sheet (RITL-UI 1.9, vorher 1.7).
+
 ## V3.0.38 · 28.11.2026 · DEV
 **Geändert**
 - **Bereichsfarben (S-28):** Die Boxen sind nach Funktion getönt (Rahmen, Kopfzeile, Titel), hell und dunkel. Zuordnung: Zone a (Blau): Übersicht & Verzeichnisse (Speisekarten-Sets, Speisen- & Getränkedatenbank, Menüs & Saison, Gänge & Kategorien) · Zone b (Laubgrün): Arbeiten & Eingabe (Bearbeiten, Einstellen, Designstil, Akzentfarbe & Rahmen, Logos & Siegel) · Zone c (Bernstein): Ausgabe (Vorschau & Export) · Zone d (Violett): Angaben (Kontakt & Öffnungszeiten, Preise & Kennzeichnung, Texte für Außenseiten). Je Ansicht höchstens vier Zonen, kein Rot.
