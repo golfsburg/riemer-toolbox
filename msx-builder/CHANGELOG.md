@@ -4,6 +4,12 @@
 Start: index.html im Browser öffnen (Chrome/Edge/Firefox) oder auf GitHub Pages ablegen.
 Ein neues Projekt startet mit einer leeren Zeichnung (ab V5.9.9 ohne Beispielzeichnung).
 
+## V5.12.1 · 03.12.2026 · DEV
+**Neu**
+- **Home-Bildschirm-App (S-29):** MSX-Builder lässt sich am iPhone über Teilen → „Zum Home-Bildschirm“ als App ablegen (Manifest, Symbole, Statusleiste `black-translucent`, kein Weißblitz). Erststart in der App mit „Daten aus Backup übernehmen“, Ziehen nach unten (deutlich) lädt neu.
+**Geändert**
+- RITL-UI 1.9 (Header am Handy einzeilig).
+
 ## V5.12 · 03.12.2026 · BETA
 Fasst die DEV-Versionen V5.10.4 bis V5.10.6 seit Beta V5.11 (= V5.10.3) zusammen (Details in den Einträgen darunter).
 
