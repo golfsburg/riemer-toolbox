@@ -7,6 +7,22 @@ Neueste Version oben. Ältere Versionen siehe Admin › Tools › Versionen (Tab
 **Neu**
 - **TIMING: Agenda als HTML im Kalendereintrag (I-056):** Die ICS-Datei enthält je Termin zusätzlich `X-ALT-DESC;FMTTYPE=text/html` mit einer Agenda-Tabelle (Uhrzeit von–bis, Thema, Verantwortlich, Raum; Pausen grau; Tages-Überschrift bei mehrtägigen Meetings; ohne Notizen und Beteiligte). Outlook (Desktop) zeigt die Tabelle, Google/Apple und andere zeigen weiter den bisherigen Text (`DESCRIPTION`, unverändert). Kein Schalter. Nur einfache Tabelle mit Inline-Styles (Outlook-tauglich), alle Texte maskiert, Zeilen nach RFC 5545 gefaltet.
 
+## V3.8.8 · 02.12.2026 · DEV
+**Neu**
+- **Mehrtägige Meetings in TIMING.ritl (I-047):** Ein Meeting kann über mehrere, frei wählbare Tage laufen (z. B. Di + Do). Über „+ Tag“ im Bereich Meeting legst du Tage an – je Tag Datum, Beginn und Soll-Ende. Jeder Agendapunkt gehört zu einem Tag; Teilnehmer, Teams und Räume bleiben gemeinsam, die Teilnehmer wie bisher je Agendapunkt.
+- **Reiter je Tag** über der Agenda (mit Punktezahl, Zeitraum und Warnzeichen bei Überschreitung des Soll-Endes). Punkte wechseln den Tag über das Tag-Menü im Punkt oder per Ziehen auf einen Reiter.
+- **Zeitleiste, Konflikte, Statistik je Tag:** Zeitleiste und Konflikt-Hinweise gelten je Tag (Punkte an verschiedenen Tagen konkurrieren nie). Rechts zeigt eine Tage-Übersicht Zeitraum, Dauer und Abweichung zum Soll je Tag samt Gesamtsumme; Zeitanteile und Einsatz je Teilnehmer lassen sich für „Dieser Tag“ oder „Alle Tage“ auswerten.
+- **Live-Modus springt auf heute:** Gibt es einen Tag mit dem heutigen Datum (und Punkten), startet der Live-Modus diesen Tag und wechselt den Reiter; sonst läuft der gewählte Reiter. Beim Öffnen springt die Ansicht ebenfalls auf den heutigen Tag.
+- **Exporte mit Tagesüberschriften:** Text und Agenda (.html) gliedern nach Tagen („Tag 1 · Di 02.12.2026 · 09:00–17:00 Uhr“), die Tabelle (.csv) und der XLSX/PPTX-Export erhalten die Spalten „Tag“/„Datum“, die Kalenderdatei (.ics) enthält **einen Termin je Tag** („… – Tag 2/3“, mit der Tagesagenda in der Beschreibung).
+
+**Geändert**
+- Mit nur einem Tag sieht TIMING.ritl und sein Export unverändert aus (keine Reiter, keine zusätzlichen Spalten).
+- DECK.ritl: Agenda als Inhaltsverzeichnis bei mehreren Tagen mit Untertitel „Titel · Zeitraum · n Tage“ und Wochentag/Datum vor den Uhrzeiten.
+- „Leeren“, „Reihenfolge wie DECK“ und Agenda-Favoriten (speichern/laden) wirken auf den gewählten Tag.
+
+**Kompatibilität**
+- Alte eintägige Meetings, Projektdateien (.pptx.ritl) und Backups laden unverändert und werden zu einem Tag. Datum, Beginn und Soll-Ende des ersten Tags bleiben zusätzlich in den bisherigen Feldern gespeichert.
+
 ## V3.8.7 · 01.12.2026 · DEV
 **Behoben**
 - **Export-Dialog gestylt:** Der Gesamt-Export-Dialog (Header-Knopf „Export“) erschien ohne Stil (Browser-Standardrahmen, kein abgedunkelter Hintergrund). Ursache: PPTX.ritl hatte keine allgemeine `dialog`-Gestaltung, der Baustein ritl-export bringt nur das Innenlayout mit. Jetzt eigene Host-Regeln für `dialog.ritl-rexp` (Rahmen, Rundung, Kopf/Inhalt/Fuß, abgedunkelter `::backdrop`), hell/dunkel, Desktop und Handy. Der Block ritl-export ist unverändert.
