@@ -3,10 +3,6 @@
 Präsentationen aus Abschnitten zusammenstellen (DECK.ritl) und Meetings planen (TIMING.ritl) · #ritl_pptx
 Neueste Version oben. Ältere Versionen siehe Admin › Tools › Versionen (Tabelle `tool_versions`); dieser CHANGELOG beginnt mit V2.9.
 
-## V3.8.9 · 03.12.2026 · DEV
-**Neu**
-- **TIMING: Agenda als HTML im Kalendereintrag (I-056):** Die ICS-Datei enthält je Termin zusätzlich `X-ALT-DESC;FMTTYPE=text/html` mit einer Agenda-Tabelle (Uhrzeit von–bis, Thema, Verantwortlich, Raum; Pausen grau; Tages-Überschrift bei mehrtägigen Meetings; ohne Notizen und Beteiligte). Outlook (Desktop) zeigt die Tabelle, Google/Apple und andere zeigen weiter den bisherigen Text (`DESCRIPTION`, unverändert). Kein Schalter. Nur einfache Tabelle mit Inline-Styles (Outlook-tauglich), alle Texte maskiert, Zeilen nach RFC 5545 gefaltet.
-
 ## V3.8.8 · 02.12.2026 · DEV
 **Neu**
 - **Mehrtägige Meetings in TIMING.ritl (I-047):** Ein Meeting kann über mehrere, frei wählbare Tage laufen (z. B. Di + Do). Über „+ Tag“ im Bereich Meeting legst du Tage an – je Tag Datum, Beginn und Soll-Ende. Jeder Agendapunkt gehört zu einem Tag; Teilnehmer, Teams und Räume bleiben gemeinsam, die Teilnehmer wie bisher je Agendapunkt.
