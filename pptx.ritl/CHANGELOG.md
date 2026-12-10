@@ -3,6 +3,17 @@
 Präsentationen aus Abschnitten zusammenstellen (DECK.ritl) und Meetings planen (TIMING.ritl) · #ritl_pptx
 Neueste Version oben. Ältere Versionen siehe Admin › Tools › Versionen (Tabelle `tool_versions`); dieser CHANGELOG beginnt mit V2.9.
 
+## V3.8.11 · 10.12.2026 · DEV
+**Geändert**
+- **„Öffnen …“ auch im Startbild:** Die Schaltfläche „Öffnen …“ auf dem Startbildschirm (ohne offenes Projekt) nimmt jetzt ebenfalls `.pptx` mit Tool-Daten an – wie Header, Strg+O, Ziehen und Bibliothek.
+- **Reihenfolge beim Öffnen:** Zuerst kommt die Frage nach nicht gespeicherten Änderungen, dann der Dateidialog (wie bei `.pptx.ritl`). Die Frage erscheint nur einmal.
+- Eine gewählte PPTX wird nur einmal gelesen.
+
+**Behoben**
+- **Datenfolien ohne Inhaltsverzeichnis:** Das Folienlayout der Datenfolien hängt nicht mehr am Inhaltsverzeichnis. Fehlt das gewählte Layout, nimmt das Tool ein anderes Layout der Startfolie (keine leeren Verweise, keine Reparatur-Meldung in PowerPoint).
+- **Schutz beim Lesen fremder PPTX:** Eingebettete Daten werden nur bis zu einer Obergrenze entpackt (gzip mit Zähler, Größe der Teile wird vorher geprüft). Zu große Daten werden mit Hinweis übersprungen, statt den Browser einzufrieren.
+- Verweise mit absolutem Pfad in der PPTX werden beim Lesen der Datenfolien richtig aufgelöst.
+
 ## V3.8.10 · 10.12.2026 · DEV
 **Neu**
 - **Tool-Daten in der PPTX (I-062, Pilot):** Die in DECK › 03 Ausgabe (bzw. über den Header-Export „Präsentation“) erzeugte PowerPoint trägt das Projekt mit – dasselbe wie in der `.pptx.ritl` (TIMING: Meeting, Teilnehmer, Teams, Räume, Agenda; DECK: Storyboard, Startfolie, Ausgabe-Optionen), gepackt (gzip) als customXml-Teil mit Tool-ID, Version und Zeitstempel. Ohne Quell-Präsentationen, die Datei wird dadurch nur wenige KB größer.
