@@ -1,7 +1,17 @@
-# CHANGELOG – PPTX.ritl (RIEMER Tools)
+# CHANGELOG – AGENDA.ritl (RIEMER Tools)
 
-Präsentationen aus Abschnitten zusammenstellen (DECK.ritl) und Meetings planen (TIMING.ritl) · #ritl_pptx
+Meetings planen (TIMING.ritl) und Präsentationen aus Abschnitten zusammenstellen (DECK.ritl) · #ritl_agenda
+Bis V3.8.11 hieß das Tool **PPTX.ritl** (Tool-ID `pptx-ritl`).
 Neueste Version oben. Ältere Versionen siehe Admin › Tools › Versionen (Tabelle `tool_versions`); dieser CHANGELOG beginnt mit V2.9.
+
+## V3.8.12 · 10.12.2026 · DEV
+**Geändert**
+- **PPTX.ritl heißt jetzt AGENDA.ritl (I-063):** Ein Tool wie bisher – TIMING.ritl und DECK.ritl, Funktionen unverändert. Neuer Name in Header, Titel, Hilfe, Fußzeile, Exporten und Dateinamen (z. B. `Backup_AGENDA-ritl.json`, `Backup_AGENDA-ritl.zip`), neue Adresse `…/agenda.ritl/`; die alte Adresse `…/pptx.ritl/` leitet weiter (auch mit `#timing`/`#deck`).
+- **Projektdateien heißen jetzt `<Name>.agenda.ritl`.** Ältere `.pptx.ritl` öffnen weiter (Öffnen, Ziehen, „Zuletzt geöffnet“) und werden beim nächsten Speichern als `.agenda.ritl` angelegt. PowerPoint-Dateien mit eingebetteten Tool-Daten aus PPTX.ritl werden weiter erkannt.
+
+**Kompatibilität**
+- Einstellungen, Favoriten, „Zuletzt geöffnet“, Zwischenspeicher und die Auswahl im Export-Dialog werden beim ersten Start übernommen – nichts geht verloren. Das Backup liest weiter `Backup_PPTX-ritl.json` im verknüpften Ordner und Sicherungen von PPTX.ritl.
+- Neue Tool-ID `agenda-ritl` am Lizenzserver; Lizenzen, zentrale Backups und Favoriten von `pptx-ritl` werden übernommen.
 
 ## V3.8.11 · 10.12.2026 · DEV
 **Geändert**
