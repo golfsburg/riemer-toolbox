@@ -3,6 +3,31 @@
 Präsentationen aus Abschnitten zusammenstellen (DECK.ritl) und Meetings planen (TIMING.ritl) · #ritl_pptx
 Neueste Version oben. Ältere Versionen siehe Admin › Tools › Versionen (Tabelle `tool_versions`); dieser CHANGELOG beginnt mit V2.9.
 
+## V3.8.11 · 10.12.2026 · DEV
+**Geändert**
+- **„Öffnen …“ auch im Startbild:** Die Schaltfläche „Öffnen …“ auf dem Startbildschirm (ohne offenes Projekt) nimmt jetzt ebenfalls `.pptx` mit Tool-Daten an – wie Header, Strg+O, Ziehen und Bibliothek.
+- **Reihenfolge beim Öffnen:** Zuerst kommt die Frage nach nicht gespeicherten Änderungen, dann der Dateidialog (wie bei `.pptx.ritl`). Die Frage erscheint nur einmal.
+- Eine gewählte PPTX wird nur einmal gelesen.
+
+**Behoben**
+- **Datenfolien ohne Inhaltsverzeichnis:** Das Folienlayout der Datenfolien hängt nicht mehr am Inhaltsverzeichnis. Fehlt das gewählte Layout, nimmt das Tool ein anderes Layout der Startfolie (keine leeren Verweise, keine Reparatur-Meldung in PowerPoint).
+- **Schutz beim Lesen fremder PPTX:** Eingebettete Daten werden nur bis zu einer Obergrenze entpackt (gzip mit Zähler, Größe der Teile wird vorher geprüft). Zu große Daten werden mit Hinweis übersprungen, statt den Browser einzufrieren.
+- Verweise mit absolutem Pfad in der PPTX werden beim Lesen der Datenfolien richtig aufgelöst.
+
+## V3.8.10 · 10.12.2026 · DEV
+**Neu**
+- **Tool-Daten in der PPTX (I-062, Pilot):** Die in DECK › 03 Ausgabe (bzw. über den Header-Export „Präsentation“) erzeugte PowerPoint trägt das Projekt mit – dasselbe wie in der `.pptx.ritl` (TIMING: Meeting, Teilnehmer, Teams, Räume, Agenda; DECK: Storyboard, Startfolie, Ausgabe-Optionen), gepackt (gzip) als customXml-Teil mit Tool-ID, Version und Zeitstempel. Ohne Quell-Präsentationen, die Datei wird dadurch nur wenige KB größer.
+- **Datenfolien Teilnehmer/Räume:** Direkt nach der Deckfolie folgen Folien „Teilnehmer“ (Name, Team, Rolle / Firma, E-Mail) und „Räume“ (Raum, Kapazität, E-Mail) als echte PowerPoint-Tabellen, bei vielen Zeilen über mehrere Folien verteilt (eigener PowerPoint-Abschnitt „Teilnehmer & Räume“). Reihenfolge: Deckfolie → Datenfolien → Inhaltsverzeichnis/Agenda → Abschnitte.
+- **PPTX wieder im Tool öffnen:** „Öffnen …“ (Header, Strg+O) nimmt neben `.pptx.ritl` auch `.pptx` an; ebenso Ziehen auf das Tool und DECK › 01 Bibliothek. Enthält die PPTX Tool-Daten, kommt die Rückfrage „Projekt aus dieser PPTX übernehmen?“ mit Überblick und Liste der Änderungen. „Projekt übernehmen“ lädt das Projekt (die PPTX selbst steht als Quelle in der Bibliothek, fehlende Quell-Präsentationen erscheinen wie gewohnt zum Nachladen), „Nur Folien einlesen“ = bisheriges Verhalten. Eine PPTX ohne Tool-Daten wird wie bisher als Folien geladen.
+- **Datenfolien sind die Datenbasis:** In PowerPoint geänderte, ergänzte oder gelöschte Zeilen übernimmt das Tool beim Öffnen. Fehlt eine Datenfolie, wurden Spalten umbenannt oder Zellen verbunden, gibt es einen Hinweis und es gelten die eingebetteten Daten.
+- **Schalter in DECK › 03 Ausgabe** (werden mit dem Projekt gespeichert): „Tool-Daten einbetten“ (an), „Datenfolien Teilnehmer/Räume“ (an), „Quell-Präsentationen mitnehmen“ (aus) – mit Hinweis, dass personenbezogene Daten mit der Datei weitergegeben werden.
+
+**Geändert**
+- Die erzeugte PPTX enthält keine Ordner-Einträge mehr im ZIP (können das Öffnen über SharePoint/PowerPoint Web stören).
+
+**Kompatibilität**
+- „Speichern“ bleibt `.pptx.ritl`. Ältere Projekte bekommen die neuen Schalter mit den Standardwerten. Bitte in PowerPoint (Desktop und Web/SharePoint) prüfen: Datei öffnet ohne Reparatur, nach Bearbeiten und Speichern bleiben die Tool-Daten erhalten.
+
 ## V3.8.9 · 03.12.2026 · DEV
 **Neu**
 - **TIMING: Agenda als HTML im Kalendereintrag (I-056):** Die ICS-Datei enthält je Termin zusätzlich `X-ALT-DESC;FMTTYPE=text/html` mit einer Agenda-Tabelle (Uhrzeit von–bis, Thema, Verantwortlich, Raum; Pausen grau; Tages-Überschrift bei mehrtägigen Meetings; ohne Notizen und Beteiligte). Outlook (Desktop) zeigt die Tabelle, Google/Apple und andere zeigen weiter den bisherigen Text (`DESCRIPTION`, unverändert). Kein Schalter. Nur einfache Tabelle mit Inline-Styles (Outlook-tauglich), alle Texte maskiert, Zeilen nach RFC 5545 gefaltet.
