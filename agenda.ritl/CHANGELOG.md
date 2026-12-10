@@ -8,9 +8,9 @@ Neueste Version oben. Ältere Versionen siehe Admin › Tools › Versionen (Tab
 **Behoben**
 - **PPTX mit Tool-Daten öffnen – Größengrenze wirkt jetzt wirklich:** Eingebettete Daten und Datenfolien werden beim Entpacken mitgezählt und bei Überschreiten der Grenze sofort abgebrochen (Meldung „eingebettete Daten zu groß“). Bisher galt nur die Größenangabe im ZIP, und die lässt sich fälschen.
 - **Beschädigte PPTX:** Ein unlesbarer Teil (z. B. eine beschädigte Folie) bricht das Öffnen nicht mehr ab. Er wird übersprungen, das eingebettete Projekt lässt sich trotzdem übernehmen.
-- **Lizenz:** Der gemerkte Lizenzschlüssel von PPTX.ritl gilt jetzt auch für AGENDA.ritl. Er wird einmal übernommen, ein vorhandener Schlüssel bleibt.
 
 **Geändert**
+- **Lizenz nach der Umbenennung:** Wer sich über myTOOLBOX angemeldet hat, merkt nichts. Wer sich direkt in PPTX.ritl angemeldet hatte, gibt den Lizenzschlüssel in AGENDA.ritl einmal neu ein.
 - Komplett-Paket: Der Hinweis im LIESMICH nennt AGENDA.ritl.
 - Intern: Der Modul-Link (#timing/#deck) beobachtet nur noch den Reiterbereich statt der ganzen Seite.
 
