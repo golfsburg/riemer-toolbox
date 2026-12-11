@@ -3,6 +3,12 @@
 Präsentationen aus Abschnitten zusammenstellen (DECK.ritl) und Meetings planen (TIMING.ritl) · #ritl_pptx
 Neueste Version oben. Ältere Versionen siehe Admin › Tools › Versionen (Tabelle `tool_versions`); dieser CHANGELOG beginnt mit V2.9.
 
+## V3.8.14 · 11.12.2026 · DEV
+**Geändert**
+- **RITL-UI 1.9 (A-161, Regel S-29):** Header am Handy einzeilig (≤ 620 px, „⋯“-Bottom-Sheet für alle weiteren Aktionen, Tippziele ≥ 44 px); in der Home-Bildschirm-App Zurück-Chip beim Modulwechsel (TIMING ⇄ DECK), Statusleiste `black-translucent` mit dunklem Streifen und klebender Reiterleiste unter der Uhrzeit.
+- **Ziehen-zum-Aktualisieren** in der Home-Bildschirm-App (deutliches Ziehen ab ca. 110 px, nur in der App; im Browser-Tab bleibt das Verhalten des Browsers).
+- Kopf-Angaben für die App: `apple-mobile-web-app-*`, `theme-color`, `color-scheme`.
+
 ## V3.8.9 · 03.12.2026 · DEV
 **Neu**
 - **TIMING: Agenda als HTML im Kalendereintrag (I-056):** Die ICS-Datei enthält je Termin zusätzlich `X-ALT-DESC;FMTTYPE=text/html` mit einer Agenda-Tabelle (Uhrzeit von–bis, Thema, Verantwortlich, Raum; Pausen grau; Tages-Überschrift bei mehrtägigen Meetings; ohne Notizen und Beteiligte). Outlook (Desktop) zeigt die Tabelle, Google/Apple und andere zeigen weiter den bisherigen Text (`DESCRIPTION`, unverändert). Kein Schalter. Nur einfache Tabelle mit Inline-Styles (Outlook-tauglich), alle Texte maskiert, Zeilen nach RFC 5545 gefaltet.
