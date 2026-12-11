@@ -4,6 +4,16 @@ Meetings planen (TIMING.ritl) und Präsentationen aus Abschnitten zusammenstelle
 Bis V3.8.11 hieß das Tool **PPTX.ritl** (Tool-ID `pptx-ritl`).
 Neueste Version oben. Ältere Versionen siehe Admin › Tools › Versionen (Tabelle `tool_versions`); dieser CHANGELOG beginnt mit V2.9.
 
+## V3.8.13 · 10.12.2026 · DEV
+**Behoben**
+- **PPTX mit Tool-Daten öffnen – Größengrenze wirkt jetzt wirklich:** Eingebettete Daten und Datenfolien werden beim Entpacken mitgezählt und bei Überschreiten der Grenze sofort abgebrochen (Meldung „eingebettete Daten zu groß“). Bisher galt nur die Größenangabe im ZIP, und die lässt sich fälschen.
+- **Beschädigte PPTX:** Ein unlesbarer Teil (z. B. eine beschädigte Folie) bricht das Öffnen nicht mehr ab. Er wird übersprungen, das eingebettete Projekt lässt sich trotzdem übernehmen.
+
+**Geändert**
+- **Lizenz nach der Umbenennung:** Wer sich über myTOOLBOX angemeldet hat, merkt nichts. Wer sich direkt in PPTX.ritl angemeldet hatte, gibt den Lizenzschlüssel in AGENDA.ritl einmal neu ein.
+- Komplett-Paket: Der Hinweis im LIESMICH nennt AGENDA.ritl.
+- Intern: Der Modul-Link (#timing/#deck) beobachtet nur noch den Reiterbereich statt der ganzen Seite.
+
 ## V3.8.12 · 10.12.2026 · DEV
 **Geändert**
 - **PPTX.ritl heißt jetzt AGENDA.ritl (I-063):** Ein Tool wie bisher – TIMING.ritl und DECK.ritl, Funktionen unverändert. Neuer Name in Header, Titel, Hilfe, Fußzeile, Exporten und Dateinamen (z. B. `Backup_AGENDA-ritl.json`, `Backup_AGENDA-ritl.zip`), neue Adresse `…/agenda.ritl/`; die alte Adresse `…/pptx.ritl/` leitet weiter (auch mit `#timing`/`#deck`).
