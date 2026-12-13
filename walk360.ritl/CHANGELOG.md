@@ -3,6 +3,22 @@
 360°-Rundgang aus Insta360-Fotos mit Pfeil-Navigation · #ritl_walk360
 Neueste Version oben.
 
+## V0.2.0 · 13.12.2026 · DEV
+**Neu**
+- **PLAN.ritl – neutraler Grundriss aus GPS (Schritt ②):** Die Standpunkte stehen nach GPS auf einem neutralen Raster in Metern mit Maßstab und Nordpfeil. Punkte lassen sich verschieben (Lage von Hand), der Blickkegel je Foto lässt sich am Griff drehen (= Nord dieses Fotos), mit „↔ Übergang ziehen“ entsteht von Punkt zu Punkt ein Pfeil mit Gegenpfeil – die Richtung im Bild kommt aus Plan-Lage und Nord. Linie antippen = Übergang löschen. Zoom per Mausrad, zwei Finger oder +/−, „Einpassen“, „🔒 Fixieren“.
+- **Fotos ohne GPS:** stehen in Aufnahmezeit in der Liste „Ohne Lage“ am Rand; antippen und in den Plan tippen setzt den Standpunkt dort.
+- **Mini-Plan im Rundgang:** unten links mit Standort und Blickkegel, der beim Umsehen mitdreht; Punkt antippen = dorthin springen.
+- **Fotos in der Projektdatei:** Die `.walk360.ritl` enthält je Foto eine verkleinerte Fassung – wählbar 4096 px (Standard, ca. 2 MB je Foto) oder 8192 px (ca. 6 MB). Ein Rundgang lässt sich so allein öffnen und weitergeben. Die Originale bleiben im Bildordner und lassen sich jederzeit neu verbinden (volle Auflösung).
+- **Große Projekte:** Hinweis „Großes Projekt“ ab 200 MB; der Zwischenspeicher im Browser läuft ab 300 MB nur noch alle 5 Minuten.
+
+**Geändert**
+- Automatische Pfeile und „Verbindungen vorschlagen“ nutzen die Plan-Lage (von Hand gesetzt, sonst GPS); verschobene Punkte und gedrehte Blickkegel richten automatische und im Plan gezogene Pfeile neu aus. Von Hand im Bild gesetzte Pfeile bleiben.
+- FOTOS.ritl zeigt, wie viele Originale verbunden sind und wie groß die Fotos in der Projektdatei sind.
+- Projektdatei Format 2 (Fotos, Plan-Lage, Fotogröße); Dateien aus V0.1.x lassen sich weiter öffnen. Fotos aus der Datei werden beim Öffnen geprüft (nur lesbare JPEGs, die zu einem Standpunkt gehören).
+
+**Behoben**
+- **Handy: Namensfeld unter der Tastatur:** Beim Eingeben des Dateinamens („Speichern unter …“) und in anderen Fenstern am Handy deckte die Bildschirmtastatur das Eingabefeld ab. Das Fenster rückt jetzt über die Tastatur.
+
 ## V0.1.1 · 13.12.2026 · DEV
 **Geändert**
 - **Viewer eingebettet:** Pannellum 2.5.6 ist jetzt im Tool enthalten (MIT-Lizenztext im Code) statt von jsDelivr geladen – kein fremder Code aus dem Netz mehr, der 360°-Viewer läuft auch ohne Internet.
