@@ -1,6 +1,6 @@
 <!--ritl-ui:start-->
 <style id="ritl-ui-css">
-/* RITL-UI 1.9 – zentraler Header der RIEMER Tools. Wird vom Lizenzserver beim Ausliefern durch die aktuelle Version ersetzt.
+/* RITL-UI 1.10 – zentraler Header der RIEMER Tools. Wird vom Lizenzserver beim Ausliefern durch die aktuelle Version ersetzt.
    Maße nach PPTX.ritl (Standard): Header 64 px, App-Bild 38 px, Titel 22 px, Eyebrow 10,5 px, Chips 34 px.
    Rechts immer kompakt: Tool-Knöpfe als eckige Chips nur mit Symbol, System-Knöpfe als runde Chips. Nur Tokens der Farbkarte –
    Ausnahme: Schriftzug „RIEMER Tools“ und Toolbox-Logo bleiben auch bei Lizenz-Farben im RIEMER-Blau (Marke).
@@ -11,7 +11,9 @@
    Ab 1.8 Home-Bildschirm-App (S-29): html[data-ritl-app] im Standalone-Modus, dunkler Streifen unter der Statusleiste
    (black-translucent), Zurück-Chip, Offline-Pille, Installationshinweis (iOS-Safari, einmal je Gerät), Erststart in der App.
    Ab 1.9 Handy einzeilig (≤ 620 px, S-29): eine Zeile 56 px, rechts Apps-Kachel · angeheftete Tool-Knöpfe (data-ritl-pin) · „⋯“;
-   „⋯“ öffnet ein Bottom-Sheet mit allen übrigen Tool-Knöpfen und den System-Knöpfen. Tippziele 44 px. Desktop unverändert. */
+   „⋯“ öffnet ein Bottom-Sheet mit allen übrigen Tool-Knöpfen und den System-Knöpfen. Tippziele 44 px. Desktop unverändert.
+   Ab 1.10 Tastatur (S-33): Bildschirmtastatur (visualViewport) → --ritl-kb/--ritl-vvh, html[data-ritl-kb]; Bottom-Sheets (dialog:modal ≤ 620 px,
+   „⋯“, [data-ritl-sheet]) rücken über die Tastatur, das Feld mit Fokus im Dialog wird sichtbar gescrollt. */
 header[data-ritl-header]{position:relative;z-index:40;background:var(--surface);border-bottom:1px solid var(--line);font-family:var(--sans,"Inter",system-ui,sans-serif)}
 header[data-ritl-header]:not(.ritl-h)>*{visibility:hidden}
 .ritl-in{max-width:var(--page-max,2048px);margin:0 auto;height:64px;padding:0 22px;display:flex;align-items:center;gap:20px;box-sizing:border-box}
@@ -145,10 +147,18 @@ html[data-ritl-app] .ritl-back:not([hidden]){display:inline-grid}
 #ritl-more-sh .it .tx small{display:block;margin-top:1px;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #ritl-more-sh .it .nb{flex:none;font:600 12px/1 var(--mono,"JetBrains Mono",ui-monospace,monospace);color:var(--muted)}
 #ritl-more-sh :is(button,a):focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+/* ── Tastatur (ab 1.10, Regel S-33): JS setzt --ritl-kb (verdeckte Höhe durch die Bildschirmtastatur) und --ritl-vvh (sichtbare Höhe)
+   und html[data-ritl-kb], solange die Tastatur offen ist. Bottom-Sheets (dialog:modal ≤ 620 px, R-17) und „⋯“ rücken darüber. ── */
+@media(max-width:620px){
+ html[data-ritl-kb] dialog:modal{margin-bottom:var(--ritl-kb,0px)!important;max-height:calc(var(--ritl-vvh,100dvh) - 12px)!important}
+ html[data-ritl-kb] #ritl-more-sh{bottom:var(--ritl-kb,0px)}
+ html[data-ritl-kb] #ritl-more-sh>div{max-height:calc(var(--ritl-vvh,100dvh) - 12px)}
+ html[data-ritl-kb] [data-ritl-sheet]{bottom:var(--ritl-kb,0px)!important;max-height:calc(var(--ritl-vvh,100dvh) - 12px)!important}
+}
 @media print{header[data-ritl-header]{position:static}.ritl-act{display:none}#ritl-hs,#ritl-start,#ritl-more-sh,html[data-ritl-app]::before{display:none!important}}
 </style>
 <script id="ritl-ui-js">
-/* RITL-UI 1.9 – baut den Header aus <header data-ritl-header …> auf. Attribute:
+/* RITL-UI 1.10 – baut den Header aus <header data-ritl-header …> auf. Attribute:
    data-name="MUSTER" (Pflicht) · data-eyebrow="…" · data-tool="muster-ritl" · data-ver="V2.8" · data-date="16.11.2026"
    data-help="none" (ohne Anleitung) · data-lang="none" (ohne DE/EN) · data-login="URL" (Anmelden-Ziel)
    Kinder: [data-ritl-icon] (App-Bild, SVG) · [data-ritl-center] (optional, Mitte) · [data-ritl-actions] (Tool-Knöpfe: Symbol + Text in <span class="lbl"> – der Text erscheint als Tooltip)
@@ -189,10 +199,15 @@ html[data-ritl-app] .ritl-back:not([hidden]){display:inline-grid}
      (alle sichtbaren, nicht angehefteten Tool-Knöpfe mit Symbol und Text; ausgeblendete/hidden Knöpfe fehlen, disabled bleibt disabled)
      und „System“ (Anleitung, Sprache, Hell/Dunkel, Anmelden/Abmelden, Kontakt). Ein Eintrag löst synchron den Original-Knopf aus
      (Nutzer-Geste bleibt erhalten – Datei-Dialog, Teilen). Schließen: ×, Tipp daneben, Esc, Breite > 620 px. API: RITLUI.mehr(true|false).
-     Ereignis ritl:mehr {offen}. Desktop und Tablet (> 620 px) unverändert. */
+     Ereignis ritl:mehr {offen}. Desktop und Tablet (> 620 px) unverändert.
+   Tastatur (ab 1.10, Regel S-33): Öffnet sich die Bildschirmtastatur (iPhone/iPad/Android, visualViewport), setzt RITL-UI
+     --ritl-kb (vom Layout verdeckte Höhe in px), --ritl-vvh (sichtbare Höhe) und html[data-ritl-kb]. Bis 620 px rücken Bottom-Sheets
+     (dialog:modal, R-17), das „⋯“-Sheet und eigene Sheets mit data-ritl-sheet (position:fixed; bottom:0) über die Tastatur; das Feld mit
+     dem Fokus in einem Dialog/Overlay wird in die Mitte gescrollt. Kein Code im Tool nötig. API: RITLUI.tastatur() → Höhe in px (0 = zu).
+     Ereignis ritl:tastatur {hoehe}. Android mit „resize“-Verhalten (Layout schrumpft mit) liefert 0 – dort passt es von selbst. */
 (function () {
   "use strict";
-  var VERSION = "1.9";
+  var VERSION = "1.10";
   var h = document.querySelector("header[data-ritl-header]");
   if (!h || h.classList.contains("ritl-h")) return;
   var d = h.dataset, R = window.RITL || {}, root = document.documentElement;
@@ -491,6 +506,33 @@ html[data-ritl-app] .ritl-back:not([hidden]){display:inline-grid}
     };
   })();
 
+  // ── Tastatur (ab 1.10, S-33): Eingabefelder in Dialogen/Bottom-Sheets bleiben über der Bildschirmtastatur ──
+  var KB = (function () {
+    var vv = window.visualViewport, hoehe = 0, t = 0;
+    function feld(a) { return !!(a && a.matches && a.matches("input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]):not([type=range]):not([type=color]):not([type=file]),textarea,select,[contenteditable]:not([contenteditable=false])") &&
+      a.closest && a.closest("dialog[open],[data-ritl-overlay],[data-ritl-sheet]")); }
+    function zeigen(a) { clearTimeout(t); t = setTimeout(function () { if (document.activeElement !== a) return;
+      try { a.scrollIntoView({ block: "center", inline: "nearest" }); } catch (e) { try { a.scrollIntoView(false); } catch (x) {} } }, 60); }
+    function setzen() {
+      if (!vv) return;
+      var kb = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)); if (kb <= 60) kb = 0; // Adress-/Werkzeugleisten zählen nicht
+      root.style.setProperty("--ritl-vvh", Math.round(vv.height) + "px");
+      if (kb !== hoehe) {
+        hoehe = kb; root.style.setProperty("--ritl-kb", kb + "px");
+        if (kb) root.setAttribute("data-ritl-kb", ""); else root.removeAttribute("data-ritl-kb");
+        document.dispatchEvent(new CustomEvent("ritl:tastatur", { detail: { hoehe: kb } }));
+      }
+      var a = document.activeElement; if (kb && feld(a)) zeigen(a);
+    }
+    if (vv) {
+      vv.addEventListener("resize", setzen); vv.addEventListener("scroll", setzen);
+      document.addEventListener("focusin", function (e) { if (feld(e.target)) { setTimeout(setzen, 320); if (hoehe) zeigen(e.target); } });
+      document.addEventListener("focusout", function () { setTimeout(setzen, 320); });
+      setzen();
+    }
+    return function () { return hoehe; };
+  })();
+
   // ── Home-Bildschirm-App (ab 1.8, S-29) ──
   // Zurück: Handler-Stapel des Tools, sonst Verlaufsschritte (pushState) des Tools
   var ZH = [], tiefe = 0;
@@ -628,7 +670,7 @@ html[data-ritl-app] .ritl-back:not([hidden]){display:inline-grid}
   more.addEventListener("click", function () { sh ? zuMehr(true) : mehr(true); });
   if (MQ) { var mqf = function () { if (!MQ.matches) zuMehr(false); }; MQ.addEventListener ? MQ.addEventListener("change", mqf) : MQ.addListener && MQ.addListener(mqf); }
   window.RITLUI = { version: VERSION, mounted: true, lang: langUi, theme: setTheme, offline: OFF, expiresInDays: left, dokument: dokument, overlay: OV,
-    app: APP, zurueck: zurueck, homescreen: homescreen, erststart: erststart, mehr: mehr, pins: pins };
+    app: APP, zurueck: zurueck, homescreen: homescreen, erststart: erststart, mehr: mehr, pins: pins, tastatur: KB };
   if (window.RITL_DOC && window.RITL_DOC.version) dokument(window.RITL_DOC);
 })();
 </script>

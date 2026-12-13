@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TEST.ritl – RITL-UI 1.10 Tastatur</title>
+<style>
+/* Testseite für das Tastatur-Muster (RITL-UI 1.10, Regel S-33): Eingabefelder in Dialogen und Bottom-Sheets bleiben über der Bildschirmtastatur.
+   Am echten Handy einfach öffnen und ins Feld tippen. Am Computer: ?sim=iphone blendet beim Fokus eine simulierte Tastatur (iOS-Verhalten) ein. */
+:root{--bg:#F4F6F9;--surface:#fff;--surface-muted:#EEF1F5;--ink:#141A22;--ink2:#3A4452;--muted:#6B7684;--line:#E2E6EC;--line2:#CDD3DC;--brand:#1F5FC2;--accent-text:#1F5FC2;--good:#1E8A4C;--warn:#C2410C;--on-brand:#fff;
+ --sans:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+[data-theme="dark"]{--bg:#0F141C;--surface:#161D27;--surface-muted:#1C2531;--ink:#E8ECF2;--ink2:#C3CAD4;--muted:#8F9AA8;--line:#253041;--line2:#334155;--brand:#6EA2FF;--accent-text:#6EA2FF}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 14px/1.5 var(--sans)}
+main{max-width:760px;margin:0 auto;padding:16px}
+main p{margin:0 0 12px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.knoepfe{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.btn{min-height:44px;padding:0 14px;border:1px solid var(--line2);border-radius:10px;background:var(--surface);color:var(--ink);font:600 14px var(--sans);cursor:pointer}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+label{display:block;margin:12px 0 4px;font-weight:600;font-size:13px;color:var(--ink2)}
+input,textarea{width:100%;box-sizing:border-box;min-height:44px;padding:8px 12px;border:1px solid var(--line2);border-radius:10px;background:var(--surface);color:var(--ink);font:400 16px var(--sans)}
+dialog{width:min(520px,92vw);padding:0;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink)}
+dialog::backdrop{background:rgba(15,20,28,.45)}
+dialog:modal{display:flex;flex-direction:column}
+.dh{padding:14px 20px;font-weight:800;border-bottom:1px solid var(--line)}
+.db{padding:4px 20px 16px;overflow:auto;flex:1 1 auto;min-height:0}
+.df{padding:12px 20px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end}
+/* R-17 wie in MUSTER.ritl: ≤ 620 px werden Fenster zum Bottom-Sheet am unteren Rand */
+@media(max-width:620px){
+ dialog:modal{width:100vw!important;max-width:100vw!important;margin:auto 0 0!important;border-radius:18px 18px 0 0!important;max-height:calc(100dvh - 20px - var(--sat))!important;border-bottom:0}
+ dialog:modal .df{padding-bottom:calc(12px + var(--sab))}
+}
+/* eigenes Bottom-Sheet ohne <dialog> (fest unten) – mit data-ritl-sheet rückt es über die Tastatur */
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:50;max-height:80dvh;overflow:auto;box-sizing:border-box;padding:12px 20px calc(16px + var(--sab));background:var(--surface);border-radius:18px 18px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+.sheet[hidden]{display:none}
+/* simulierte Tastatur (nur ?sim=…) */
+#sim-kb{position:fixed;left:0;right:0;bottom:0;z-index:2147483600;display:grid;place-items:center;background:repeating-linear-gradient(0deg,#8C939E 0 46px,#A3AAB4 46px 50px);color:#fff;font:600 14px var(--mono);pointer-events:none;opacity:.92}
+#sim-kb[hidden]{display:none}
+#stand{position:fixed;right:12px;top:72px;z-index:70;padding:6px 10px;border-radius:8px;background:var(--ink);color:var(--bg);font:500 12px var(--mono)}
+</style>
+</head>
+<body>
+<header data-ritl-header data-name="TEST" data-eyebrow="RITL-UI 1.10 · Testseite Tastatur" data-tool="test-ritl" data-ver="V1.0.0" data-date="13.12.2026" data-lang="none" data-help="none">
+ <svg data-ritl-icon viewBox="0 0 38 38"><rect width="38" height="38" rx="9" fill="#1F5FC2"/></svg>
+ <div data-ritl-actions><button type="button" class="hbtn" id="h-unter" data-ritl-pin title="Speichern unter …"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg><span class="lbl">Speichern unter …</span></button></div>
+</header>
+<main>
+ <div class="knoepfe">
+  <button class="btn pri" type="button" id="b-unter">Speichern unter … (Dialog)</button>
+  <button class="btn" type="button" id="b-lang">Dialog mit vielen Feldern</button>
+  <button class="btn" type="button" id="b-sheet">Eigenes Bottom-Sheet</button>
+ </div>
+ <p><b>So testen:</b> Am Handy einen Knopf tippen und ins Eingabefeld tippen – das Fenster rückt über die Tastatur, das Feld bleibt sichtbar.
+  Am Computer mit <code>?sim=iphone</code> (Tastatur 336 px, iOS-Verhalten: nur der sichtbare Bereich schrumpft) aufrufen und die Fensterbreite unter 620 px ziehen.</p>
+ <div id="inhalt"></div>
+</main>
+<dialog id="dlg-unter" aria-labelledby="dlg-unter-h"><div class="dh" id="dlg-unter-h">Speichern unter …</div>
+ <div class="db"><p style="margin:12px 0 0;padding:0;border:0;background:none;color:var(--muted)">Das Projekt wird als Datei <code>.ritl</code> gespeichert.</p>
+  <label for="f-name">Dateiname</label><input id="f-name" value="Projekt Musterhaus" autocomplete="off"></div>
+ <div class="df"><button class="btn" type="button" data-zu>Abbrechen</button><button class="btn pri" type="button" data-zu>Speichern</button></div></dialog>
+<dialog id="dlg-lang" aria-labelledby="dlg-lang-h"><div class="dh" id="dlg-lang-h">Projektdaten</div><div class="db" id="lang-db"></div>
+ <div class="df"><button class="btn" type="button" data-zu>Schließen</button></div></dialog>
+<div class="sheet" id="sheet" data-ritl-overlay data-ritl-sheet hidden><b>Eigenes Bottom-Sheet</b> (<code>data-ritl-sheet</code>)
+ <label for="f-notiz">Notiz</label><textarea id="f-notiz" rows="3">Notiz zum Raum</textarea>
+ <p style="margin:12px 0 0;padding:0;border:0;background:none"><button class="btn" type="button" id="sheet-zu">Fertig</button></p></div>
+<div id="sim-kb" hidden>simulierte Tastatur</div>
+<div id="stand" class="notr">Tastatur 0 px</div>
+<script>
+const $=id=>document.getElementById(id);
+$('inhalt').innerHTML=Array.from({length:24},(_,i)=>`<p>Absatz ${i+1} – Inhalt der Seite.</p>`).join('');
+$('lang-db').innerHTML=['Projekt','Bauherr','Straße','PLZ','Ort','Planer','Telefon','E-Mail','Bemerkung'].map((n,i)=>`<label for="lf${i}">${n}</label><input id="lf${i}" value="">`).join('');
+$('b-unter').onclick=$('h-unter').onclick=()=>$('dlg-unter').showModal();$('b-lang').onclick=()=>$('dlg-lang').showModal();
+document.querySelectorAll('dialog [data-zu]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+$('b-sheet').onclick=()=>{$('sheet').hidden=false};$('sheet-zu').onclick=()=>{$('sheet').hidden=true};
+// ── Simulation (nur ?sim=iphone): ersetzt window.visualViewport, bevor RITL-UI startet ──
+const SIM=new URLSearchParams(location.search).get('sim');window.SIM_KB=0;
+if(SIM==='iphone'){
+ // iOS: Layout-Viewport (innerHeight) bleibt, nur der sichtbare Bereich (visualViewport) schrumpft → feste Elemente lägen unter der Tastatur
+ const et=new EventTarget(),vv={get width(){return innerWidth},get height(){return innerHeight-window.SIM_KB},offsetTop:0,offsetLeft:0,pageTop:0,scale:1,
+  addEventListener:et.addEventListener.bind(et),removeEventListener:et.removeEventListener.bind(et),dispatchEvent:et.dispatchEvent.bind(et)};
+ Object.defineProperty(window,'visualViewport',{value:vv,configurable:true});
+ const feld=a=>a&&a.matches&&a.matches('input,textarea');
+ window.simTastatur=h=>{window.SIM_KB=h;$('sim-kb').hidden=!h;$('sim-kb').style.height=h+'px';vv.dispatchEvent(new Event('resize'))};
+ document.addEventListener('focusin',e=>{if(feld(e.target))simTastatur(336)});
+ document.addEventListener('focusout',()=>setTimeout(()=>{if(!feld(document.activeElement))simTastatur(0)},50));
+}
+setInterval(()=>{$('stand').textContent=`Tastatur ${window.RITLUI&&RITLUI.tastatur?RITLUI.tastatur():'–'} px · RITL-UI ${window.RITLUI?RITLUI.version:'–'}${SIM?' · sim '+SIM:''}`},200);
+// RITL-UI direkt aus dem Repo einbauen (Tools bekommen den Block fest eingebaut bzw. vom Lizenzserver)
+(async()=>{const t=await (await fetch('ritl-ui.html',{cache:'no-store'})).text();const tpl=document.createElement('template');tpl.innerHTML=t;
+ for(const n of [...tpl.content.childNodes]){if(n.nodeName==='SCRIPT'){const s=document.createElement('script');s.textContent=n.textContent;document.body.appendChild(s)}else if(n.nodeName==='STYLE')document.head.appendChild(n)}
+ window.TEST_BEREIT=true})();
+</script>
+</body>
+</html>
