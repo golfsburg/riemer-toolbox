@@ -3,6 +3,12 @@
 Vorlage und Spielwiese für den Skill `/riemer-webapp-design` · #ritl_muster
 Neueste Version oben. Versionen ≤ V2.2 nachträglich aus den veröffentlichten Ständen (Tabelle `tool_versions`) rekonstruiert.
 
+## V3.10.15 · 13.12.2026 · DEV
+**Geändert**
+- **Eingabefeld bleibt über der Tastatur (A-174, RITL-UI 1.10):** Tippt man am Handy in ein Feld in einem Fenster (z. B. Dateiname bei „Speichern unter …“, Projektdaten, Backup), rückt das Fenster über die Bildschirmtastatur und das Feld bleibt sichtbar. MUSTER bringt dafür keinen eigenen Code mit – das macht RITL-UI 1.10 zentral (Regel S-33).
+**Geprüft**
+- `check.mjs` S-33: alle Dialoge mit Eingabefeld am iPhone mit simulierter Tastatur – Feld liegt über der Tastatur.
+
 ## V3.10.14 · 03.12.2026 · DEV
 **Geändert**
 - **Header am Handy in einer Zeile (A-119, RITL-UI 1.9):** Bis 620 px zeigt der Header links Zurück, App-Bild, Name und Badges, rechts Apps-Kachel, „Speichern“ (nur im Modul DOC) und „⋯“. Alle übrigen Knöpfe (Favoriten, Export, Backup, Neu beginnen, Neu, Öffnen, Speichern unter, Anleitung, Sprache, Hell/Dunkel, Abmelden) stehen im Bottom-Sheet hinter „⋯“. Mehr Platz für den Inhalt.
