@@ -9,6 +9,7 @@ Neueste Version oben.
 - **Bildschirmtastatur am Handy:** Tippt man in ein Feld in einem Fenster oder Bottom-Sheet (z. B. Dateiname bei „Speichern unter …“), rückt das Blatt über die Tastatur, und das Feld wird sichtbar in die Mitte gescrollt. Bisher lag es auf iPhone (und Android im Overlay-Modus) unter der Tastatur.
 - Gilt bis 620 px Breite für alle Fenster als Bottom-Sheet (`dialog:modal`, R-17), das „⋯“-Sheet und eigene feste Sheets mit `data-ritl-sheet`. Tools brauchen **keinen eigenen Code** – das Muster aus WALK360 V0.2.0 ist jetzt zentral.
 - RITL-UI setzt `--ritl-kb` (von der Tastatur verdeckte Höhe), `--ritl-vvh` (sichtbare Höhe) und `html[data-ritl-kb]`, solange die Tastatur offen ist. API `RITLUI.tastatur()` → Höhe in px; Ereignis `ritl:tastatur {hoehe}`.
+- Pinch-Zoom ist keine Tastatur: Ist die Seite hineingezoomt (`visualViewport.scale` > 1,05), hebt RITL-UI nichts an. Gescrollt wird nur, wenn das Feld wirklich verdeckt ist – kein Nachspringen auf iOS.
 - Testseite `ritl-ui/test-tastatur.html` (am Computer mit `?sim=iphone`) und Rundlauf `ritl-ui/tests/tastatur.mjs` (iPhone 13, Pixel 7, Desktop).
 
 **Unverändert**

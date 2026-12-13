@@ -73,13 +73,14 @@ $('b-unter').onclick=$('h-unter').onclick=()=>$('dlg-unter').showModal();$('b-la
 document.querySelectorAll('dialog [data-zu]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 $('b-sheet').onclick=()=>{$('sheet').hidden=false};$('sheet-zu').onclick=()=>{$('sheet').hidden=true};
 // ── Simulation (nur ?sim=iphone): ersetzt window.visualViewport, bevor RITL-UI startet ──
-const SIM=new URLSearchParams(location.search).get('sim');window.SIM_KB=0;
+const SIM=new URLSearchParams(location.search).get('sim');window.SIM_KB=0;window.SIM_ZOOM=1;
 if(SIM==='iphone'){
  // iOS: Layout-Viewport (innerHeight) bleibt, nur der sichtbare Bereich (visualViewport) schrumpft → feste Elemente lägen unter der Tastatur
- const et=new EventTarget(),vv={get width(){return innerWidth},get height(){return innerHeight-window.SIM_KB},offsetTop:0,offsetLeft:0,pageTop:0,scale:1,
+ const et=new EventTarget(),vv={get width(){return innerWidth/window.SIM_ZOOM},get height(){return (innerHeight-window.SIM_KB)/window.SIM_ZOOM},offsetTop:0,offsetLeft:0,pageTop:0,get scale(){return window.SIM_ZOOM},
   addEventListener:et.addEventListener.bind(et),removeEventListener:et.removeEventListener.bind(et),dispatchEvent:et.dispatchEvent.bind(et)};
  Object.defineProperty(window,'visualViewport',{value:vv,configurable:true});
  const feld=a=>a&&a.matches&&a.matches('input,textarea');
+ window.simZoom=z=>{window.SIM_ZOOM=z;vv.dispatchEvent(new Event('resize'))}; // Pinch-Zoom ohne Tastatur
  window.simTastatur=h=>{window.SIM_KB=h;$('sim-kb').hidden=!h;$('sim-kb').style.height=h+'px';vv.dispatchEvent(new Event('resize'))};
  document.addEventListener('focusin',e=>{if(feld(e.target))simTastatur(336)});
  document.addEventListener('focusout',()=>setTimeout(()=>{if(!feld(document.activeElement))simTastatur(0)},50));

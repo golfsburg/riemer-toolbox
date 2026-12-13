@@ -47,6 +47,16 @@ async function lauf(profil,ctxOpt,art){
  ok(profil,'Eigenes Sheet (data-ritl-sheet): Notiz sichtbar'+(art==='ios'?', Sheet auf der Tastatur':''),l.sichtbar&&(art!=='ios'||Math.abs(s.bottom-s.unten)<=2),JSON.stringify({l,s}));
  if(SHOTS)await p.screenshot({path:`dist/tastatur-${profil}-sheet.png`}).catch(()=>{});
  await p.evaluate(()=>{document.activeElement.blur();document.querySelector('#sheet').hidden=true});if(art==='android')await p.setViewportSize(ctxOpt.viewport);await warte(450);
+ // 3b Pinch-Zoom ohne Tastatur → keine Anhebung (Leitstand A-174)
+ if(art==='ios'){await p.evaluate(()=>$('b-unter').click());await warte(100);await p.evaluate(()=>simZoom(2.2));await warte(200);
+  const z=await p.evaluate(()=>({kb:RITLUI.tastatur(),attr:document.documentElement.hasAttribute('data-ritl-kb'),mb:getComputedStyle($('dlg-unter')).marginBottom}));
+  ok(profil,'Pinch-Zoom ohne Tastatur: kein data-ritl-kb, Dialog unverändert',z.kb===0&&!z.attr&&z.mb==='0px',JSON.stringify(z));
+  await p.evaluate(()=>{simZoom(1);$('dlg-unter').close()});await warte(150);
+  // Feld schon sichtbar → kein Nachspringen beim vv-scroll
+  await p.evaluate(()=>$('b-unter').click());await p.focus('#f-name');await warte(450);
+  const st0=await p.evaluate(()=>{const d=document.querySelector('#dlg-unter .db');let n=0;d.addEventListener('scroll',()=>n++);window.__n=()=>n;visualViewport.dispatchEvent(new Event('scroll'));return 0});
+  await warte(300);ok(profil,'Feld sichtbar: vv-scroll scrollt nicht nach',(await p.evaluate(()=>__n()))===0);
+  await p.evaluate(()=>{document.activeElement.blur();$('dlg-unter').close()});await warte(450);}
  // 4 „⋯“-Sheet rückt mit (nur Handy)
  if(art==='ios'){await p.evaluate(k=>{RITLUI.mehr(true);simTastatur(k)},KB);await warte(500);const m=await lage('#ritl-more-sh>div');
   ok(profil,'„⋯“-Sheet rückt über die Tastatur',Math.abs(m.bottom-m.unten)<=2&&m.top>=0,JSON.stringify(m));await p.evaluate(()=>{simTastatur(0);RITLUI.mehr(false)});}

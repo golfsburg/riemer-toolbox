@@ -3,6 +3,10 @@
 Vorlage und Spielwiese für den Skill `/riemer-webapp-design` · #ritl_muster
 Neueste Version oben. Versionen ≤ V2.2 nachträglich aus den veröffentlichten Ständen (Tabelle `tool_versions`) rekonstruiert.
 
+## V3.10.16 · 13.12.2026 · DEV
+**Behoben**
+- **Hineinzoomen am Handy hebt kein Fenster mehr an (A-174, RITL-UI 1.10):** Pinch-Zoom wurde als offene Tastatur erkannt. Das Feld wird außerdem nur noch gescrollt, wenn es wirklich verdeckt ist.
+
 ## V3.10.15 · 13.12.2026 · DEV
 **Geändert**
 - **Eingabefeld bleibt über der Tastatur (A-174, RITL-UI 1.10):** Tippt man am Handy in ein Feld in einem Fenster (z. B. Dateiname bei „Speichern unter …“, Projektdaten, Backup), rückt das Fenster über die Bildschirmtastatur und das Feld bleibt sichtbar. MUSTER bringt dafür keinen eigenen Code mit – das macht RITL-UI 1.10 zentral (Regel S-33).
