@@ -3,6 +3,22 @@
 360°-Rundgang aus Insta360-Fotos mit Pfeil-Navigation · #ritl_walk360
 Neueste Version oben.
 
+## V0.3.0 · 13.12.2026 · DEV
+**Neu**
+- **Info-Hotspots im Bild (Stufe ②):** „ⓘ Infos setzen“ einschalten und ins Bild tippen = neue Info – Art **Text, Foto, PDF oder Link**, mit Titel und Text. Ohne Bearbeiten öffnet ein Tipp auf die Info ihren Inhalt (Foto groß, PDF öffnen/herunterladen, Link in neuem Fenster). Infos lassen sich ändern, verschieben und löschen; „+ Info in Blickrichtung“ setzt eine Info dort, wohin man gerade schaut.
+- **Liste aller Info-Hotspots** im Rundgang (Box „Info-Hotspots“): Infos des Standpunkts mit Ansehen/Bearbeiten/Löschen und alle Infos des Rundgangs – antippen = hingehen und öffnen.
+- **Anhänge in der Projektdatei:** Fotos (JPG, PNG, WebP bis 30 MB) werden auf 2048 px verkleinert, PDFs bis 15 MB; beides steckt in der `.walk360.ritl`.
+- **TEILEN.ritl – neues Modul zum Weitergeben, alles im Browser, nichts wird hochgeladen:**
+  - **HTML-Paket (ZIP)** für Webseite, SharePoint, GitHub Pages oder Netlify, per iframe einbettbar: `index.html` + `tour.json` + Bilder 4096 px (Handy) und wahlweise 8192 px (Desktop) + Anhänge. Voll interaktiv mit Pfeilen, Info-Hotspots und Mini-Plan; `index.html#3` öffnet Standpunkt 3.
+  - **Ein-Datei-HTML (offline):** eine einzige Datei mit allen Fotos (4096 px) und Anhängen – per Doppelklick am Mac oder Windows-PC öffnen, per USB-Stick oder Mail weitergeben.
+  - **360°-Fotos JPG mit XMP:** je Standpunkt ein JPG mit Panorama-Kennung (GPano, Blickrichtung) für Facebook, Google Maps und 360°-Betrachter; GPS und Aufnahmezeit bleiben erhalten bzw. werden ergänzt. Wahlweise aus dem Original in voller Auflösung oder aus der Fassung der Projektdatei. Als ZIP.
+  - Der Viewer (Pannellum 2.5.6, MIT-Lizenz, Lizenztext liegt bei) steckt im Export und läuft ohne Internet. Mitgegeben werden nur Fotos, Namen, Pfeile, Infos und die Lage im Grundriss in Metern – keine GPS-Koordinaten, Dateinamen oder Lizenzdaten; die Fotos im HTML-Export sind ohne Bild-Metadaten.
+
+**Geändert**
+- Projektdatei Format 3 (Info-Hotspots und Anhänge). Dateien aus V0.1.x und V0.2.x lassen sich weiter öffnen; eine Datei aus einer neueren WALK360-Version wird mit Hinweis abgewiesen, das offene Projekt bleibt erhalten.
+- Links in Infos nur mit `https://`, `http://` oder `mailto:` („www.…“ wird zu https); Texte erscheinen immer als reiner Text. Anhänge werden beim Öffnen einer Projektdatei auf Art und Größe geprüft.
+- Größenangaben unter 1 MB in KB.
+
 ## V0.2.0 · 13.12.2026 · DEV
 **Neu**
 - **PLAN.ritl – neutraler Grundriss aus GPS (Schritt ②):** Die Standpunkte stehen nach GPS auf einem neutralen Raster in Metern mit Maßstab und Nordpfeil. Punkte lassen sich verschieben (Lage von Hand), der Blickkegel je Foto lässt sich am Griff drehen (= Nord dieses Fotos), mit „↔ Übergang ziehen“ entsteht von Punkt zu Punkt ein Pfeil mit Gegenpfeil – die Richtung im Bild kommt aus Plan-Lage und Nord. Linie antippen = Übergang löschen. Zoom per Mausrad, zwei Finger oder +/−, „Einpassen“, „🔒 Fixieren“.
