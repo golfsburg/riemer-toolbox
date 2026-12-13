@@ -18,7 +18,7 @@ Pfeile von Hand setzen, verschieben, löschen; Nord-Ausrichtung je Bild mit Komp
 im Bildordner neben der Projektdatei – die Datei speichert nur Verweise. Bilder werden weder in den Browser-Speicher kopiert
 noch hochgeladen; große Bilder werden nur für die Anzeige verkleinert (4096 px Handy, 8192 px Desktop).
 
-**Viewer:** [Pannellum](https://pannellum.org) 2.5.6 (MIT-Lizenz, © Matthew Petroff), geladen von cdn.jsdelivr.net.
+**Viewer:** [Pannellum](https://pannellum.org) 2.5.6 (MIT-Lizenz, © Matthew Petroff), im Tool eingebettet – läuft ohne Internet.
 
 Änderungen je Version: [CHANGELOG](CHANGELOG.md)
 
