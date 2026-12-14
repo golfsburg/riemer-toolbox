@@ -3,6 +3,10 @@
 360°-Rundgang aus Insta360-Fotos mit Pfeil-Navigation · #ritl_walk360
 Neueste Version oben.
 
+## V0.3.3 · 14.12.2026 · DEV
+**Geändert**
+- **Härtung der Datei-Bausteine (R-30, A-180):** ritl-doc 1.3 – keine unbehandelte Promise-Rejection mehr, eine abgewiesene Datei (z. B. neueres Dateiformat) wird gemeldet, und der Zwischenspeicher bleibt erhalten, wenn das Wiederherstellen misslingt. ritl-bk 2.16 – Texte im Backup-Dialog werden vollständig maskiert (auch `'`), die Stand-Nummer im Konfliktdialog ebenso. Am Verhalten ändert sich sonst nichts.
+- **Eine Meldung statt zwei:** Wird eine Projektdatei aus einer neueren WALK360-Version abgewiesen (Format > 3), erscheint nur noch WALKs eigener Hinweis – ritl-doc 1.3 zeigt ihn nicht ein zweites Mal.
 ## V0.3.2 · 14.12.2026 · DEV
 **Geändert**
 - **„Ausrichtung“ statt „Nord je Foto“:** Norden ist für alle Fotos gleich – gemeint war immer, wohin die Bildmitte eines Fotos zeigt (je nach Drehung der Kamera beim Auslösen). Texte entsprechend klarer: Griff am Blickkegel = „Foto ausrichten (wohin zeigt die Bildmitte?)“, Feld „Ausrichtung des Fotos (Bildmitte, ° von Nord)“, Box „Ausrichtung und Pfeile“; die Anleitung erklärt, wozu die Ausrichtung dient (Pfeile, Blickrichtung, Mini-Plan) und dass der Kompass der Kamera in Gebäuden oft ungenau ist.
