@@ -3,6 +3,10 @@
 Projektmanagement: Projekt-Portfolio mit Gewerken, Anwendungen und Businesses (Lead › Spezifikation Opportunity › Spezifikation › Opportunity), Umsatzplan, Dashboard und Zeitplan · #ritl_pm
 Neueste Version oben. Versionen ≤ V1.1 nachträglich rekonstruiert (Projektmanager V1.x, selbstspeichernde HTML-Datei).
 
+## V3.2.2 · 14.12.2026 · DEV
+**Geändert**
+- **Härtung der Datei-Bausteine (R-30, A-180):** ritl-doc 1.3 – keine unbehandelte Promise-Rejection mehr, eine abgewiesene Datei (z. B. neueres Dateiformat) wird gemeldet, und der Zwischenspeicher bleibt erhalten, wenn das Wiederherstellen misslingt. ritl-bk 2.16 – Texte im Backup-Dialog werden vollständig maskiert (auch `'`), die Stand-Nummer im Konfliktdialog ebenso. Am Verhalten ändert sich sonst nichts.
+
 ## V3.2.1 · 01.12.2026 · DEV
 **Geändert**
 - **Sicherung der bisherigen Daten per Knopf:** Beim ersten Start erscheint der Hinweis „Sicherung deiner bisherigen Daten“ mit **Sicherung herunterladen** – ein Download ohne Klick konnte vom Browser gesperrt werden (Chrome „mehrere Downloads“, Safari). „Später“ fragt beim nächsten Start wieder, bis die Sicherung heruntergeladen ist.
