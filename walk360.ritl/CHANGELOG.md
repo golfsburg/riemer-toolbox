@@ -3,6 +3,10 @@
 360°-Rundgang aus Insta360-Fotos mit Pfeil-Navigation · #ritl_walk360
 Neueste Version oben.
 
+## V0.3.2 · 14.12.2026 · DEV
+**Geändert**
+- **„Ausrichtung“ statt „Nord je Foto“:** Norden ist für alle Fotos gleich – gemeint war immer, wohin die Bildmitte eines Fotos zeigt (je nach Drehung der Kamera beim Auslösen). Texte entsprechend klarer: Griff am Blickkegel = „Foto ausrichten (wohin zeigt die Bildmitte?)“, Feld „Ausrichtung des Fotos (Bildmitte, ° von Nord)“, Box „Ausrichtung und Pfeile“; die Anleitung erklärt, wozu die Ausrichtung dient (Pfeile, Blickrichtung, Mini-Plan) und dass der Kompass der Kamera in Gebäuden oft ungenau ist.
+
 ## V0.3.1 · 13.12.2026 · DEV
 **Behoben**
 - **Teilen ohne versteckte Kameradaten:** Die Fotos im HTML-Paket und im Ein-Datei-HTML werden jetzt immer neu kodiert. So bleiben weder EXIF/GPS/XMP noch Kamera-Anhänge hinter dem Bildende (z. B. Insta360-Trailer mit Gyro- und GPS-Daten) im geteilten Rundgang.
