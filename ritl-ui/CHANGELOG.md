@@ -4,6 +4,17 @@ Quelle: `ritl-ui/ritl-ui.html` · verwaltet im Lizenz-Admin unter **Header · RI
 Der Lizenzserver ersetzt in jedem Tool den Block `<!--ritl-ui:start--> … <!--ritl-ui:end-->` beim Ausliefern durch die neueste aktive Version aus dem Kanal der Lizenz (Dev sieht Dev + Beta + Stabil, Beta sieht Beta + Stabil).
 Neueste Version oben.
 
+## 1.10 · 13.12.2026 · Dev
+**Neu – Eingabefeld bleibt über der Tastatur (A-174, Regel S-33)**
+- **Bildschirmtastatur am Handy:** Tippt man in ein Feld in einem Fenster oder Bottom-Sheet (z. B. Dateiname bei „Speichern unter …“), rückt das Blatt über die Tastatur, und das Feld wird sichtbar in die Mitte gescrollt. Bisher lag es auf iPhone (und Android im Overlay-Modus) unter der Tastatur.
+- Gilt bis 620 px Breite für alle Fenster als Bottom-Sheet (`dialog:modal`, R-17), das „⋯“-Sheet und eigene feste Sheets mit `data-ritl-sheet`. Tools brauchen **keinen eigenen Code** – das Muster aus WALK360 V0.2.0 ist jetzt zentral.
+- RITL-UI setzt `--ritl-kb` (von der Tastatur verdeckte Höhe), `--ritl-vvh` (sichtbare Höhe) und `html[data-ritl-kb]`, solange die Tastatur offen ist. API `RITLUI.tastatur()` → Höhe in px; Ereignis `ritl:tastatur {hoehe}`.
+- Pinch-Zoom ist keine Tastatur: Ist die Seite hineingezoomt (`visualViewport.scale` > 1,05), hebt RITL-UI nichts an. Gescrollt wird nur, wenn das Feld wirklich verdeckt ist – kein Nachspringen auf iOS.
+- Testseite `ritl-ui/test-tastatur.html` (am Computer mit `?sim=iphone`) und Rundlauf `ritl-ui/tests/tastatur.mjs` (iPhone 13, Pixel 7, Desktop).
+
+**Unverändert**
+- Desktop und Tablet ohne Bildschirmtastatur, Android mit „Fenster schrumpft mit“ (Höhe 0): wie 1.9.
+
 ## 1.9 · 03.12.2026 · Dev
 **Neu – Header am Handy einzeilig (A-119, Regel S-29)**
 - **Eine Zeile bis 620 px:** 56 px hoch (plus Safe-Area in der App) statt bisher bis zu drei Zeilen. Links Zurück-Chip (nur App), App-Bild, `NAME.ritl` (kürzt mit „…“) und Badges; rechts **Apps-Kachel** (Toolbox), angeheftete Tool-Knöpfe und **„⋯“**.
