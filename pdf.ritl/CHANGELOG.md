@@ -3,6 +3,11 @@
 PDF-Dokumente aus Lesezeichen-Abschnitten und Einzelseiten zusammenstellen – mit verlinktem Inhaltsverzeichnis · #ritl_pdf
 Neueste Version oben. Versionen ≤ V1.3 nachträglich rekonstruiert (aus `tool_versions` und Entwicklungsverlauf).
 
+## V2.3.1 · 14.12.2026 · DEV
+**Geändert**
+- **Härtung der Datei-Bausteine (R-30, A-180):** ritl-doc 1.3 – keine unbehandelte Promise-Rejection mehr, eine abgewiesene Datei (z. B. neueres Dateiformat) wird gemeldet, und der Zwischenspeicher bleibt erhalten, wenn das Wiederherstellen misslingt. ritl-bk 2.16 – Texte im Backup-Dialog werden vollständig maskiert (auch `'`), die Stand-Nummer im Konfliktdialog ebenso. Am Verhalten ändert sich sonst nichts.
+- Baut auf V2.2.2 (DEV) auf und enthält damit alle Neuerungen seit der Beta V2.3 (= V2.1.3): Export XLSX/PPTX, Enter/Esc in Dialogen, kompaktes Ribbon, Bereichsfarben.
+
 ## V2.3 · 02.12.2026 · BETA
 **Geändert**
 - Freigabe-Fassung, entspricht V2.1.3 (DEV) – nur umbenannt, Inhalt unverändert. (V2.2 war als V2.2.0 schon vergeben.)
