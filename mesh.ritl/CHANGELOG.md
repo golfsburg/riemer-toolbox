@@ -3,6 +3,10 @@
 Kompakter 3D-Viewer und -Editor im Browser für den 3D-Druck · #ritl_mesh
 Neueste Version oben. V1.0–V1.8 als Einzeldatei entwickelt (nicht in der Toolbox veröffentlicht).
 
+## V2.8.5 · 14.12.2026 · DEV
+**Geändert**
+- **Härtung der Datei-Bausteine (R-30, A-180):** ritl-doc 1.3 – keine unbehandelte Promise-Rejection mehr, eine abgewiesene Datei (z. B. neueres Dateiformat) wird gemeldet, und der Zwischenspeicher bleibt erhalten, wenn das Wiederherstellen misslingt. ritl-bk 2.16 – Texte im Backup-Dialog werden vollständig maskiert (auch `'`), die Stand-Nummer im Konfliktdialog ebenso. Am Verhalten ändert sich sonst nichts.
+
 ## V2.8.4 · 28.11.2026 · DEV
 **Geändert**
 - **Bereichsfarben (S-28):** Die Boxen links zeigen ihre Funktion mit einer Farbe (Fläche, Rahmen und Kopf getönt, Titel in der Bereichsfarbe; hell und dunkel). Zuordnung: Zone a (Blau): Übersicht – 01 Modelle, 04 Info · Zone b (Laubgrün): Arbeiten – 02 Bearbeiten · Zone c (Bernstein): Ausgabe – 03 Export für Slicer · Zone d (Violett): Einstellungen – 05 Darstellung. Die fixierbare 3D-Fläche, Dialoge und Bausteine bleiben ohne Zone.
