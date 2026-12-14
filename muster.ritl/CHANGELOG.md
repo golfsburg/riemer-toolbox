@@ -3,6 +3,10 @@
 Vorlage und Spielwiese für den Skill `/riemer-webapp-design` · #ritl_muster
 Neueste Version oben. Versionen ≤ V2.2 nachträglich aus den veröffentlichten Ständen (Tabelle `tool_versions`) rekonstruiert.
 
+## V3.10.17 · 14.12.2026 · DEV
+**Geändert**
+- **Härtung der Datei-Bausteine (R-30, A-180):** ritl-doc 1.3 – keine unbehandelte Promise-Rejection mehr, eine abgewiesene Datei (z. B. neueres Dateiformat) wird gemeldet, und der Zwischenspeicher bleibt erhalten, wenn das Wiederherstellen misslingt. ritl-bk 2.16 – Texte im Backup-Dialog werden vollständig maskiert (auch `'`), die Stand-Nummer im Konfliktdialog ebenso. Am Verhalten ändert sich sonst nichts.
+
 ## V3.10.16 · 13.12.2026 · DEV
 **Behoben**
 - **Hineinzoomen am Handy hebt kein Fenster mehr an (A-174, RITL-UI 1.10):** Pinch-Zoom wurde als offene Tastatur erkannt. Das Feld wird außerdem nur noch gescrollt, wenn es wirklich verdeckt ist.
