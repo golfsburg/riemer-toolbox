@@ -3,6 +3,11 @@
 Produktvergleich Montagesysteme: Produktdatenbank je Kategorie mit Quelle und Stand je Kennwert · #ritl_compare
 Neueste Version oben.
 
+## V1.0.3 · 08.12.2026 · DEV
+**Geändert**
+- Toasts „… hinzugefügt“ und „… naheliegende Produkte je Hersteller und System“ laufen über die Übersetzung (Textmuster mit Platzhalter, Zahl/Name getrennt) – EN-Texte liegen als Vorschlag in `translations_en.sql`.
+- Regeltext/Hilfe im VERGLEICH: Hinweis, dass Herstellerwerte meist ohne Eigengewicht gelten und die Abweichung Hersteller ↔ Nachrechnung deshalb systematisch ist.
+
 ## V1.0.2 · 04.12.2026 · DEV
 **Neu** (Idee I-059, Schritt ②)
 - **VERGLEICH.ritl:** Jeder Vergleich hat genau ein **Referenzprodukt** (Schienen oder Träger). Beim Wählen der Referenz schlägt das Tool je Hersteller und System das **naheliegendste** Produkt vor – nächste Punktlast bei 1 m aus der einheitlichen Nachrechnung, bei Gleichstand nächstes Wy (ist ein System nicht berechenbar: Herstellerwert 1 m bzw. Wy, steht am Produkt). Produkte **manuell hinzufügen/entfernen**; Filter Hersteller, System, Größe (Höhe).

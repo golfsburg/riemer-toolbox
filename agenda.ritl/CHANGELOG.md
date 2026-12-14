@@ -8,6 +8,12 @@ Neueste Version oben. Ältere Versionen siehe Admin › Tools › Versionen (Tab
 **Geändert**
 - **Härtung der Datei-Bausteine (R-30, A-180):** ritl-doc 1.3 – keine unbehandelte Promise-Rejection mehr, eine abgewiesene Datei (z. B. neueres Dateiformat) wird gemeldet, und der Zwischenspeicher bleibt erhalten, wenn das Wiederherstellen misslingt. ritl-bk 2.16 – Texte im Backup-Dialog werden vollständig maskiert (auch `'`), die Stand-Nummer im Konfliktdialog ebenso. Am Verhalten ändert sich sonst nichts.
 
+## V3.8.14 · 11.12.2026 · DEV
+**Geändert**
+- **RITL-UI 1.9 (A-161, Regel S-29):** Header am Handy einzeilig (≤ 620 px, „⋯“-Bottom-Sheet für alle weiteren Aktionen, Tippziele ≥ 44 px); in der Home-Bildschirm-App Zurück-Chip beim Modulwechsel (TIMING ⇄ DECK), Statusleiste `black-translucent` mit dunklem Streifen und klebender Reiterleiste unter der Uhrzeit.
+- **Ziehen-zum-Aktualisieren** in der Home-Bildschirm-App (deutliches Ziehen ab ca. 110 px, nur in der App; im Browser-Tab bleibt das Verhalten des Browsers).
+- Kopf-Angaben für die App: `apple-mobile-web-app-*`, `theme-color`, `color-scheme`.
+
 ## V3.8.13 · 10.12.2026 · DEV
 **Behoben**
 - **PPTX mit Tool-Daten öffnen – Größengrenze wirkt jetzt wirklich:** Eingebettete Daten und Datenfolien werden beim Entpacken mitgezählt und bei Überschreiten der Grenze sofort abgebrochen (Meldung „eingebettete Daten zu groß“). Bisher galt nur die Größenangabe im ZIP, und die lässt sich fälschen.
