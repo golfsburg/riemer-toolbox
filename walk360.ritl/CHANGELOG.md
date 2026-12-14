@@ -3,6 +3,16 @@
 360°-Rundgang aus Insta360-Fotos mit Pfeil-Navigation · #ritl_walk360
 Neueste Version oben.
 
+## V0.3.1 · 13.12.2026 · DEV
+**Behoben**
+- **Teilen ohne versteckte Kameradaten:** Die Fotos im HTML-Paket und im Ein-Datei-HTML werden jetzt immer neu kodiert. So bleiben weder EXIF/GPS/XMP noch Kamera-Anhänge hinter dem Bildende (z. B. Insta360-Trailer mit Gyro- und GPS-Daten) im geteilten Rundgang.
+- **Neutrale Namen im Export:** Anhänge heißen im Export neutral (z. B. `001-1.pdf`) statt mit ihrem Original-Dateinamen; Standpunkte ohne eigenen Namen erscheinen als „Standpunkt 1, 2 …“ statt mit dem Foto-Dateinamen.
+- Eine Projektdatei aus einer neueren WALK360-Version wird ohne Fehlermeldung in der Konsole abgewiesen; das offene Projekt bleibt.
+- Handy: Das Einbettungs-Feld in TEILEN.ritl löst beim Antippen keinen Zoom mehr aus (16 px).
+
+**Geändert**
+- Hinweis, wenn alle Anhänge zusammen die Projektdatei über 200 MB vergrößern.
+
 ## V0.3.0 · 13.12.2026 · DEV
 **Neu**
 - **Info-Hotspots im Bild (Stufe ②):** „ⓘ Infos setzen“ einschalten und ins Bild tippen = neue Info – Art **Text, Foto, PDF oder Link**, mit Titel und Text. Ohne Bearbeiten öffnet ein Tipp auf die Info ihren Inhalt (Foto groß, PDF öffnen/herunterladen, Link in neuem Fenster). Infos lassen sich ändern, verschieben und löschen; „+ Info in Blickrichtung“ setzt eine Info dort, wohin man gerade schaut.
