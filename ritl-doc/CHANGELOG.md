@@ -10,6 +10,10 @@ Auftrag A-180 (Fund aus der Abnahme A-176, WALK360).
 - Gleiches für alle anderen Wege: Header-Knöpfe, Strg+S/Strg+O, Startbildschirm, Esc, „Wiederherstellen“ beim Start, Übernahme – Fehler aus `laden`/`leer`/`daten`/`dateien` werden gemeldet („Neues Projekt: …“, „Speichern: …“), die API liefert `false`.
 - „Wiederherstellen“ misslingt → der Zwischenspeicher bleibt erhalten (vorher gelöscht), der nächste Start fragt erneut.
 
+**Geändert – Verhalten für einbettende Tools**
+- Die öffentlichen Aufrufe `RITL_DOC.neu/oeffnen/speichern/speichernUnter/schliessen/uebernehmen/startbild/zuletztImport` **werfen nicht mehr**: Bei einem Fehler zeigt ritl-doc die Meldung und liefert `false`. Wer bisher selbst mit `try/catch` gemeldet hat, bekommt sonst zwei Meldungen – dann `e.ritlGemeldet = true` setzen (bzw. die eigene Meldung weglassen).
+- Rückfrage „Nicht gespeicherte Änderungen“ → „Speichern“ schlägt fehl: Meldung „Speichern: …“, der Vorgang (Neu/Öffnen/Schließen) bricht ab.
+
 **Neu**
 - Adapter: `e.ritlGemeldet = true` im Fehler unterdrückt die zweite Meldung, wenn das Tool selbst schon gemeldet hat.
 - Rundlauf um den Fehler-Teil erweitert (9 Schritte, auch Fremdwerte mit `"'<>` und `javascript:`-Link, hell/dunkel); `RDOC_NUR=fehler|groesse|fs` für einzelne Teile; Versionsprüfungen RITL-UI/ritl-bk als „mindestens“.

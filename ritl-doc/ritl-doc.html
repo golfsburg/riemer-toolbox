@@ -189,7 +189,7 @@ function frage(titel,html,kn){const d=$('rdoc-frage');$('rdoc-fh').textContent=t
 async function sicher(was){if(!S.offen||!S.geaendert)return true;
  const k=await frage('Nicht gespeicherte Änderungen',`<p>Änderungen an <b>${esc(S.name||'Neues Projekt')}</b> sind noch nicht gespeichert.</p><p class="small">Vor dem ${esc(was)} speichern?</p>`,
   [{k:'nein',t:'Nicht speichern',ghost:true,links:true},{k:'abbr',t:'Abbrechen'},{k:'ja',t:'Speichern',primary:true}]);
- if(k==='ja')return await speichern();return k==='nein'}
+ if(k==='ja'){try{return await speichern()}catch(e){return fehler('Speichern',e)}}return k==='nein'}
 
 // ── Zwischenspeicher: alle 30 s und bei pagehide je Projekt in IndexedDB ──
 let zwLauf=false;
