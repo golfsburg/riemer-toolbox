@@ -1,4 +1,4 @@
-# ritl-doc 1.1 – Projekte als eigene Datei (Tool-Typ „Dokument“)
+# ritl-doc 1.3 – Projekte als eigene Datei (Tool-Typ „Dokument“)
 
 Baustein: [`ritl-doc.html`](ritl-doc.html) · Änderungen: [`CHANGELOG.md`](CHANGELOG.md) · Testseite: [`test.html`](test.html)
 Vorhaben Tool-Typen „Dokument“/„Datenbank“ (25.11.2026). Pilot: PDF.ritl = dokument, DRIVE.ritl = datenbank; übrige Tools über Rollout R-19.
@@ -37,7 +37,14 @@ window.RITL_DOC_ADAPTER = {
 ```
 
 Das Tool meldet jede Änderung über sein Ereignis (`document.dispatchEvent(new Event('pdf:change'))`) oder `RITL_DOC.aenderung()`.
-Während `laden()`/`leer()` zählen Ereignisse nicht als Änderung. Optionaler Platz für den Startbildschirm im Tool: `<div data-ritl-doc-start hidden></div>` – sonst Dialog.
+Während `laden()`/`leer()` zählen Ereignisse nicht als Änderung.
+
+**Fehler (ab 1.3):** Wirft `laden()` oder verwirft sein Promise (z. B. Projektdatei aus einer neueren Tool-Version), gilt die Datei als abgewiesen:
+ritl-doc meldet `e.message` als Hinweis unten und das bisher offene Projekt bleibt unverändert offen. Hat das Tool selbst schon gemeldet,
+`e.ritlGemeldet = true` setzen – dann keine zweite Meldung. Fehler aus `leer()`, `daten()`, `dateien()` werden ebenso gemeldet
+(„Neues Projekt: …“, „Speichern: …“). Alle API-Aufrufe (`neu`, `oeffnen`, `speichern`, `speichernUnter`, `schliessen`, `uebernehmen`, `startbild`,
+`zuletztImport`) verwerfen nie, sondern liefern dann `false` – auch Header-Knöpfe und Strg+S/O lösen keine unbehandelte Promise-Rejection mehr aus.
+Misslingt „Wiederherstellen“ beim Start, bleibt der Zwischenspeicher erhalten (nächster Start fragt erneut). Optionaler Platz für den Startbildschirm im Tool: `<div data-ritl-doc-start hidden></div>` – sonst Dialog.
 
 ## API `window.RITL_DOC`
 
@@ -76,7 +83,10 @@ Ereignisse: `ritldoc:ready` · `ritldoc:state {name, geaendert, offen, datei}` (
 File System Access nach. **Größen-Test (1.1):** Feld „MB“ + „Künstliche Datei hinzufügen“ (Nullbytes), Grenzen per
 `?warnmb=2&zwmb=5&zwmin=0` (sonst 200 / 500 / 5). Playwright-Rundlauf (A-012): Neu → Daten → Speichern unter → Neu → Öffnen → Vergleich (Daten + Dateien) → Strg+S →
 Warnung → Zwischenspeicher nach Neuladen → beforeunload → Zuletzt geöffnet → Übernahme, Hell/Dunkel, 1920/1280/390 px, mit und ohne FS API;
-ab 1.1 zusätzlich Größen-Test (Hinweis einmal je Projekt, nicht blockierend, Escape, Format, Zwischenspeicher selten/ausgesetzt, 210 MB mit Standardgrenzen).
+ab 1.1 zusätzlich Größen-Test (Hinweis einmal je Projekt, nicht blockierend, Escape, Format, Zwischenspeicher selten/ausgesetzt, 210 MB mit Standardgrenzen);
+ab 1.3 Fehler-Teil (`laden`/`leer` werfen über `window.T_LADENFEHLER`/`T_LEERFEHLER` der Testseite → Meldung, keine unbehandelte Rejection,
+Zwischenspeicher bleibt; Fremdwerte mit `"'<>` in Zuletzt geöffnet und Ordner der Firma nur als Text, `javascript:`-Link ignoriert, Hell/Dunkel).
+Einzelne Teile: `RDOC_NUR=fehler` bzw. `groesse` bzw. `fs`.
 
 Rundläufe im Repo (starten selbst einen kleinen Webserver auf dem Repo, Playwright muss installiert sein), aus dem Repo-Stamm:
 

@@ -1,4 +1,4 @@
-<!-- ritl-bk 2.15 · 06.12.2026 · DEV – einheitliches Backup der RIEMER Tools (Regel S-17, Rollout R-13). Vorbild MUSTER.ritl V3.9.
+<!-- ritl-bk 2.16 · 14.12.2026 · DEV – einheitliches Backup der RIEMER Tools (Regel S-17, Rollout R-13). Vorbild MUSTER.ritl V3.9.
      Einbau: Adapter window.RITL_BK (siehe README.md) als <script> setzen, danach diesen Block unverändert (von ritl-bk:start bis ritl-bk:end) in den <body> nach dem Header kopieren.
      2.1 ist rückwärtskompatibel: neue Angaben (bereit, ohneSha, norm, nachAnwenden, fluechtig, extra, alias, alt.idbFs*) sind optional.
      2.3: Pfad des verknüpften Ordners (✎ je Gerät). 2.4: Stufe je Datenquelle (Lizenz-Matrix backup.max.matrix, z. B. A3 · B2 · C1) – ohne Matrix wie 2.2.
@@ -15,11 +15,12 @@
      2.12: Tool-Typ (Adapter typ bzw. backup.typ vom Server): „dokument“ = Projekte sind eigene Dateien (ritl-doc), das Backup sichert nur Einstellungen
            und „Zuletzt geöffnet“ (ohne Handles) – keine Stufen datenbank/storage, keine Ordner-Datenbank; „datenbank“ = Verhalten wie 2.11.
      2.13: Ordner der Firma nur noch als Link (kein Ordnername): beim Verknüpfen keine Namensprüfung/Warnung mehr, das Backup liegt direkt im gewählten Ordner.
-     2.14: Dialoge als überlagernde Ebene gekennzeichnet (data-ritl-overlay, RITL-UI 1.7 sperrt die Seite dahinter); overscroll-behavior:contain nur im Dialoginhalt. -->
+     2.14: Dialoge als überlagernde Ebene gekennzeichnet (data-ritl-overlay, RITL-UI 1.7 sperrt die Seite dahinter); overscroll-behavior:contain nur im Dialoginhalt.
      2.15: Adapter-Schalter zentralMax:'settings' – zentral (Server/zentral-Backup) nur Stufe 1, lokal/Ordner weiter bis Lizenz-Maximum (Kundendaten bleiben lokal).
+     2.16: Härtung (A-180) – esc maskiert auch ' ; Stand-Nummer (rev) aus Ordner-Datei und Server im Konfliktdialog maskiert. -->
 <!--ritl-bk:start-->
 <style id="ritl-bk-css">
-/* ritl-bk 2.15 · 06.12.2026 – einheitliches Backup der RIEMER Tools (Regel S-17). Nichts Tool-Spezifisches hier ändern.
+/* ritl-bk 2.16 · 14.12.2026 – einheitliches Backup der RIEMER Tools (Regel S-17). Nichts Tool-Spezifisches hier ändern.
    Nur Tokens der Farbkarte. Alle Regeln gelten nur für die Dialoge des Bausteins (.rbk) und das Symbol am Knopf #backupBtn (.bkind). */
 dialog.rbk{border:1px solid var(--line);border-radius:var(--radius-panel,16px);background:var(--surface);color:var(--ink);padding:0;width:min(640px,94vw);box-shadow:0 20px 60px rgba(0,0,0,.25);font:400 14px/20px var(--sans,"Inter",system-ui,sans-serif);margin:auto}
 dialog.rbk::backdrop{background:rgba(15,20,28,.45)}
@@ -122,7 +123,7 @@ dialog.rbk::backdrop{background:rgba(15,20,28,.45)}
 .bkind .offl{color:var(--muted)}
 </style>
 <script id="ritl-bk-js">
-/* ritl-bk 2.15 · 06.12.2026 – einheitliches Backup der RIEMER Tools (Regel S-17, Rollout R-13, Vorbild MUSTER.ritl V3.9).
+/* ritl-bk 2.16 · 14.12.2026 – einheitliches Backup der RIEMER Tools (Regel S-17, Rollout R-13, Vorbild MUSTER.ritl V3.9).
    Nichts Tool-Spezifisches hier ändern – das Tool setzt VOR diesem Block den Adapter window.RITL_BK (Anleitung riemer-toolbox/ritl-bk/README.md):
      tool, name, datei, prefix, ereignis, settings(), daten(), dateien()?, dateienLaden(list)?, anwenden(stufe,obj,quelle,still), leer()?,
      zentralMax:'settings'? (ab 2.15) · typ:'dokument'|'datenbank'? (ab 2.12, sonst datenbank; backup.typ vom Server hat Vorrang) ·
@@ -138,7 +139,7 @@ dialog.rbk::backdrop{background:rgba(15,20,28,.45)}
      ab 2.1: sync() (Abgleich auf Knopfdruck, Promise) · extra() (eigene Abschnitte neu zeichnen) · Ereignis ritlbk:applied {quelle,stufe,text,still} */
 (function(){"use strict";
 const A=window.RITL_BK;if(!A||!A.tool||window.RITLBK)return;
-const VERSION='2.15',$=id=>document.getElementById(id);
+const VERSION='2.16',$=id=>document.getElementById(id);
 const TOOL=A.tool,NAME=A.name||A.tool,PRE=A.prefix||TOOL.replace(/-ritl$/,''),BKNAME=A.datei||`Backup_${NAME.replace('.','-')}.json`,EV=A.ereignis||PRE+':change';
 const BASE=BKNAME.replace(/^Backup_/,'').replace(/\.json$/i,''),RX=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const OLDRE=new RegExp('^\\d{8}-\\d{4}_'+RX(BASE)+'_Backup\\.json$'),COPYRE=new RegExp('^Backup_'+RX(BASE)+'.+\\.json$','i');
@@ -164,7 +165,7 @@ const ZB_API='https://hcluxhlvshydnncprpbl.supabase.co/functions/v1/tool-backup'
 const DQ=['lokal','ordner','server'],ST3=['settings','datenbank','storage'];
 const DQL={lokal:['A','Lokal'],ordner:['B','Ordner'],server:['C','Server']},STN={settings:1,datenbank:2,storage:3};
 const dqTxt=d=>DQL[d]?DQL[d].join(' · '):String(d||'–'),stTxt=s=>STN[s]?STN[s]+' · '+s:String(s||'–'),kurz=(d,s)=>(DQL[d]?DQL[d][0]:'?')+(STN[s]||'');
-const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const p2=n=>String(n).padStart(2,'0');
 const stamp=(d=new Date())=>`${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}-${p2(d.getHours())}${p2(d.getMinutes())}`;
 const zeit=d=>`${p2(d.getDate())}.${p2(d.getMonth()+1)}.${d.getFullYear()} ${p2(d.getHours())}:${p2(d.getMinutes())}`;
@@ -530,7 +531,7 @@ async function syCheck(){if(!syOn()||!RDY||SY.busy||SY.conflict||!navigator.onLi
 function syTexts(ord){$('sy-h').textContent=ord?'Neuerer Stand im Ordner':'Neuerer Stand am Server';$('sy-srv').textContent=ord?'Stand im Ordner übernehmen':'Serverstand übernehmen';
  $('sy-hint').textContent=ord?'„Stand im Ordner übernehmen“ ersetzt die Daten in diesem Browser. „Meinen Stand behalten“ überschreibt die Datei im Ordner.':'„Serverstand übernehmen“ ersetzt die Daten in diesem Browser. „Meinen Stand behalten“ schreibt deinen Stand auf den Server und ersetzt dort den anderen.'}
 function syConflict(){const j=SY.conflict,d=$('sydlg');if(!j||!d||OQ.conflict)return;syTexts(false); // Ordner-Abfrage zuerst, danach neu abgleichen (oqDone)
- $('sy-txt').innerHTML=`Auf einem anderen Gerät wurde ${esc(NAME)} inzwischen geändert (Stand ${j.rev}${j.at?' · '+zeit(new Date(j.at)):''}${j.version?' · <span class="notr">'+esc(j.version)+'</span>':''}). Auch in diesem Browser gibt es Änderungen. Welcher Stand soll gelten?`;
+ $('sy-txt').innerHTML=`Auf einem anderen Gerät wurde ${esc(NAME)} inzwischen geändert (Stand ${esc(j.rev)}${j.at?' · '+zeit(new Date(j.at)):''}${j.version?' · <span class="notr">'+esc(j.version)+'</span>':''}). Auch in diesem Browser gibt es Änderungen. Welcher Stand soll gelten?`;
  if(!d.open)d.showModal()}
 $('sy-srv').onclick=async()=>{if(OQ.conflict)return oqTake();const j=SY.conflict;SY.conflict=null;$('sydlg').close();if(j){SY.busy=true;renderZb();try{await syApply(j,syStufe());toast('Serverstand übernommen')}catch(e){SY.err=e.message;toast('Serverstand konnte nicht vollständig geladen werden: '+e.message)}finally{SY.busy=false}}renderZb()};
 $('sy-mine').onclick=async()=>{if(OQ.conflict)return oqKeep();SY.conflict=null;$('sydlg').close();await syPush(true)};
@@ -582,7 +583,7 @@ async function oqPush(force,manual,still){if(OQ.busy||(OQ.conflict&&!force))retu
    FS.last=new Date();FS.lastName=BKNAME;if((manual||force)&&!still)toast(`Im Ordner gespeichert (Stand ${rev})`)}}
  catch(e){OQ.err=fsErr(e)||OQ.err;if(manual&&OQ.err)toast(OQ.err)}finally{OQ.busy=false;renderFs()}if(next)return next()}
 function oqConflict(){const r=OQ.conflict,d=$('sydlg');if(!r||!d)return;syTexts(true);const t=(r.o&&r.o.ritl)||{};
- $('sy-txt').innerHTML=`Die Datei <code class="notr">${esc(BKNAME)}</code> im Ordner „${esc(FS.handle.name)}“ wurde inzwischen auf einem anderen Gerät geändert (Stand ${r.rev}${t.erstellt?' · '+zeit(new Date(t.erstellt)):''}${t.version?' · <span class="notr">'+esc(t.version)+'</span>':''}). Auch in diesem Browser gibt es Änderungen. Welcher Stand soll gelten?`;
+ $('sy-txt').innerHTML=`Die Datei <code class="notr">${esc(BKNAME)}</code> im Ordner „${esc(FS.handle.name)}“ wurde inzwischen auf einem anderen Gerät geändert (Stand ${esc(r.rev)}${t.erstellt?' · '+zeit(new Date(t.erstellt)):''}${t.version?' · <span class="notr">'+esc(t.version)+'</span>':''}). Auch in diesem Browser gibt es Änderungen. Welcher Stand soll gelten?`;
  if(!d.open)d.showModal()}
 async function oqTake(){const r=OQ.conflict;OQ.conflict=null;$('sydlg').close();if(r){try{await oqApply(r,true);toast('Stand aus dem Ordner übernommen')}catch(e){toast(e.message)}}renderFs();oqDone()}
 async function oqKeep(){OQ.conflict=null;$('sydlg').close();await oqPush(true,true);oqDone()}

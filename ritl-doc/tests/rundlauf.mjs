@@ -5,12 +5,14 @@ import {playwright,starten} from './_server.mjs';const {chromium}=playwright();c
 import fs from 'fs';import os from 'os';
 const URL0=SRV.basis+'/ritl-doc/test.html';
 const OUT=process.argv[2]||os.tmpdir()+'/ritl-doc-rundlauf';fs.mkdirSync(OUT,{recursive:true});
+const vGE=(v,m)=>{const a=String(v||'').split('.').map(Number),b=m.split('.').map(Number);for(let i=0;i<Math.max(a.length,b.length);i++){if((a[i]||0)!==(b[i]||0))return (a[i]||0)>(b[i]||0)}return true};
 const res=[];const ok=(m,s,c)=>{res.push(`${c?'✓':'✗'} [${m}] ${s}`);console.log(`${c?'✓':'✗'} [${m}] ${s}`)};
 const b=await chromium.launch();
 const MOCK=`window.showSaveFilePicker=async o=>{const d=await navigator.storage.getDirectory();window.__SAVED=o.suggestedName;return d.getFileHandle(o.suggestedName,{create:true})};
 window.showOpenFilePicker=async()=>{const d=await navigator.storage.getDirectory();return [await d.getFileHandle(window.__SAVED||localStorage.getItem('__saved'))]};`;
 const blobHash=async(page)=>page.evaluate(async()=>{const l=[];for(const f of T.dateien){const u=new Uint8Array(await f.blob.arrayBuffer());let h=0;for(const x of u)h=(h*31+x)>>>0;l.push(f.name+':'+u.length+':'+h)}return JSON.stringify({titel:T.titel,notiz:T.notiz,dateien:l})});
-for(const mode of ['fs','nofs']){
+const NUR=process.env.RDOC_NUR||''; // z. B. RDOC_NUR=fehler – nur diesen Teil
+for(const mode of (!NUR||/fs/.test(NUR)?['fs','nofs']:[])){
  const ctx=await b.newContext({viewport:{width:1280,height:860},acceptDownloads:true});
  if(mode==='fs')await ctx.addInitScript(MOCK);
  const page=await ctx.newPage();const errs=[];page.on('pageerror',e=>errs.push(e.message));
@@ -19,8 +21,8 @@ for(const mode of ['fs','nofs']){
  await page.waitForSelector('#rdoc-start[open]',{timeout:5000}).catch(()=>{});
  ok(mode,'Startbildschirm ohne Projekt (Neues Projekt + Zuletzt geöffnet)',await page.evaluate(()=>document.getElementById('rdoc-start').open&&/Zuletzt geöffnet/.test(document.getElementById('rdoc-sb').textContent)));
  ok(mode,'FS API '+(mode==='fs'?'vorhanden':'fehlt'),await page.evaluate(()=>RITL_DOC.fs)===(mode==='fs'));
- ok(mode,'Header-Knöpfe Neu/Öffnen/Speichern/Speichern unter (RITL-UI 1.7)',await page.evaluate(()=>['neu','auf','spe','unt'].every(k=>document.querySelector('header .ritl-tool #ritl-doc-'+k))&&RITLUI.version==='1.7'));
- ok(mode,'ritl-bk 2.14 Modus dokument (Stufe settings)',await page.evaluate(()=>RITLBK.version==='2.14'&&RITLBK.typ==='dokument'&&RITLBK.stand().stufe==='settings'));
+ ok(mode,'Header-Knöpfe Neu/Öffnen/Speichern/Speichern unter (RITL-UI ≥ 1.7)',await page.evaluate(()=>['neu','auf','spe','unt'].every(k=>document.querySelector('header .ritl-tool #ritl-doc-'+k)))&&vGE(await page.evaluate(()=>RITLUI.version),'1.7'));
+ ok(mode,'ritl-bk ≥ 2.14 Modus dokument (Stufe settings)',await page.evaluate(()=>RITLBK.typ==='dokument'&&RITLBK.stand().stufe==='settings')&&vGE(await page.evaluate(()=>RITLBK.version),'2.14'));
  ok(mode,'kein „Backup einrichten“ über dem Startbildschirm',await page.evaluate(()=>new Promise(r=>setTimeout(()=>r(!document.getElementById('bksetup').open),1200))));
  await page.click('#rdoc-sb [data-a="neu"]');
  ok(mode,'Neu → Projekt offen',await page.evaluate(()=>RITL_DOC.offen&&!document.getElementById('rdoc-start').open&&!RITL_DOC.geaendert));
@@ -113,7 +115,7 @@ for(const mode of ['fs','nofs']){
  await ctx.close();
 }
 // ── Größen-Test (ritl-doc 1.1): Hinweis „Großes Projekt“, Zwischenspeicher seltener/ausgesetzt – künstliche Blobs, kleine Grenzen per URL ──
-{const ctx=await b.newContext({viewport:{width:1280,height:860},acceptDownloads:true});await ctx.addInitScript(MOCK);
+if(!NUR||NUR==='groesse'){const ctx=await b.newContext({viewport:{width:1280,height:860},acceptDownloads:true});await ctx.addInitScript(MOCK);
  const m='groesse',errs=[];const neuSeite=async q=>{const pg=await ctx.newPage();pg.on('pageerror',e=>errs.push(e.message));pg.on('dialog',d=>d.accept().catch(()=>{}));
   await pg.goto(URL0+q);await pg.waitForFunction(()=>window.TEST_BEREIT&&window.RITL_DOC);
   if(await pg.waitForSelector('#rdoc-frage[open] [data-k="weg"]',{timeout:1500}).then(()=>true).catch(()=>false))await pg.click('#rdoc-ff [data-k="weg"]');
@@ -122,7 +124,7 @@ for(const mode of ['fs','nofs']){
  const dazu=async(pg,mb)=>{await pg.fill('#t-mb',String(mb));await pg.click('#t-gross')};
  const hw=pg=>pg.evaluate(()=>{const e=document.getElementById('rdoc-hinweis');return e.hidden?'':e.textContent});
  let page=await neuSeite('');
- ok(m,'Version 1.2, Standardgrenzen 200 / 500 MB / 5 min',await page.evaluate(()=>{const g=RITL_DOC.groesse;return RITL_DOC.version==='1.2'&&g.warnAbMB===200&&g.zwSeltenAbMB===500&&g.zwGrossMin===5}));
+ ok(m,'Version 1.3, Standardgrenzen 200 / 500 MB / 5 min',await page.evaluate(()=>{const g=RITL_DOC.groesse;return RITL_DOC.version==='1.3'&&g.warnAbMB===200&&g.zwSeltenAbMB===500&&g.zwGrossMin===5}));
  await page.close();
  page=await neuSeite('?warnmb=2&zwmb=5&zwmin=0.02');
  ok(m,'Grenzen aus dem Adapter (warnAbMB 2 · zwSeltenAbMB 5 · zwGrossMin 0,02)',await page.evaluate(()=>{const g=RITL_DOC.groesse;return g.warnAbMB===2&&g.zwSeltenAbMB===5&&g.zwGrossMin===0.02}));
@@ -163,6 +165,59 @@ for(const mode of ['fs','nofs']){
  t=await hw(page);ok(m,`210 MB mit Standardgrenzen → gespeichert in ${dt} s, Hinweis „ca. 210 MB“`,await page.evaluate(()=>!RITL_DOC.geaendert)&&/210 MB/.test(t));
  await page.close();
  ok(m,'keine JS-Fehler',errs.length===0);if(errs.length)console.log(errs);
+ await ctx.close()}
+// ── ritl-doc 1.3 (A-180): Fehler aus dem Tool nie als unbehandelte Promise-Rejection; Fremdwerte mit "'<> escaped – hell und dunkel ──
+if(!NUR||NUR==='fehler'){const m='fehler';const ctx=await b.newContext({viewport:{width:1280,height:860}});await ctx.addInitScript(MOCK);
+ await ctx.addInitScript(()=>{window.__REJ=[];addEventListener('unhandledrejection',e=>window.__REJ.push(String(e.reason&&e.reason.message||e.reason)));
+  if(localStorage.getItem('__ladenfehler'))window.T_LADENFEHLER=localStorage.getItem('__ladenfehler')});
+ const page=await ctx.newPage();const errs=[];page.on('pageerror',e=>errs.push(e.message));page.on('console',c=>{if(c.type()==='error'&&!/Failed to load resource/.test(c.text()))errs.push('console: '+c.text())}); // Netzwerk (Logo/Fonts offline) zählt nicht
+ await page.goto(URL0);await page.waitForFunction(()=>window.TEST_BEREIT&&window.RITL_DOC);await page.waitForSelector('#rdoc-start[open]',{timeout:5000}).catch(()=>{});
+ await page.click('#rdoc-sb [data-a="neu"]');await page.fill('#t-titel','Projekt A');
+ await page.click('#ritl-doc-unt');await page.waitForFunction(()=>!RITL_DOC.geaendert,null,{timeout:5000});
+ const toastTxt=()=>page.evaluate(()=>document.getElementById('rdoc-toast').textContent);
+ // 1) Tool weist die Datei beim Öffnen ab (wie WALK360 bei neuerem Format)
+ await page.evaluate(()=>{window.T_LADENFEHLER='Diese Projektdatei stammt aus einer neueren Version (Format 9).'});await page.fill('#t-titel','Projekt A geändert');
+ await page.click('#ritl-doc-auf');await page.waitForSelector('#rdoc-frage[open]');await page.click('#rdoc-ff [data-k="nein"]');await page.waitForTimeout(600);
+ ok(m,'Öffnen: laden verwirft → Meldung, keine unbehandelte Rejection, offenes Projekt bleibt',/neueren Version \(Format 9\)/.test(await toastTxt())&&await page.evaluate(()=>!window.__REJ.length&&RITL_DOC.offen&&T.titel==='Projekt A geändert'&&RITL_DOC.geaendert));
+ // 2) Strg+O ebenso
+ await page.evaluate(()=>{T.titel='x';document.dispatchEvent(new Event('test:change'))});await page.evaluate(()=>RITL_DOC.speichern());
+ await page.keyboard.press('Control+o');await page.waitForTimeout(600);
+ ok(m,'Strg+O: laden verwirft → keine unbehandelte Rejection',await page.evaluate(()=>!window.__REJ.length));
+ // 3) leer() wirft (Neu im Header)
+ await page.evaluate(()=>{window.T_LADENFEHLER='';window.T_LEERFEHLER='leer kaputt'});await page.click('#ritl-doc-neu');await page.waitForTimeout(400);
+ ok(m,'Neu: leer() wirft → „Neues Projekt: leer kaputt“, keine Rejection, Rückgabe false',/Neues Projekt: leer kaputt/.test(await toastTxt())&&await page.evaluate(async()=>!window.__REJ.length&&(await RITL_DOC.neu())===false));
+ await page.evaluate(()=>{window.T_LEERFEHLER=''});
+ // 4) Wiederherstellen schlägt fehl → Meldung, Startbildschirm, Zwischenspeicher bleibt (nächster Start fragt erneut)
+ await page.fill('#t-titel','Ungespeichert');await page.evaluate(()=>RITL_DOC._zwischen());await page.waitForTimeout(300);
+ await page.evaluate(()=>localStorage.setItem('__ladenfehler','Format 9 – bitte aktualisieren'));
+ page.removeAllListeners('dialog');page.on('dialog',d=>d.accept());await page.goto(URL0);await page.waitForFunction(()=>window.TEST_BEREIT&&window.RITL_DOC);
+ await page.waitForSelector('#rdoc-frage[open] [data-k="ok"]',{timeout:5000});await page.click('#rdoc-ff [data-k="ok"]');
+ await page.waitForSelector('#rdoc-start[open]',{timeout:5000}).catch(()=>{});
+ ok(m,'Wiederherstellen verwirft → „Wiederherstellen: …“, Startbildschirm, keine Rejection',/Wiederherstellen: Format 9/.test(await toastTxt())&&await page.evaluate(()=>!window.__REJ.length&&document.getElementById('rdoc-start').open));
+ await page.evaluate(()=>localStorage.removeItem('__ladenfehler'));await page.goto(URL0);await page.waitForFunction(()=>window.TEST_BEREIT&&window.RITL_DOC);
+ const wieder=await page.waitForSelector('#rdoc-frage[open] [data-k="ok"]',{timeout:5000}).then(()=>true).catch(()=>false);
+ if(wieder){await page.click('#rdoc-ff [data-k="ok"]');await page.waitForTimeout(400)}
+ ok(m,'Zwischenspeicher blieb erhalten → nächster Start stellt „Ungespeichert“ her',wieder&&await page.evaluate(()=>T.titel==='Ungespeichert'&&RITL_DOC.geaendert));
+ // 5) Fremdwerte "'<> in Zuletzt geöffnet, Ordner-Vorgabe (ritl-bk-Lizenz) – nichts wird ausgeführt, Text bleibt lesbar
+ const BOES=`A"B'C<img src=x onerror="window.__X=1">&D`;
+ await page.evaluate(async b=>{await RITL_DOC.zuletztImport([{name:b,datei:b+'.test.ritl',ordner:'O'+b,zeit:new Date().toISOString()}]);
+  localStorage.setItem('riemer-test-bklic',JSON.stringify({ordner:{name:b,link:"https://example.org/a?b='x'&c=\"y\"<z>"}}));localStorage.removeItem('riemer-test-doc-ordner-hinweis');RITL_DOC._state()},BOES);
+ await page.evaluate(()=>{RITL_DOC.schliessen()});if(await page.waitForSelector('#rdoc-frage[open] [data-k="nein"]',{timeout:2000}).then(()=>true).catch(()=>false))await page.click('#rdoc-ff [data-k="nein"]');
+ await page.waitForSelector('#rdoc-start[open]',{timeout:5000}).catch(()=>{});
+ const zl=await page.evaluate(()=>{const sb=document.getElementById('rdoc-sb');const b=sb.querySelector('.zo');return{img:sb.querySelectorAll('img').length,txt:b&&b.querySelector('b').textContent,d:b&&b.dataset.d,t:b&&b.title}});
+ ok(m,'Zuletzt geöffnet: Name/Datei mit "\'<> nur als Text (kein img, Attribute intakt)',zl.img===0&&zl.txt===BOES&&zl.d===BOES+'.test.ritl'&&zl.t===BOES+'.test.ritl'&&await page.evaluate(()=>!window.__X));
+ for(const th of ['hell','dunkel']){await page.evaluate(t=>RITLUI.theme(t==='dunkel'?'dark':'light'),th);await page.waitForTimeout(150);await page.screenshot({path:`${OUT}/fehler-zuletzt-${th}.png`})}
+ await page.evaluate(()=>RITLUI.theme('light'));
+ await page.click('#rdoc-sb [data-a="neu"]');await page.fill('#t-titel','Y');
+ await page.click('#ritl-doc-unt');const tip=await page.waitForSelector('#rdoc-frage[open] .tip',{timeout:3000}).then(()=>true).catch(()=>false);
+ const ov=tip?await page.evaluate(()=>{const t=document.querySelector('#rdoc-fb .tip'),a=t.querySelector('a');return{img:t.querySelectorAll('img').length,href:a&&a.getAttribute('href'),name:t.querySelector('b')&&t.querySelector('b').textContent}}):{};
+ ok(m,'Ordner der Firma: Name und https-Link mit "\'<> escaped, Link unverändert',tip&&ov.img===0&&ov.href==="https://example.org/a?b='x'&c=\"y\"<z>"&&ov.name==='„'+BOES+'“'&&await page.evaluate(()=>!window.__X));
+ for(const th of ['hell','dunkel']){await page.evaluate(t=>RITLUI.theme(t==='dunkel'?'dark':'light'),th);await page.waitForTimeout(150);await page.screenshot({path:`${OUT}/fehler-ordner-${th}.png`})}
+ await page.evaluate(()=>RITLUI.theme('light'));if(tip)await page.click('#rdoc-ff [data-k="abbr"]');
+ await page.evaluate(()=>{localStorage.setItem('riemer-test-bklic',JSON.stringify({ordner:{name:'X',link:'javascript:window.__X=1'}}));localStorage.removeItem('riemer-test-doc-ordner-hinweis')});
+ await page.click('#ritl-doc-unt');await page.waitForTimeout(400);
+ ok(m,'Ordner-Vorgabe mit javascript:-Link wird ignoriert (kein Hinweis, kein Link)',await page.evaluate(()=>!document.querySelector('#rdoc-fb .tip a[href^="javascript"]')&&!window.__X));
+ ok(m,'keine Seitenfehler/Konsolenfehler, keine unbehandelte Rejection',!errs.length&&await page.evaluate(()=>!window.__REJ.length));if(errs.length)console.log(errs);
  await ctx.close()}
 await b.close();SRV.stop();
 fs.writeFileSync(OUT+'/ergebnis.txt',res.join('\n'));process.exitCode=res.some(x=>x.startsWith('✗'))?1:0;

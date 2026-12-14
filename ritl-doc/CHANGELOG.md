@@ -2,6 +2,28 @@
 
 Baustein für Tools vom Typ „Dokument“: Projekte als eigene Datei `<Projektname>.<tool>.ritl`. Neueste Version oben.
 
+## 1.3 · 14.12.2026 · DEV
+Auftrag A-180 (Fund aus der Abnahme A-176, WALK360).
+
+**Behoben**
+- **Keine unbehandelte Promise-Rejection mehr:** Wies das Tool eine Projektdatei in `laden()` ab (z. B. WALK360 bei einer Datei aus einer neueren Version), lief der Fehler beim Öffnen ungefangen durch. Jetzt erscheint die Meldung des Tools als Hinweis und das bisher offene Projekt bleibt unverändert.
+- Gleiches für alle anderen Wege: Header-Knöpfe, Strg+S/Strg+O, Startbildschirm, Esc, „Wiederherstellen“ beim Start, Übernahme – Fehler aus `laden`/`leer`/`daten`/`dateien` werden gemeldet („Neues Projekt: …“, „Speichern: …“), die API liefert `false`.
+- „Wiederherstellen“ misslingt → der Zwischenspeicher bleibt erhalten (vorher gelöscht), der nächste Start fragt erneut.
+
+**Geändert – Verhalten für einbettende Tools**
+- Die öffentlichen Aufrufe `RITL_DOC.neu/oeffnen/speichern/speichernUnter/schliessen/uebernehmen/startbild/zuletztImport` **werfen nicht mehr**: Bei einem Fehler zeigt ritl-doc die Meldung und liefert `false`. Wer bisher selbst mit `try/catch` gemeldet hat, bekommt sonst zwei Meldungen – dann `e.ritlGemeldet = true` setzen (bzw. die eigene Meldung weglassen).
+- Rückfrage „Nicht gespeicherte Änderungen“ → „Speichern“ schlägt fehl: Meldung „Speichern: …“, der Vorgang (Neu/Öffnen/Schließen) bricht ab.
+
+**Neu**
+- Adapter: `e.ritlGemeldet = true` im Fehler unterdrückt die zweite Meldung, wenn das Tool selbst schon gemeldet hat.
+- Rundlauf um den Fehler-Teil erweitert (9 Schritte, auch Fremdwerte mit `"'<>` und `javascript:`-Link, hell/dunkel); `RDOC_NUR=fehler|groesse|fs` für einzelne Teile; Versionsprüfungen RITL-UI/ritl-bk als „mindestens“.
+
+**Geprüft, unverändert**
+- `esc` maskiert `& < > " '`; der Link „Ordner der Firma“ wird nur mit `https://` gezeigt – kein href ohne Schema-Prüfung.
+
+**Unverändert**
+- API und Dateiformat (`format:1`).
+
 ## 1.2 · 26.11.2026 · DEV
 **Geändert**
 - **Startbildschirm und Rückfragen als überlagernde Ebene gekennzeichnet** (`data-ritl-overlay`): Mit RITL-UI 1.7 scrollt die Seite dahinter nicht mehr – weder Rad noch Touch noch Tastatur. `overscroll-behavior:contain` nur im Inhalt.
