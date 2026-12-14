@@ -130,6 +130,11 @@ window.RITL_BK = {
    (C3 ohne Wahl, Wahl B2 + zweites Gerät, Maximum, A1, C3 mit Datei, Stand löschen, alte Backup-Dateien, Offline, Vorschau, Hell/Dunkel, 1920/1280/390).
 
 
+## 2.16 – Härtung (A-180)
+
+`esc` maskiert zusätzlich `'` (`&#39;`); die Stand-Nummer (`rev`) aus der Ordner-Datei bzw. vom Server wird im Konfliktdialog maskiert eingesetzt.
+Adapter und Verhalten unverändert.
+
 ## Neu in 2.15 – `zentralMax` (optional)
 
 `zentralMax:'settings'` im Adapter begrenzt die **zentrale** Stufe (C · Server und zentrales Backup) auf Stufe 1 · settings – für Tools mit Kundendaten (z. B. IPC.ritl). Lokal (A) und Ordner (B) bleiben bis zum Lizenz-Maximum frei. Das Einrichtungsfenster sperrt am Server datenbank/storage mit dem Hinweis „Kundendaten bleiben lokal“. Ohne den Schalter verhält sich der Baustein wie 2.14.

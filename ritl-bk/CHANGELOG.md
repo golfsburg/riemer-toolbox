@@ -2,6 +2,19 @@
 
 Zentraler Backup-Baustein aller RIEMER Tools (Regel S-17). Neueste Version oben.
 
+## 2.16 · 14.12.2026 · DEV
+Auftrag A-180 (Sicherheitsprüfung der gemeinsamen Bausteine).
+
+**Geändert**
+- **`esc` maskiert auch `'`** (`&#39;`) – alle Einsetzungen bleiben HTML, keine sichtbare Änderung.
+- Konfliktdialog („Neuerer Stand im Ordner / am Server“): die Stand-Nummer wird maskiert eingesetzt (Härtung; aus der Ordner-Datei kommt sie bereits als Zahl).
+
+**Geprüft, unverändert**
+- Link „Ordner der Firma“ nur mit `https://`; Datei- und Standnamen maskiert; Downloads nur über Blob-Adressen.
+
+**Unverändert**
+- Adapter, Datenformat und Verhalten wie 2.15.
+
 ## 2.15 · 06.12.2026 · DEV
 **Neu**
 - **Adapter-Schalter `zentralMax:'settings'`:** Das Tool kann die zentrale Stufe (Server/zentrales Backup, Datenquelle C) auf Stufe 1 · settings begrenzen. Lokal und Ordner bleiben bis zum Lizenz-Maximum frei. Für Tools mit Kundendaten (IPC.ritl), die nie zentral gesichert werden dürfen.
