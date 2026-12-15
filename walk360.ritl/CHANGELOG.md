@@ -3,6 +3,10 @@
 360°-Rundgang aus Insta360-Fotos mit Pfeil-Navigation · #ritl_walk360
 Neueste Version oben.
 
+## V1.0.1 · 15.12.2026 · DEV
+**Geändert**
+- Gleicher Stand wie Beta V1.0 – neue Dev-Version, damit Dev-Lizenzen wieder den Kanal dev bekommen.
+
 ## V1.0 · 15.12.2026 · BETA
 Freigabe-Fassung aus DEV V0.3.5 – fasst die DEV-Versionen V0.1.0 bis V0.3.5 zusammen (Details in den Einträgen darunter).
 
