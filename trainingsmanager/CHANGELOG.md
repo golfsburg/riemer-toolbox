@@ -2,6 +2,17 @@
 
 Neueste Version oben.
 
+## V3.5.3 · 15.12.2026 · DEV
+**Geändert**
+- **Handy ohne Zoom:** Auswahlfelder und Eingaben am Touch-Gerät in 16 px – iOS zoomt beim Antippen (Tempo, Entscheidung, Ansicht) nicht mehr hinein.
+- **Safe-Area:** `viewport-fit=cover`; Inhalt, Menüband und Fuß halten im Querformat Abstand zur Notch.
+- **Tippziele ≥ 44 px am Touch-Gerät:** Kopfknöpfe („‹ Toolbox“, Speicher, Neu, Vollbild), Reiter, Knöpfe und Auswahlfelder in den Bedienleisten, Zeitleiste, „Übungsbeschreibung“; Checkboxen 22 px.
+- **Reiter mit Verlaufskante** links/rechts, solange weitere Reiter außerhalb liegen (wie beim Menüband).
+- Tastatur-Hinweis („Leertaste = Play/Pause …“) wird am Touch-Gerät ausgeblendet.
+
+**Neu**
+- **Bewegung (3D):** Knopf „↺ Ansicht“ setzt die gedrehte Ansicht zurück (bisher nur per Doppeltippen).
+
 ## V3.5.2 · 27.11.2026 · DEV
 **Neu**
 - **Bereichsfarben (Regel S-28, Rollout R-24):** Boxen zeigen ihre Funktion mit einer von vier Farben. Zone a (Blau): Übersichtskarten · Zone b (Laubgrün): Bedienleisten, Eingabe und Taktiktafel-Formulare · Zone c (Bernstein): Übungsbeschreibung · Zone d (Violett): Einstellungen/Optionen. Höchstens drei Zonen je Ansicht, kein Rot.
