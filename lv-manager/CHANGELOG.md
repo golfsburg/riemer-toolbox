@@ -3,6 +3,14 @@
 Leistungsverzeichnisse nach ÖNORM A 2063 mit Materiallisten, Bieterangeboten und ONLV-Export · #ritl_lv
 Neueste Version oben. Versionen ≤ V9.2 nachträglich rekonstruiert (aus `tool_versions` und den Quellen-ZIPs).
 
+## V10.1.10 · 15.12.2026 · DEV
+Materialpaket: Länge in die Spalte „Länge“ der Materialliste (A-219, Befund Peter 15.12.2026).
+
+**Behoben**
+- **Längen aus dem Materialpaket** („Länge mm“, z. B. I-Montageträger 2235 / 1042 / 2185 mm) stehen jetzt in der Spalte **„Länge“** der Materialliste – in Positionen, Angebot und Export. Einheit bleibt Stk, Menge = Stück (z. B. 2 bei 845 mm); gleiche Artikelnummer mit anderer Länge bleibt eine eigene Zeile. Der Text-Zusatz „· L=… mm“ entfällt dafür.
+- Bei diesen Zeilen in Stück ist die Länge eine **Angabe**: Das Angebot rechnet Stück × EP (nicht Stück × Länge).
+- Die Spalte für die Länge wird auch erkannt, wenn sie im Paket nur „Länge“ heißt.
+
 ## V10.1.9 · 15.12.2026 · DEV
 Materialpaket: Schienen in Stück je Länge (A-219, Entscheidung Peter 15.12.2026).
 
