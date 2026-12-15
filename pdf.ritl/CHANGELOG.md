@@ -3,6 +3,12 @@
 PDF-Dokumente aus Lesezeichen-Abschnitten und Einzelseiten zusammenstellen – mit verlinktem Inhaltsverzeichnis · #ritl_pdf
 Neueste Version oben. Versionen ≤ V1.3 nachträglich rekonstruiert (aus `tool_versions` und Entwicklungsverlauf).
 
+## V2.4.3 · 15.12.2026 · DEV
+**Geändert**
+- **Abschnitts-Agenda wie in AGENDA.ritl DECK (A-213):** Der Schalter heißt jetzt „Abschnitts-Agenda vor jedem Abschnitt“. Vor jedem Abschnitt steht das Inhaltsverzeichnis mit **allen** Abschnitten, der jetzt folgende ist farbig hervorgehoben (Fläche und Randstrich in der Akzentfarbe), die übrigen sind gedämpft (graue Nummer, normale Schrift). Alle Einträge sind verlinkt und springen auf die Abschnitts-Agenda des jeweiligen Abschnitts. Bei vielen Abschnitten erscheint – wie in DECK – die Seite des Inhaltsverzeichnisses, auf der der Abschnitt steht. Die Liste der Unterpunkte bzw. Seiten je Abschnitt (V2.4.1/V2.4.2) entfällt.
+- Symbole wie in DECK: Balken-Symbol auf jeder Seite → Abschnitts-Agenda des eigenen Abschnitts, Haus auf der Abschnitts-Agenda → Inhaltsverzeichnis.
+- Storyboard-Karten zeigen die Abschnitts-Agenda; Seitenzahlen im Inhaltsverzeichnis-Vorschaubild berücksichtigen die Zwischenseiten. Hilfe angepasst.
+
 ## V2.4.2 · 15.12.2026 · DEV
 **Neu**
 - **Projektdatei: Quelldateien mitspeichern oder nur Verweise (A-213):** Unter 03 Ausgabe › Projektdatei wählst du, ob die Quell-PDFs in der `.pdf.ritl`-Datei stecken (Standard wie bisher, mit Anzeige der Größe) oder **nur Verweise** gespeichert werden – Dateiname und, bei Online-PDFs, der Link. Beim Öffnen ohne eingebettete Datei werden Online-PDFs automatisch über ihren Link neu geladen; lokale Dateien sucht PDF.ritl im verbundenen Ordner, sonst steht „Auswahl wartet auf … Datei(en)“ mit „Dateien nachladen“ – danach ist die Zusammenstellung vollständig wiederhergestellt. Der Link eines Online-PDFs wird jetzt auch beim Mitspeichern im Projekt vermerkt.
