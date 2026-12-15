@@ -3,6 +3,10 @@
 GPS-Tracks (GPX) lokal im Browser in 2D und 3D darstellen, analysieren, bearbeiten und animieren · #ritl_track
 Neueste Version oben. Versionen ≤ V1.9 in Google AI Studio entwickelt und nachträglich zusammengefasst (keine Einzelstände erhalten).
 
+## V3.4.1 · 15.12.2026 · DEV
+**Geändert**
+- Dev-Folgeversion nach der Beta V3.4: gleicher Stand wie V3.4, nur Versionsnummer. Weitere Entwicklung ab hier.
+
 ## V3.4 · 15.12.2026 · BETA
 Freigabe-Fassung aus DEV V3.3.40 – fasst die DEV-Versionen V3.3.1 bis V3.3.40 seit Beta V3.3 zusammen (Details in den Einträgen darunter).
 
