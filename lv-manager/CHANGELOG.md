@@ -3,6 +3,16 @@
 Leistungsverzeichnisse nach ÖNORM A 2063 mit Materiallisten, Bieterangeboten und ONLV-Export · #ritl_lv
 Neueste Version oben. Versionen ≤ V9.2 nachträglich rekonstruiert (aus `tool_versions` und den Quellen-ZIPs).
 
+## V10.1.5 · 15.12.2026 · DEV
+Manuelle Produkte unter KUNDEN pflegen, Bieterangebot › Preise schlank, Prüfen zeigt offene Treffer (A-216, Nacharbeit).
+
+**Neu**
+- **KUNDEN › Kundenpreisliste:** Manuelle Produkte stehen oben, sind als „manuell“ gekennzeichnet (auch im Export, Spalte „Manuell“) und lassen sich dort **bearbeiten** (Material, Kurztext, Rabattgruppe, Listpreis, Nettopreis, PE) und **löschen** (mit Rückfrage). Hinzufügen über **„+ Neu“** oder „Produkte aus Excel einfügen“. Importierte Einträge bleiben nur lesbar.
+
+**Geändert**
+- **Bieterangebot › Preise:** Die Knöpfe „+ Neu“, „Export“ und „Löschen“ entfallen; die Tabelle ist nur noch eine Ansicht. Es bleibt „Produkte aus Excel einfügen“. Bei manuellen Produkten (Kürzel „M“) führt der Stift zum Kunden unter KUNDEN, wo sie bearbeitet und gelöscht werden.
+- **Prüfen (Befestigung/Brandschutz):** Standardmäßig nur **offene Treffer** – Positionen mit Stichwort- bzw. LG-Treffer, denen noch nichts zugeordnet ist. „Zugeordnet“ heißt: Materialliste mit mindestens einem Artikel (Zeile mit Art.-Nr.); im Bieterangebot zusätzlich Materialwert der Position > 0 (mindestens ein Preis gefunden). Schalter **„alle Treffer anzeigen“**; Zähler „offen x von y“.
+
 ## V10.1.4 · 15.12.2026 · DEV
 Manuelle Produkte beim Import der Kundenpreisliste (A-216, Nacharbeit).
 
