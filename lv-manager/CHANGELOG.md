@@ -3,6 +3,20 @@
 Leistungsverzeichnisse nach ÖNORM A 2063 mit Materiallisten, Bieterangeboten und ONLV-Export · #ritl_lv
 Neueste Version oben. Versionen ≤ V9.2 nachträglich rekonstruiert (aus `tool_versions` und den Quellen-ZIPs).
 
+## V10.1.2 · 15.12.2026 · DEV
+Kunde und Preisliste 1:1 über die Kundennummer (A-216, Nacharbeit).
+
+**Geändert**
+- **Je Kundennummer genau eine Preisliste und je Preisliste genau ein Kunde** – die Verknüpfung läuft nur über die Kundennummer. Die Zuordnung von Hand und mehrere Listen je Kunde entfallen; im Kunden steht die eine Preisliste mit Artikelzahl, Stand und „Export XLSX“.
+- **Import einer Preisliste:** Gibt es für die Kundennummer schon eine Liste, fragt LV.ritl „Aktualisieren“ (Artikel ergänzen bzw. überschreiben) oder „Ersetzen“ – eine zweite Liste entsteht nie. Fehlt der Kunde, wird er automatisch angelegt. Ohne Kundennummer im Dateinamen fragt der Import nach ihr; ohne Nummer wird nicht importiert. Neu im Kunden: „Preisliste importieren“ (Datei einer anderen Kundennummer wird abgelehnt).
+- **Kundennummer gesperrt:** Sie wird beim Anlegen eines Kunden abgefragt (Pflicht, eindeutig) und ist danach nicht mehr änderbar, weil Angebote über sie auf die Preisliste verweisen.
+- **Kunde löschen** löscht seine Preisliste mit (mit Rückfrage).
+- Einfügen von Preisen ohne vorhandene Preisliste ist gesperrt (zuerst eine Liste mit Kundennummer importieren).
+- Wiederherstellen führt Kunden über die Kundennummer zusammen (kein doppelter Kunde neben einem automatisch angelegten).
+
+**Behoben / Übernahme vorhandener Daten**
+- Gibt es aus älteren Daten oder Backups **mehrere Listen je Kundennummer**, gilt die neueste. Die übrigen und **Listen ohne Kundennummer** zeigt KUNDEN unter „Preislisten prüfen“ an – mit „Export XLSX“, „Löschen“ bzw. „Kundennummer zuordnen“. Nichts wird ohne Rückfrage gelöscht.
+
 ## V10.1.1 · 15.12.2026 · DEV
 Bereich KUNDEN mit Preislisten, Rabatten, Nettopreisen und Projektrabatten (A-216).
 
