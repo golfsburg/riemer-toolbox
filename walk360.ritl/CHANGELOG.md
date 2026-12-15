@@ -3,6 +3,14 @@
 360°-Rundgang aus Insta360-Fotos mit Pfeil-Navigation · #ritl_walk360
 Neueste Version oben.
 
+## V1.0.2 · 15.12.2026 · DEV
+**Behoben**
+- **Vorhandener Stand wird nicht mehr als leer verworfen (R-32, A-200):** Liegt im Tool noch ein Stand ohne Projektdatei, bietet der Startbereich „WALK360 – Projekt“ „Mit diesem Stand weiterarbeiten“ an; **Neu** und **Öffnen …** fragen bei so einem Stand vorher nach. Nur ein leeres Tool startet ein neues Projekt ohne Rückfrage.
+- Als Stand zählen Standpunkte, Fotos, Anhänge, Titel/Ordner, Plan-Ursprung oder geänderte Projekt-Einstellungen; Kennungen und Zeitstempel nicht.
+
+**Geändert**
+- Baustein ritl-doc 1.3 → 1.4.2 (Regel S-35), Projekt-Adapter mit eigener Leer-Prüfung (`istLeer`).
+
 ## V1.0.1 · 15.12.2026 · DEV
 **Geändert**
 - Gleicher Stand wie Beta V1.0 – neue Dev-Version, damit Dev-Lizenzen wieder den Kanal dev bekommen.

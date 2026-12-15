@@ -3,6 +3,14 @@
 Kompakter 3D-Viewer und -Editor im Browser für den 3D-Druck · #ritl_mesh
 Neueste Version oben. V1.0–V1.8 als Einzeldatei entwickelt (nicht in der Toolbox veröffentlicht).
 
+## V2.9.2 · 15.12.2026 · DEV
+**Behoben**
+- **Esc im Startdialog löscht keinen Stand mehr (R-32, A-200):** Liegt im Tool noch ein Stand ohne Projektdatei, geht es nach Esc im Startdialog „MESH – Projekt“ damit weiter – als ungespeichertes Projekt („• Neues Projekt“), nichts wird geleert. Nur ein leeres Tool startet ein neues Projekt ohne Rückfrage. **Neu** und **Öffnen …** fragen bei so einem Stand vorher nach.
+- Als Stand zählen Modelle, Geometrien, umbenannte oder weitere Modellbereiche, Exportname oder geändertes Druckbett/Material; Kennungen und Zeitstempel nicht.
+
+**Geändert**
+- Baustein ritl-doc 1.3 → 1.4.2 (Regel S-35), Projekt-Adapter mit eigener Leer-Prüfung (`istLeer`).
+
 ## V2.9.1 · 15.12.2026 · DEV
 Inhalt wie V2.9 (Beta) – neue Dev-Version, damit Dev-Lizenzen wieder dev bekommen.
 
