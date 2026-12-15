@@ -1,5 +1,14 @@
 # CHANGELOG – SCORE.ritl (fcpf-ergebnisse)
 
+## V2.2.5 · 15.12.2026 · DEV
+Mobil-Verbesserungen aus der Analyse A-202, Punkt 5 (A-207).
+
+**Geändert**
+- **Mehr Platz beim Scrollen am Handy:** Die Filterleiste (Mannschaften, Export, Sprungleiste) klappt beim Herunterscrollen weg und kommt beim Hochscrollen sofort wieder. Gilt bis 620 px Breite und im Querformat; am Desktop bleibt sie fest.
+- **Querformat:** Der Kopf (SCORE.ritl) scrollt mit, statt oben stehen zu bleiben. Beim Lesen bleibt so die ganze Höhe für den Inhalt (vorher waren 156 von 343 px belegt).
+- **Mannschafts-Chips:** Am Handy 44 px hoch; eine Verlaufskante am Rand zeigt, dass links oder rechts weitere Mannschaften liegen. Auch die Sprungleiste (Überblick, Mannschaften …) hat bei Touch 44 px hohe Tippziele.
+- **Fenster als Bottom-Sheet bis 620 px (Regel R-17):** Anleitung, Design, Verein verwalten, Posting, Jetzt posten und Export öffnen sich am Handy unten über die volle Breite, mit Abstand zur Home-Leiste; die Knöpfe unten sind 46 px hoch und teilen sich die Breite. Am Desktop und im Querformat wie bisher.
+
 ## V2.2.4 · 15.12.2026 · DEV
 Mobil-Verbesserungen aus der Analyse A-202, Punkt 3 (A-205).
 
