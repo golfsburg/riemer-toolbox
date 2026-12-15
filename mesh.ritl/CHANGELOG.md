@@ -3,6 +3,9 @@
 Kompakter 3D-Viewer und -Editor im Browser für den 3D-Druck · #ritl_mesh
 Neueste Version oben. V1.0–V1.8 als Einzeldatei entwickelt (nicht in der Toolbox veröffentlicht).
 
+## V2.9.1 · 15.12.2026 · DEV
+Inhalt wie V2.9 (Beta) – neue Dev-Version, damit Dev-Lizenzen wieder dev bekommen.
+
 ## V2.9 · 15.12.2026 · BETA
 Freigabe-Fassung aus DEV V2.8.5 – fasst die DEV-Versionen V2.2 bis V2.8.5 zusammen (Details in den Einträgen darunter).
 
