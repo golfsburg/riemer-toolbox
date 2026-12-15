@@ -3,6 +3,11 @@
 Projektmanagement: Projekt-Portfolio mit Gewerken, Anwendungen und Businesses (Lead › Spezifikation Opportunity › Spezifikation › Opportunity), Umsatzplan, Dashboard und Zeitplan · #ritl_pm
 Neueste Version oben. Versionen ≤ V1.1 nachträglich rekonstruiert (Projektmanager V1.x, selbstspeichernde HTML-Datei).
 
+## V3.3.1 · 15.12.2026 · DEV
+
+**Geändert**
+- Dev-Folgeversion nach der Freigabe-Fassung V3.3 (Beta): Inhalt wie V3.3, nur Versionsnummer – Ausgangspunkt für die weitere Entwicklung.
+
 ## V3.3 · 15.12.2026 · BETA
 Freigabe-Fassung aus DEV V3.2.2 – fasst die DEV-Versionen V3.1.1 bis V3.2.2 seit Stabil V3.1 zusammen (Details in den Einträgen darunter).
 

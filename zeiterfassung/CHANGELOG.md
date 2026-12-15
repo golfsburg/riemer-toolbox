@@ -3,6 +3,11 @@
 Projektzeiten erfassen, Timer und manuelle Einträge, Auswertung, Excel/CSV-Datei-Modus · #ritl_zeit (bis V3.7: Zeiterfassung.ritl · #ritl_zeiterfassung)
 Neueste Version oben. Versionen ≤ V3.1 nachträglich aus dem Changelog im Tool rekonstruiert (V1.0–V2.3: 17.07.2026).
 
+## V3.9.1 · 15.12.2026 · DEV
+
+**Geändert**
+- Dev-Folgeversion nach der Freigabe-Fassung V3.9 (Beta): Inhalt wie V3.9, nur Versionsnummer – Ausgangspunkt für die weitere Entwicklung.
+
 ## V3.9 · 15.12.2026 · BETA
 Freigabe-Fassung aus DEV V3.8.8 – fasst die DEV-Versionen V3.4 bis V3.8.8 seit Beta V3.3 zusammen (Details in den Einträgen darunter).
 

@@ -3,6 +3,11 @@
 Beziehungs- und Stakeholder-Map für Firmen, Ansprechpartner, Projekte und Gewerke · #ritl_stake
 Neueste Version oben.
 
+## V2.7.1 · 15.12.2026 · DEV
+
+**Geändert**
+- Dev-Folgeversion nach der Freigabe-Fassung V2.7 (Beta): Inhalt wie V2.7, nur Versionsnummer – Ausgangspunkt für die weitere Entwicklung.
+
 ## V2.7 · 15.12.2026 · BETA
 Freigabe-Fassung aus DEV V2.6.11 – fasst die DEV-Versionen V2.6.1 bis V2.6.11 seit Stabil V2.6 zusammen (Details in den Einträgen darunter).
 

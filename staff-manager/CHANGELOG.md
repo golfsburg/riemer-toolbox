@@ -2,6 +2,11 @@
 
 Personalplanung & Teamstruktur · #ritl_staff · Tool-Typ Datenbank
 
+## V1.1.1 · 15.12.2026 · DEV
+
+**Geändert**
+- Dev-Folgeversion nach der Freigabe-Fassung V1.1 (Beta): Inhalt wie V1.1, nur Versionsnummer – Ausgangspunkt für die weitere Entwicklung.
+
 ## V1.1 · 15.12.2026 · BETA
 Freigabe-Fassung aus DEV V1.0.19 – fasst die DEV-Versionen V1.0.0 bis V1.0.19 zusammen (Details in den Einträgen darunter).
 
