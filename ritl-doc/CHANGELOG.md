@@ -2,6 +2,44 @@
 
 Baustein für Tools vom Typ „Dokument“: Projekte als eigene Datei `<Projektname>.<tool>.ritl`. Neueste Version oben.
 
+## 1.4.2 · 15.12.2026 · DEV
+Nachprüfung A-198 – betrifft nur Tools **ohne** `istLeer()` (Notnagel), jetzt fail-safe.
+
+**Behoben**
+- **Notnagel konnte noch ohne Rückfrage leeren:** Unter Schlüsseln wie `zeit`, `datum`, `typ`, `app` wurden ganze Objekte/Listen übergangen, Zahlen und `true` zählten nicht als Inhalt (z. B. `{betrag:5}`, `{aktiv:true}`). Jetzt sind nur noch **einzelne Text-Werte** unter diesen Schlüsseln Nebensache; Zahlen ≠ 0, `true`, Objekte und Listen darunter sind Inhalt.
+- Ohne gemerkten Leer-Stand gilt nur ein **eindeutig leeres** Tool als leer (auch Text in den Einstellungen zählt) – lieber einmal zu oft fragen.
+
+**Geändert**
+- Testseite: `istLeer()` standardmäßig (wie ein regelkonformes Tool), Notnagel mit `?ohneistleer=1`; neue Fälle `?zahl=`, `?aktiv=1`, `?datumobj=1`, `?ohneeinst=1`. Rundlauf `RDOC_NUR=esc` 33 Prüfungen.
+
+## 1.4.1 · 15.12.2026 · DEV
+Nacharbeit aus der Abnahme A-198.
+
+**Behoben**
+- **Leeres Tool → wieder `leer()`:** Esc, Speichern ohne Projekt und Start mit `start: false` riefen in 1.4 bei leerem Tool `leer()` nicht mehr auf (Standardwerte fehlten, anders als in 1.3). Jetzt wie bisher ein neues leeres Projekt über `leer()` – es geht dabei nichts verloren.
+- **Einstellungen zählen als Stand:** Ohne `istLeer()` prüft ritl-doc jetzt `daten()` **und** `einstellungen()` – ein Stand nur in den projektbezogenen Einstellungen wird nicht mehr ohne Rückfrage geleert.
+- **Keine unnötigen Rückfragen mehr durch Kennungen und Zeitstempel:** Felder wie `id`, `version`, `erstellt`, `datum`, `zeit` und reine Datums-/Uhrzeit-Texte zählen beim Vergleich nicht als Inhalt (vorher galt ein leeres Tool mit Zufalls-ID nach dem Neuladen als „Stand“).
+
+**Geändert**
+- `istLeer()` im Adapter ist **Pflicht** (Regel S-35, Rollout R-32) und deckt Daten, Einstellungen und Dateien ab; Vergleich/Schätzung bleiben nur als Notnagel.
+- Rundlauf `RDOC_NUR=esc` um die Fälle M1–M3 erweitert (25 Prüfungen); Testseite `?einst=…`, Kennung/Zeitstempel in `daten()`.
+
+## 1.4 · 15.12.2026 · DEV
+Auftrag A-198 (Fund aus der Prüfung A-197, AGENDA).
+
+**Behoben**
+- **Esc im Startbildschirm löscht keinen Stand mehr:** Bisher löste Esc im Dialog „<Tool> – Projekt“ „Neues Projekt“ aus – ohne offenes Projekt ohne Rückfrage, und `leer()` leerte einen Stand, der noch im Tool lag (z. B. lokal gesichert, nach „Verwerfen“ des Zwischenspeichers). Jetzt geht es mit diesem Stand als ungespeichertes Projekt weiter („• Neues Projekt“, Zwischenspeicher läuft); nur bei leerem Tool entsteht ein neues leeres Projekt.
+- **Neues Projekt / Öffnen / Zuletzt geöffnet** fragen bei so einem Stand nach: „Nicht gespeicherter Stand“ – Verwerfen · Abbrechen · Speichern (speichert den Stand als Projektdatei, danach geht es weiter).
+- **Speichern / Strg+S / Speichern unter** ohne offenes Projekt speichern den vorhandenen Stand – vorher wurde zuerst geleert und ein leeres Projekt gespeichert. Gleiches beim Start mit `start: false`.
+
+**Neu**
+- Startbildschirm: Hinweis „Im Tool liegt noch ein Stand …“ mit Knopf **„Mit diesem Stand weiterarbeiten“** (auch für Touch ohne Esc).
+- Adapter **`istLeer()`** (empfohlen): meldet genau, ob das Tool leer ist (Standardwerte zählen nicht). Ohne `istLeer()` vergleicht ritl-doc mit dem Stand direkt nach dem letzten `leer()` (je Browser gemerkt), sonst schätzt es (Text, Listen, Dateien = Inhalt) – im Zweifel fragt es nach.
+- Testseite: `?stand=Text` (Testtool startet mit eigenem Stand), `?istleer=1` (Adapter mit `istLeer()`); Rundlauf-Teil `RDOC_NUR=esc` (18 Prüfungen).
+
+**Unverändert**
+- API und Dateiformat (`format:1`). Mit offenem Projekt verhalten sich Neu/Öffnen/Schließen wie bisher.
+
 ## 1.3 · 14.12.2026 · DEV
 Auftrag A-180 (Fund aus der Abnahme A-176, WALK360).
 

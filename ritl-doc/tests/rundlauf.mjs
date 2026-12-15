@@ -124,7 +124,7 @@ if(!NUR||NUR==='groesse'){const ctx=await b.newContext({viewport:{width:1280,hei
  const dazu=async(pg,mb)=>{await pg.fill('#t-mb',String(mb));await pg.click('#t-gross')};
  const hw=pg=>pg.evaluate(()=>{const e=document.getElementById('rdoc-hinweis');return e.hidden?'':e.textContent});
  let page=await neuSeite('');
- ok(m,'Version 1.3, Standardgrenzen 200 / 500 MB / 5 min',await page.evaluate(()=>{const g=RITL_DOC.groesse;return RITL_DOC.version==='1.3'&&g.warnAbMB===200&&g.zwSeltenAbMB===500&&g.zwGrossMin===5}));
+ ok(m,'Version ≥ 1.3, Standardgrenzen 200 / 500 MB / 5 min',vGE(await page.evaluate(()=>RITL_DOC.version),'1.3')&&await page.evaluate(()=>{const g=RITL_DOC.groesse;return g.warnAbMB===200&&g.zwSeltenAbMB===500&&g.zwGrossMin===5}));
  await page.close();
  page=await neuSeite('?warnmb=2&zwmb=5&zwmin=0.02');
  ok(m,'Grenzen aus dem Adapter (warnAbMB 2 · zwSeltenAbMB 5 · zwGrossMin 0,02)',await page.evaluate(()=>{const g=RITL_DOC.groesse;return g.warnAbMB===2&&g.zwSeltenAbMB===5&&g.zwGrossMin===0.02}));
@@ -219,5 +219,105 @@ if(!NUR||NUR==='fehler'){const m='fehler';const ctx=await b.newContext({viewport
  ok(m,'Ordner-Vorgabe mit javascript:-Link wird ignoriert (kein Hinweis, kein Link)',await page.evaluate(()=>!document.querySelector('#rdoc-fb .tip a[href^="javascript"]')&&!window.__X));
  ok(m,'keine Seitenfehler/Konsolenfehler, keine unbehandelte Rejection',!errs.length&&await page.evaluate(()=>!window.__REJ.length));if(errs.length)console.log(errs);
  await ctx.close()}
+// ── ritl-doc 1.4/1.4.1 (A-198): Esc im Startbildschirm löscht nie einen vorhandenen Stand; Neu/Öffnen fragen nach ──
+if(!NUR||NUR==='esc'){const m='esc';
+ const seite=async(q)=>{q=q.replace(/^&/,'?');const ctx=await b.newContext({viewport:{width:1280,height:860}});await ctx.addInitScript(MOCK);
+  await ctx.addInitScript(()=>{window.__REJ=[];addEventListener('unhandledrejection',e=>window.__REJ.push(String(e.reason&&e.reason.message||e.reason)))});
+  const page=await ctx.newPage();page.__errs=[];page.on('pageerror',e=>page.__errs.push(e.message));
+  await page.goto(URL0+q);await page.waitForFunction(()=>window.TEST_BEREIT&&window.RITL_DOC);await page.waitForSelector('#rdoc-start[open]',{timeout:5000}).catch(()=>{});
+  page.__ctx=ctx;return page};
+ const zu=async p=>{const e=p.__errs.length||await p.evaluate(()=>window.__REJ.length);await p.__ctx.close();return !e};
+ const st=p=>p.evaluate(()=>({titel:T.titel,notiz:T.notiz,offen:RITL_DOC.offen,geaendert:RITL_DOC.geaendert,name:RITL_DOC.name,start:document.getElementById('rdoc-start').open,frage:document.getElementById('rdoc-frage').open,datei:RITL_DOC.datei}));
+ let p,s,fehlerfrei=true;
+ // 1) Stand im Tool → Startbildschirm zeigt Hinweis + Knopf → Esc → Stand bleibt, als ungespeichertes Projekt offen
+ p=await seite('?stand=Wichtig&ohneistleer=1');
+ ok(m,'Startbildschirm mit Stand: Hinweis „Mit diesem Stand weiterarbeiten“',await p.evaluate(()=>!!document.querySelector('#rdoc-sb [data-a="weiter"]')));
+ for(const [w,h,n] of [[1280,860,'1280'],[390,844,'390']])for(const th of ['hell','dunkel']){await p.setViewportSize({width:w,height:h});await p.evaluate(t=>RITLUI.theme(t==='dunkel'?'dark':'light'),th);await p.waitForTimeout(150);await p.screenshot({path:`${OUT}/esc-start-stand-${n}-${th}.png`})}
+ await p.evaluate(()=>RITLUI.theme('light'));await p.setViewportSize({width:1280,height:860});
+ await p.keyboard.press('Escape');await p.waitForTimeout(400);s=await st(p);
+ ok(m,'Esc mit Stand → Stand bleibt, Projekt offen, „•“ ungespeichert, keine Rückfrage',s.titel==='Wichtig'&&s.notiz==='Stand aus dem Tool'&&s.offen&&s.geaendert&&!s.start&&!s.frage);
+ await p.evaluate(()=>RITL_DOC._zwischen());await p.waitForTimeout(300);
+ ok(m,'… Zwischenspeicher sichert den übernommenen Stand',await p.evaluate(async()=>{const r=indexedDB.open('ritl-doc',1);const d=await new Promise(o=>r.onsuccess=()=>o(r.result));return new Promise(o=>{const q=d.transaction('kv').objectStore('kv').getAll();q.onsuccess=()=>o(q.result.some(x=>x&&x.daten&&x.daten.titel==='Wichtig'))})}));
+ fehlerfrei=await zu(p)&&fehlerfrei;
+ // 2) Knopf „Mit diesem Stand weiterarbeiten“
+ p=await seite('?stand=Wichtig&ohneistleer=1');await p.click('#rdoc-sb [data-a="weiter"]');await p.waitForTimeout(300);s=await st(p);
+ ok(m,'Knopf „Mit diesem Stand weiterarbeiten“ → Stand bleibt, Projekt offen',s.titel==='Wichtig'&&s.offen&&s.geaendert&&!s.start);fehlerfrei=await zu(p)&&fehlerfrei;
+ // 3) Neues Projekt mit Stand → Rückfrage; Esc/Abbrechen → nichts passiert; Verwerfen → leer
+ p=await seite('?stand=Wichtig&ohneistleer=1');await p.click('#rdoc-sb [data-a="neu"]');await p.waitForSelector('#rdoc-frage[open]',{timeout:3000}).catch(()=>{});s=await st(p);
+ ok(m,'Neues Projekt mit Stand → Rückfrage „Nicht gespeicherter Stand“',s.frage&&await p.evaluate(()=>/Nicht gespeicherter Stand/.test(document.getElementById('rdoc-frage').textContent)));
+ for(const th of ['hell','dunkel']){await p.evaluate(t=>RITLUI.theme(t==='dunkel'?'dark':'light'),th);await p.waitForTimeout(150);await p.screenshot({path:`${OUT}/esc-frage-stand-${th}.png`})}
+ await p.evaluate(()=>RITLUI.theme('light'));
+ await p.keyboard.press('Escape');await p.waitForTimeout(400);s=await st(p);
+ ok(m,'… Esc in der Rückfrage → Stand bleibt, Startbildschirm bleibt offen',s.titel==='Wichtig'&&!s.offen&&s.start&&!s.frage);
+ await p.click('#rdoc-sb [data-a="neu"]');await p.waitForSelector('#rdoc-frage[open]');await p.click('#rdoc-ff [data-k="abbr"]');await p.waitForTimeout(300);s=await st(p);
+ ok(m,'… Abbrechen → Stand bleibt',s.titel==='Wichtig'&&!s.offen&&s.start);
+ await p.click('#rdoc-sb [data-a="neu"]');await p.waitForSelector('#rdoc-frage[open]');await p.click('#rdoc-ff [data-k="nein"]');await p.waitForTimeout(300);s=await st(p);
+ ok(m,'… Verwerfen → neues leeres Projekt',s.titel===''&&s.notiz===''&&s.offen&&!s.geaendert&&!s.start);fehlerfrei=await zu(p)&&fehlerfrei;
+ // 4) Neues Projekt mit Stand → Speichern → Datei mit dem Stand, danach neues leeres Projekt
+ p=await seite('?stand=Wichtig&ohneistleer=1');await p.click('#rdoc-sb [data-a="neu"]');await p.waitForSelector('#rdoc-frage[open]');await p.click('#rdoc-ff [data-k="ja"]');
+ await p.waitForFunction(()=>RITL_DOC.zuletzt.length>0&&T.titel==='',null,{timeout:5000}).catch(()=>{});s=await st(p);
+ const inh=await p.evaluate(async()=>{const d=await navigator.storage.getDirectory();const f=await (await d.getFileHandle(window.__SAVED)).getFile();const o=JSON.parse(await new Response(f.stream().pipeThrough(new DecompressionStream('gzip'))).text());return o.daten.titel});
+ ok(m,'… Speichern → „Wichtig.test.ritl“ enthält den Stand, danach neues leeres Projekt',inh==='Wichtig'&&s.titel===''&&s.offen&&!s.geaendert);fehlerfrei=await zu(p)&&fehlerfrei;
+ // 5) Öffnen mit Stand → Rückfrage
+ p=await seite('?stand=Wichtig&ohneistleer=1');await p.click('#rdoc-sb [data-a="auf"]');await p.waitForSelector('#rdoc-frage[open]',{timeout:3000}).catch(()=>{});s=await st(p);
+ ok(m,'Öffnen mit Stand → Rückfrage, Abbrechen lässt den Stand',s.frage&&(await p.click('#rdoc-ff [data-k="abbr"]'),await p.waitForTimeout(300),(await st(p)).titel==='Wichtig'));fehlerfrei=await zu(p)&&fehlerfrei;
+ // 6) Strg+S im Startbildschirm mit Stand → speichert den Stand (vorher: erst geleert, dann leeres Projekt gespeichert)
+ p=await seite('?stand=Wichtig&ohneistleer=1');await p.keyboard.press('Control+s');await p.waitForFunction(()=>RITL_DOC.offen&&!RITL_DOC.geaendert,null,{timeout:5000}).catch(()=>{});s=await st(p);
+ ok(m,'Strg+S im Startbildschirm mit Stand → Stand gespeichert, nicht geleert',s.titel==='Wichtig'&&s.offen&&!s.geaendert&&s.datei==='Wichtig.test.ritl');fehlerfrei=await zu(p)&&fehlerfrei;
+ // 7) ohne Stand: Esc und Neu wie bisher (neues leeres Projekt, keine Rückfrage)
+ p=await seite('');ok(m,'Startbildschirm ohne Stand (istLeer): kein Hinweis',await p.evaluate(()=>!document.querySelector('#rdoc-sb [data-a="weiter"]')));
+ await p.keyboard.press('Escape');await p.waitForTimeout(400);s=await st(p);
+ ok(m,'Esc ohne Stand → neues leeres Projekt ohne Rückfrage, nicht „ungespeichert“',s.offen&&!s.geaendert&&!s.frage&&!s.start&&s.titel==='');fehlerfrei=await zu(p)&&fehlerfrei;
+ p=await seite('');await p.click('#rdoc-sb [data-a="neu"]');await p.waitForTimeout(300);s=await st(p);
+ ok(m,'Neues Projekt ohne Stand (istLeer) → ohne Rückfrage',s.offen&&!s.frage&&!s.start);fehlerfrei=await zu(p)&&fehlerfrei;
+ // 8) Adapter mit istLeer(): Stand → Esc behält ihn; leer → Esc ruft leer() (neues Projekt)
+ p=await seite('?stand=Wichtig');await p.keyboard.press('Escape');await p.waitForTimeout(400);s=await st(p);
+ ok(m,'istLeer(): Esc mit Stand → Stand bleibt',s.titel==='Wichtig'&&s.offen&&s.geaendert);fehlerfrei=await zu(p)&&fehlerfrei;
+ p=await seite('');await p.evaluate(()=>{window.__LEER=0;const l=RITL_DOC_ADAPTER.leer;RITL_DOC_ADAPTER.leer=()=>{window.__LEER++;return l()}});
+ await p.keyboard.press('Escape');await p.waitForTimeout(400);s=await st(p);
+ ok(m,'istLeer(): Esc ohne Stand → neues leeres Projekt (leer() aufgerufen)',s.offen&&!s.geaendert&&await p.evaluate(()=>window.__LEER===1));fehlerfrei=await zu(p)&&fehlerfrei;
+ // 9) Rest-Stand nach Schließen gilt als leer (Vergleich mit dem Stand nach leer()) – nur Einstellungen-Text o. Ä. löst keine Rückfrage aus
+ const neuOhneFrage=async pg=>{await pg.click('#rdoc-sb [data-a="neu"]');if(await pg.waitForSelector('#rdoc-frage[open] [data-k="nein"]',{timeout:1500}).then(()=>true).catch(()=>false))await pg.click('#rdoc-ff [data-k="nein"]');await pg.waitForTimeout(200)};
+ p=await seite('?ohneistleer=1');await neuOhneFrage(p);await p.fill('#t-titel','A');await p.evaluate(()=>RITL_DOC.speichern());await p.waitForFunction(()=>!RITL_DOC.geaendert,null,{timeout:5000}).catch(()=>{});
+ await p.evaluate(()=>RITL_DOC.schliessen());await p.waitForSelector('#rdoc-start[open]',{timeout:3000}).catch(()=>{});await p.click('#rdoc-sb [data-a="neu"]');await p.waitForTimeout(300);s=await st(p);
+ ok(m,'nach Schließen → Neues Projekt ohne Rückfrage',s.offen&&!s.frage);fehlerfrei=await zu(p)&&fehlerfrei;
+ // ── 1.4.1 (Abnahme A-198): M2 leeres Tool → leer() wird aufgerufen · M1 Kennung/Zeitstempel zählen nicht · M3 Einstellungen zählen als Stand ──
+ const zaehlen=pg=>pg.evaluate(()=>{window.__LEER=0;const l=RITL_DOC_ADAPTER.leer;RITL_DOC_ADAPTER.leer=()=>{window.__LEER++;return l()}});
+ p=await seite('?ohneistleer=1');await neuOhneFrage(p);await p.evaluate(()=>RITL_DOC.schliessen());await p.waitForSelector('#rdoc-start[open]',{timeout:3000}).catch(()=>{});await zaehlen(p);await p.keyboard.press('Escape');await p.waitForTimeout(400);s=await st(p);
+ ok(m,'M2: Esc ohne Stand (ohne istLeer) → leer() aufgerufen, Standardwerte gesetzt',s.offen&&!s.geaendert&&await p.evaluate(()=>window.__LEER===1&&T.ansicht==='standard'));
+ await p.evaluate(()=>RITL_DOC.schliessen());await p.waitForTimeout(300);
+ await p.evaluate(()=>{window.__LEER=0});await p.evaluate(()=>RITL_DOC.speichern());await p.waitForTimeout(600);
+ ok(m,'M2: Speichern ohne Projekt bei leerem Tool → leer() aufgerufen',await p.evaluate(()=>window.__LEER===1&&RITL_DOC.offen));
+ const ctx41=p.__ctx;
+ // gleicher Browser (Leer-Stand gemerkt), neue Kennung/Zeitstempel → gilt weiter als leer
+ const p2=await ctx41.newPage();p2.__errs=[];p2.on('pageerror',e=>p2.__errs.push(e.message));
+ await p2.goto(URL0+'?ohneistleer=1');await p2.waitForFunction(()=>window.TEST_BEREIT&&window.RITL_DOC);
+ if(await p2.waitForSelector('#rdoc-frage[open] [data-k="weg"]',{timeout:2500}).then(()=>true).catch(()=>false))await p2.click('#rdoc-ff [data-k="weg"]');
+ await p2.waitForSelector('#rdoc-start[open]',{timeout:5000}).catch(()=>{});
+ ok(m,'M1: neue Zufalls-Kennung + Zeitstempel → kein Hinweis „Stand“, Neu ohne Rückfrage',await p2.evaluate(()=>!document.querySelector('#rdoc-sb [data-a="weiter"]'))&&(await p2.click('#rdoc-sb [data-a="neu"]'),await p2.waitForTimeout(300),!(await st(p2)).frage));
+ fehlerfrei=!p2.__errs.length&&fehlerfrei;await p2.close();
+ // M3: Stand nur in den Einstellungen (gleicher Browser, Vergleich mit dem gemerkten Leer-Stand)
+ const p3=await ctx41.newPage();p3.__errs=[];p3.on('pageerror',e=>p3.__errs.push(e.message));
+ await p3.goto(URL0+'?einst=kompakt&ohneistleer=1');await p3.waitForFunction(()=>window.TEST_BEREIT&&window.RITL_DOC);
+ if(await p3.waitForSelector('#rdoc-frage[open] [data-k="weg"]',{timeout:2500}).then(()=>true).catch(()=>false))await p3.click('#rdoc-ff [data-k="weg"]');
+ await p3.waitForSelector('#rdoc-start[open]',{timeout:5000}).catch(()=>{});
+ ok(m,'M3: Stand nur in Einstellungen → Hinweis im Startbildschirm',await p3.evaluate(()=>!!document.querySelector('#rdoc-sb [data-a="weiter"]')));
+ await p3.click('#rdoc-sb [data-a="neu"]');await p3.waitForSelector('#rdoc-frage[open]',{timeout:3000}).catch(()=>{});
+ ok(m,'M3: … Neu fragt nach, Abbrechen lässt die Einstellung',(await st(p3)).frage&&(await p3.click('#rdoc-ff [data-k="abbr"]'),await p3.waitForTimeout(300),await p3.evaluate(()=>T.ansicht==='kompakt')));
+ await p3.keyboard.press('Escape');await p3.waitForTimeout(400);
+ ok(m,'M3: … Esc behält die Einstellung',await p3.evaluate(()=>T.ansicht==='kompakt'&&RITL_DOC.offen&&RITL_DOC.geaendert));
+ fehlerfrei=!p3.__errs.length&&fehlerfrei;fehlerfrei=await zu(p)&&fehlerfrei;
+ p=await seite('?einst=kompakt');await p.click('#rdoc-sb [data-a="neu"]');await p.waitForSelector('#rdoc-frage[open]',{timeout:3000}).catch(()=>{});
+ ok(m,'M3: istLeer() mit Einstellung → Neu fragt nach',(await st(p)).frage);fehlerfrei=await zu(p)&&fehlerfrei;
+ // ── 1.4.2 (Nachprüfung A-198): Notnagel ohne istLeer() fail-safe ──
+ const notnagel=async(q,titel,erwartLeer)=>{p=await seite(q+(q?'&':'?')+'ohneistleer=1');const l=await p.evaluate(()=>RITL_DOC._standLeer());const w=await p.evaluate(()=>!!document.querySelector('#rdoc-sb [data-a="weiter"]'));
+  await p.keyboard.press('Escape');await p.waitForTimeout(400);const z=await p.evaluate(()=>({b:T.betrag,a:T.aktiv,d:JSON.stringify(T.datum),g:RITL_DOC.geaendert}));
+  ok(m,titel,erwartLeer?(l&&!w&&!z.g):(!l&&w&&z.g));fehlerfrei=await zu(p)&&fehlerfrei;return z};
+ await notnagel('?ohneeinst=1','Notnagel: eindeutig leer (nur Kennung/Zeitstempel als Text) → leer, Esc ohne Rückfrage',true);
+ let z=await notnagel('?ohneeinst=1&zahl=5','Notnagel: nur Zahl {betrag:5} → nicht leer, Esc behält sie',false);ok(m,'… betrag bleibt 5',z.b===5);
+ z=await notnagel('?ohneeinst=1&aktiv=1','Notnagel: nur {aktiv:true} → nicht leer, Esc behält es',false);ok(m,'… aktiv bleibt true',z.a===true);
+ z=await notnagel('?ohneeinst=1&datumobj=1','Notnagel: Objekt unter Schlüssel „datum“ → nicht leer (nur Text-Werte dort sind Nebensache)',false);ok(m,'… datum bleibt erhalten',/Mo/.test(z.d));
+ await notnagel('','Notnagel ohne gemerkten Leer-Stand, Einstellungen mit Text → nicht eindeutig leer → gilt als Stand (lieber fragen)',false);
+ ok(m,'keine Seitenfehler, keine unbehandelte Rejection',fehlerfrei)}
 await b.close();SRV.stop();
 fs.writeFileSync(OUT+'/ergebnis.txt',res.join('\n'));process.exitCode=res.some(x=>x.startsWith('✗'))?1:0;

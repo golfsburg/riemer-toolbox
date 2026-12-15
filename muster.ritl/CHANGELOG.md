@@ -3,6 +3,22 @@
 Vorlage und Spielwiese für den Skill `/riemer-webapp-design` · #ritl_muster
 Neueste Version oben. Versionen ≤ V2.2 nachträglich aus den veröffentlichten Ständen (Tabelle `tool_versions`) rekonstruiert.
 
+## V3.11.4 · 15.12.2026 · DEV
+
+**Geändert**
+- **Referenz ritl-doc 1.4.2** (Nachprüfung A-198): Notnagel ohne `istLeer()` fail-safe – Zahlen, `true` und Objekte unter Schlüsseln wie `datum`/`zeit` zählen als Inhalt; ohne gemerkten Leer-Stand fragt ritl-doc im Zweifel nach. MUSTER selbst hat `istLeer()` – Verhalten unverändert.
+
+## V3.11.3 · 15.12.2026 · DEV
+
+**Geändert**
+- **Referenz ritl-doc 1.4.1** (Nacharbeit A-198): bei leerem Projekt setzt „Neues Projekt“/Esc wieder die Standardwerte (`leer()`); Einstellungen zählen als vorhandener Stand; Kennungen und Zeitstempel lösen keine unnötige Rückfrage aus. `istLeer()` ist jetzt Pflicht (Regel S-35).
+
+## V3.11.2 · 15.12.2026 · DEV
+
+**Geändert**
+- **Referenz ritl-doc 1.4** (A-198, Regel S-35): Esc im Startbildschirm löscht nie einen vorhandenen Stand, Neu/Öffnen fragen bei so einem Stand nach, Knopf „Mit diesem Stand weiterarbeiten“.
+- DOC.ritl: Adapter mit `istLeer()` als Vorbild (Standardwert „Entwurf“ zählt nicht als Inhalt).
+
 ## V3.11.1 · 15.12.2026 · DEV
 **Geändert**
 - Dev-Folgeversion nach der Beta V3.11: gleicher Stand wie V3.11, nur Versionsnummer. Weitere Entwicklung ab hier.
