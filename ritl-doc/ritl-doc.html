@@ -1,13 +1,14 @@
-<!-- ritl-doc 1.3 · 14.12.2026 · DEV – Projekte als eigene Datei für Tools vom Typ „Dokument“ (z. B. PDF.ritl).
+<!-- ritl-doc 1.4 · 15.12.2026 · DEV – Projekte als eigene Datei für Tools vom Typ „Dokument“ (z. B. PDF.ritl).
      Einbau: Adapter window.RITL_DOC_ADAPTER (siehe README.md) als <script> setzen, danach diesen Block unverändert
      (von ritl-doc:start bis ritl-doc:end) in den <body> nach dem Header kopieren – bei Tools mit ritl-bk vor dem ritl-bk-Block.
      Datei: „<Projektname>.<tool>.ritl“ (z. B. „Angebot Muster.pdf.ritl“) = gzip-JSON {ritl:{tool,version,typ:'dokument',erstellt,geaendert,sha256,…}, daten, einstellungen, dateien[base64]}.
      Ablage nur lokal bzw. im Ordner – nie am Server. Chrome/Edge: File System Access (Speichern überschreibt), sonst Öffnen per <input type=file> und Speichern als Download.
      1.2: Startbildschirm und Rückfragen als überlagernde Ebene gekennzeichnet (data-ritl-overlay, RITL-UI 1.7 sperrt die Seite dahinter).
-     1.3: keine unbehandelte Promise-Rejection mehr – Fehler aus laden/leer/daten (z. B. abgewiesene neuere Projektdatei) werden gemeldet, das offene Projekt bleibt. -->
+     1.3: keine unbehandelte Promise-Rejection mehr – Fehler aus laden/leer/daten (z. B. abgewiesene neuere Projektdatei) werden gemeldet, das offene Projekt bleibt.
+     1.4: Esc im Startbildschirm löscht nie Daten – liegt im Tool noch ein Stand, geht es damit weiter (als ungespeichertes Projekt); Neu/Öffnen fragen bei so einem Stand nach (A-198). -->
 <!--ritl-doc:start-->
 <style id="ritl-doc-css">
-/* ritl-doc 1.3 · 14.12.2026 – Projekte als Datei (Tool-Typ dokument). Nichts Tool-Spezifisches hier ändern. Nur Tokens der Farbkarte. */
+/* ritl-doc 1.4 · 15.12.2026 – Projekte als Datei (Tool-Typ dokument). Nichts Tool-Spezifisches hier ändern. Nur Tokens der Farbkarte. */
 dialog.rdoc{border:1px solid var(--line);border-radius:var(--radius-panel,16px);background:var(--surface);color:var(--ink);padding:0;width:min(560px,94vw);box-shadow:0 20px 60px rgba(0,0,0,.25);font:400 14px/20px var(--sans,"Inter",system-ui,sans-serif);margin:auto}
 dialog.rdoc::backdrop{background:rgba(15,20,28,.45)}
 .rdoc .dh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line);background:var(--surface-muted);font:800 17px var(--sans,"Inter",system-ui,sans-serif)}
@@ -57,10 +58,11 @@ dialog.rdoc::backdrop{background:rgba(15,20,28,.45)}
 @media(max-width:620px){.rdoc .start{grid-template-columns:1fr}.rdoc .db{padding:14px}.rdoc .df .btn{flex:1 1 auto;justify-content:center}}
 </style>
 <script id="ritl-doc-js">
-/* ritl-doc 1.3 · 14.12.2026 – Projekte als eigene Datei für Tool-Typ „dokument“ (Vorhaben Tool-Typen, Pilot PDF.ritl).
+/* ritl-doc 1.4 · 15.12.2026 – Projekte als eigene Datei für Tool-Typ „dokument“ (Vorhaben Tool-Typen, Pilot PDF.ritl).
    Nichts Tool-Spezifisches hier ändern – das Tool setzt VOR diesem Block den Adapter window.RITL_DOC_ADAPTER (README.md):
      tool (Pflicht, z. B. 'pdf-ritl') · name ('PDF') · endung? ('pdf' → „….pdf.ritl“, Standard: tool ohne -ritl) · version? (Text oder Funktion)
      daten() → Objekt · laden({daten,einstellungen,dateien,kopf}) → (Promise; wirft/verwirft = Datei abgewiesen, Meldung e.message, offenes Projekt bleibt – ab 1.3; e.ritlGemeldet=true: Tool hat selbst gemeldet) · dateien()? → [{id,name,mime,blob}] (auch Promise) · leer() → leeres Projekt
+     istLeer()? → true, wenn das Tool keinen Inhalt hat (ab 1.4, empfohlen; sonst Vergleich mit dem Stand nach leer() bzw. Inhalts-Schätzung)
      einstellungen()? → projektbezogene Einstellungen · ereignis? (Änderungs-Ereignis am document, Standard '<prefix>:change')
      warnAbMB? (200 – Hinweis „Großes Projekt“ ab dieser Gesamtgröße der Dateien, 0 = aus) · zwSeltenAbMB? (500 – Zwischenspeicher ab hier seltener, 0 = nie)
      zwGrossMin? (5 – Takt des Zwischenspeichers in Minuten bei sehr großen Projekten, 0 = aussetzen) – Zahl oder Funktion (ab 1.1)
@@ -70,7 +72,7 @@ dialog.rdoc::backdrop{background:rgba(15,20,28,.45)}
    Ereignisse: ritldoc:ready · ritldoc:state {name,geaendert,offen,datei}. Header-Knöpfe kommen aus RITL-UI 1.6 (RITLUI.dokument). */
 (function(){"use strict";
 const A=window.RITL_DOC_ADAPTER;if(!A||!A.tool||(window.RITL_DOC&&window.RITL_DOC.version))return;
-const VERSION='1.3',FORMAT=1,$=id=>document.getElementById(id);
+const VERSION='1.4',FORMAT=1,$=id=>document.getElementById(id);
 const TOOL=A.tool,NAME=A.name||TOOL,PRE=A.prefix||TOOL.replace(/-ritl$/,''),END=String(A.endung||PRE).toLowerCase().replace(/[^a-z0-9-]/g,''),EXT='.'+END+'.ritl',EV=A.ereignis||PRE+':change';
 const FS_OK=()=>typeof window.showSaveFilePicker==='function'&&typeof window.showOpenFilePicker==='function';
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
@@ -91,7 +93,7 @@ const I={
  auf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v1"/><path d="M3 7v11a2 2 0 0 0 2 2h13l3-9H7l-3 8"/></svg>'};
 
 // ── Zustand des offenen Projekts ──
-const S={id:'',name:'',handle:null,geaendert:false,offen:false,erstellt:'',gespeichert:null,laedt:0,dateien:null,zl:[],bytes:0,gWarn:'',zwZeit:0};
+const S={standDa:false,id:'',name:'',handle:null,geaendert:false,offen:false,erstellt:'',gespeichert:null,laedt:0,dateien:null,zl:[],bytes:0,gWarn:'',zwZeit:0};
 const TITEL0=document.title;
 
 // ── IndexedDB: „Zuletzt geöffnet“ (mit Handles) + Zwischenspeicher je Projekt ──
@@ -186,10 +188,28 @@ function frage(titel,html,kn){const d=$('rdoc-frage');$('rdoc-fh').textContent=t
   const ein=$('rdoc-fb').querySelector('input');if(ein)ein.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const p=kn.find(b=>b.primary);if(p)ende(p.k)}};
   if(!d.open)d.showModal();if(ein)setTimeout(()=>{ein.focus();ein.select()},30)})}
 // Warnung bei ungespeicherten Änderungen vor Neu/Öffnen/Schließen → true = weitermachen
-async function sicher(was){if(!S.offen||!S.geaendert)return true;
+async function sicher(was){
+ if(!S.offen){if(await standLeer())return true; // ab 1.4: Stand im Tool ohne Projektdatei (z. B. lokal gesichert) nie ohne Rückfrage ersetzen
+  const k=await frage('Nicht gespeicherter Stand',`<p>Im Tool liegt noch ein Stand, der in keiner Projektdatei gespeichert ist.</p><p class="small">Vor dem ${esc(was)} als Projektdatei speichern?</p>`,
+   [{k:'nein',t:'Verwerfen',ghost:true,links:true},{k:'abbr',t:'Abbrechen'},{k:'ja',t:'Speichern',primary:true}]);
+  if(k==='ja'){try{await aufnehmen();return await speichernUnter()}catch(e){return fehler('Speichern',e)}}return k==='nein'}
+ if(!S.geaendert)return true;
  const k=await frage('Nicht gespeicherte Änderungen',`<p>Änderungen an <b>${esc(S.name||'Neues Projekt')}</b> sind noch nicht gespeichert.</p><p class="small">Vor dem ${esc(was)} speichern?</p>`,
   [{k:'nein',t:'Nicht speichern',ghost:true,links:true},{k:'abbr',t:'Abbrechen'},{k:'ja',t:'Speichern',primary:true}]);
  if(k==='ja'){try{return await speichern()}catch(e){return fehler('Speichern',e)}}return k==='nein'}
+
+// ── ab 1.4: Stand im Tool ohne offenes Projekt – leer? (A-198: Esc im Startbildschirm darf nie Daten löschen) ──
+// 1. Adapter istLeer() (genau) · 2. Vergleich mit dem Stand direkt nach leer() (je Browser gemerkt) · 3. Schätzung: Text, Listen oder Dateien = Inhalt
+const sig=d=>{try{const t=JSON.stringify(d==null?{}:d);return t.length<=50000?t:null}catch(e){return null}};
+const hatInhalt=(v,t)=>{if(v==null||(t|0)>16)return false;if(typeof v==='string')return v.trim()!=='';if(Array.isArray(v))return v.length>0;if(typeof v==='object')return Object.values(v).some(x=>hatInhalt(x,(t|0)+1));return false};
+function leerMerken(){try{const g=sig(A.daten()||{});if(g!=null)LSset(K('leer-sig'),g)}catch(e){}}
+async function standLeer(){if(typeof A.istLeer==='function'){try{return !!(await A.istLeer())}catch(e){return false}}
+ try{if((await toolDateien()).length)return false;const d=A.daten()||{},g=sig(d),m=LS(K('leer-sig'));if(m!=null&&g!=null)return g===m;return !hatInhalt(d)}catch(e){return false}}
+// vorhandenen Stand als (ungespeichertes) Projekt übernehmen – ohne leer(); nur wenn das Tool selbst „leer“ meldet, wie bisher neu anlegen
+async function aufnehmen(){if(typeof A.istLeer==='function'&&await standLeer()){await neuIntern();return 'neu'}
+ const leer=await standLeer();
+ Object.assign(S,{id:uid(),name:'',handle:null,geaendert:!leer,offen:true,erstellt:new Date().toISOString(),gespeichert:null,dateien:null,bytes:0,zwZeit:0});hzu();startZu();melden();return leer?'neu':'stand'}
+async function weiter(){const w=await aufnehmen();toast(w==='stand'?'Weiter mit dem vorhandenen Stand – bitte speichern.':'Neues Projekt');return true}
 
 // ── Zwischenspeicher: alle 30 s und bei pagehide je Projekt in IndexedDB ──
 let zwLauf=false;
@@ -214,7 +234,7 @@ addEventListener('beforeunload',e=>{if(S.offen&&S.geaendert){zwSofort();e.preven
 const zwWeg=()=>idel(ZWP+S.id);
 
 // ── Neu · Öffnen · Speichern · Speichern unter · Schließen ──
-async function neuIntern(){S.laedt++;try{await A.leer()}finally{setTimeout(()=>{S.laedt=Math.max(0,S.laedt-1)},0)}
+async function neuIntern(){S.laedt++;try{await A.leer();leerMerken()}finally{setTimeout(()=>{S.laedt=Math.max(0,S.laedt-1)},0)}
  Object.assign(S,{id:uid(),name:'',handle:null,geaendert:false,offen:true,erstellt:new Date().toISOString(),gespeichert:null,dateien:[],bytes:0,zwZeit:0});hzu();startZu();melden()}
 async function neu(){if(!await sicher('Anlegen eines neuen Projekts'))return false;await neuIntern();toast('Neues Projekt');return true}
 function dateiWaehlen(){const inp=$('rdoc-file');inp.value='';return new Promise(ok=>{let f=false;const fin=v=>{if(f)return;f=true;inp.onchange=null;inp.removeEventListener('cancel',ab);ok(v)};
@@ -237,14 +257,14 @@ async function zuletztOeffnen(datei){const e=S.zl.find(x=>x.datei===datei);if(!e
 async function schreiben(h,blob){const w=await h.createWritable();await w.write(blob);await w.close()}
 function herunterladen(name,blob){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.rel='noopener';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
 async function nachSpeichern(dname,ordner){S.geaendert=false;S.gespeichert=new Date();await zwWeg();await zlMerken({name:S.name,datei:dname,ordner:ordner||'',zeit:new Date().toISOString(),handle:S.handle||null});melden()}
-async function speichern(){if(!S.offen)await neuIntern();
+async function speichern(){if(!S.offen)await aufnehmen(); // ab 1.4: nie leeren – sonst würde ein leeres Projekt gespeichert
  if(S.handle&&FS_OK()){try{if(!await perm(S.handle,true))return speichernUnter();await schreiben(S.handle,await packen(await bauen()));await nachSpeichern(S.handle.name,'');toast(`„${S.handle.name}“ gespeichert`);return true}
   catch(e){toast('Speichern: '+(e&&e.message||e));return false}}
  if(!FS_OK()&&S.gespeichert&&S.name){const dn=dateiName(S.name),b=await packen(await bauen());herunterladen(dn,b);await nachSpeichern(dn,'Downloads');toast(`„${dn}“ gespeichert (Download)`);return true}
  return speichernUnter()}
 // Ordner der Firma (ritl-bk 2.11: backup.ordner_vorgabe, gemerkt in riemer-<prefix>-bklic) – Hinweis beim ersten „Speichern unter“
 function ordnerVorgabe(){try{const l=JSON.parse(LS(`riemer-${PRE}-bklic`)||'null');const o=l&&l.ordner;return o&&/^https:\/\//.test(o.link||'')?o:null}catch(e){return null}}
-async function speichernUnter(vorschlag){if(!S.offen)await neuIntern();
+async function speichernUnter(vorschlag){if(!S.offen)await aufnehmen();
  const name0=vorschlag||S.name||(typeof A.vorschlag==='function'&&A.vorschlag())||'Neues Projekt';
  const ov=ordnerVorgabe();if(ov&&!LS(K('ordner-hinweis'))){LSset(K('ordner-hinweis'),'1');
   const k=await frage('Speichern unter …',`<div class="tip">Projekte der Firma gehören in den Ordner${ov.name?` <b>„${esc(ov.name)}“</b>`:''}. <a href="${esc(ov.link)}" target="_blank" rel="noopener noreferrer">Ordner der Firma öffnen ↗</a></div><p class="small">Im nächsten Schritt den lokal synchronisierten Ordner (OneDrive/SharePoint) auswählen.</p>`,[{k:'abbr',t:'Abbrechen',ghost:true},{k:'ok',t:'Weiter …',primary:true}]);
@@ -258,25 +278,25 @@ async function speichernUnter(vorschlag){if(!S.offen)await neuIntern();
   [{k:'abbr',t:'Abbrechen',ghost:true},{k:'ok',t:'Speichern',primary:true}]);
  if(k!=='ok')return false;const nm=(($('rdoc-name')||{}).value||'').trim()||name0;S.name=nameAus(dateiName(nm));const dn=dateiName(S.name);
  try{herunterladen(dn,await packen(await bauen()));S.handle=null;await nachSpeichern(dn,'Downloads');toast(`„${dn}“ gespeichert (Download)`);return true}catch(e){toast('Speichern: '+(e&&e.message||e));return false}}
-async function schliessen(){if(!await sicher('Schließen'))return false;await zwWeg();S.laedt++;try{await A.leer()}finally{setTimeout(()=>{S.laedt=Math.max(0,S.laedt-1)},0)}
+async function schliessen(){if(!await sicher('Schließen'))return false;await zwWeg();S.laedt++;try{await A.leer();leerMerken()}finally{setTimeout(()=>{S.laedt=Math.max(0,S.laedt-1)},0)}
  Object.assign(S,{id:'',name:'',handle:null,geaendert:false,offen:false,gespeichert:null,dateien:null,bytes:0,zwZeit:0});hzu();melden();startbild();return true}
 
 // ── Startbildschirm ohne Projekt: „Neues Projekt“ + „Öffnen …“ + „Zuletzt geöffnet“ ──
 function startHtml(){const zl=S.zl;
- return `<div class="start"><button class="btn primary" type="button" data-a="neu">${I.neu}Neues Projekt</button><button class="btn" type="button" data-a="auf">${I.auf}Öffnen …</button></div>
+ return `<div class="start"><button class="btn primary" type="button" data-a="neu">${I.neu}Neues Projekt</button><button class="btn" type="button" data-a="auf">${I.auf}Öffnen …</button></div>${S.standDa?`<div class="tip" style="margin-top:12px">Im Tool liegt noch ein Stand, der in keiner Projektdatei gespeichert ist. <button class="btn" type="button" data-a="weiter" style="margin-top:8px">Mit diesem Stand weiterarbeiten</button></div>`:''}
  <h3>Zuletzt geöffnet</h3>${zl.length?`<ul class="zl">${zl.map(x=>`<li><button class="zo" type="button" data-d="${esc(x.datei)}" title="${esc(x.datei)}"><b>${esc(x.name||x.datei)}</b><small>${esc([x.ordner,zeit(x.zeit)].filter(Boolean).join(' · '))}${x.handle&&FS_OK()?'':' · Datei neu wählen'}</small></button><button class="zx" type="button" data-x="${esc(x.datei)}" title="Aus der Liste entfernen" aria-label="Aus der Liste entfernen">✕</button></li>`).join('')}</ul>`:'<div class="leer">Noch keine Projekte geöffnet.</div>'}
  <p class="small" style="margin:14px 0 0">Projekte sind eigene Dateien <code class="notr">…${esc(EXT)}</code> – nur auf Ihrem Gerät bzw. in Ihrem Ordner, nie am Server.</p>`}
-function startBinden(el){el.querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{const ok=b.dataset.a==='neu'?await W.neu():await W.oeffnen();if(ok)startZu()});
+function startBinden(el){el.querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{const a=b.dataset.a,ok=a==='neu'?await W.neu():a==='weiter'?await W.weiter():await W.oeffnen();if(ok)startZu()});
  el.querySelectorAll('[data-d]').forEach(b=>b.onclick=async()=>{if(await W.zuletzt(b.dataset.d))startZu()});
  el.querySelectorAll('[data-x]').forEach(b=>b.onclick=async()=>{await zlWeg(b.dataset.x);renderStart()})}
 const startEl=()=>document.querySelector('[data-ritl-doc-start]');
 function renderStart(){const c=startEl();if(c&&!c.hidden){c.innerHTML=`<div class="rdoc">${startHtml()}</div>`;startBinden(c)}const d=$('rdoc-start');if(d.open){$('rdoc-sb').innerHTML=startHtml();startBinden($('rdoc-sb'))}}
-async function startbild(){if(A.start===false){if(!S.offen)await neuIntern();return}await zlLaden();const c=startEl();if(c){c.hidden=false;renderStart();return}
+async function startbild(){if(A.start===false){if(!S.offen)await aufnehmen();return}await zlLaden();S.standDa=!S.offen&&!await standLeer();const c=startEl();if(c){c.hidden=false;renderStart();return}
  const d=$('rdoc-start');$('rdoc-sb').innerHTML=startHtml();startBinden($('rdoc-sb'));if(!d.open)d.showModal()}
 function startZu(){const c=startEl();if(c)c.hidden=true;const d=$('rdoc-start');if(d.open)d.close()}
-// Esc auf dem Startbildschirm = neues, leeres Projekt (das Tool ist nie ohne Projekt bedienbar)
+// Esc auf dem Startbildschirm: das Tool ist nie ohne Projekt bedienbar – ab 1.4 mit dem vorhandenen Stand weiter (nie leeren), nur ohne Stand neues leeres Projekt
 $('rdoc-hz').onclick=hzu;
-$('rdoc-start').addEventListener('cancel',e=>{e.preventDefault();W.neu().then(ok=>{if(ok)startZu()})});
+$('rdoc-start').addEventListener('cancel',e=>{e.preventDefault();W.weiter().then(ok=>{if(ok)startZu()})});
 
 // ── Übernahme alter Daten (bisheriger Typ datenbank): einmal anbieten, als „<Tool> – übernommen.<tool>.ritl“ zu speichern ──
 async function uebernehmen(manuell){if(typeof A.alt!=='function')return false;if(!manuell&&LS(K('uebernahme')))return false;let alt=null;try{alt=await A.alt()}catch(e){}
@@ -306,13 +326,13 @@ async function initIntern(){try{if(A.bereit)await(typeof A.bereit==='function'?A
 function bereit(){try{document.dispatchEvent(new Event('ritldoc:ready'))}catch(e){}}
 
 // ab 1.3: alle Einstiege (Header-Knöpfe, Strg+S/O, Startbildschirm, Esc, Tool) gesichert – Fehler werden gemeldet, Rückgabe false
-const W={neu:gesichert(neu,'Neues Projekt'),oeffnen:gesichert(oeffnen,'Öffnen'),zuletzt:gesichert(zuletztOeffnen,'Öffnen'),speichern:gesichert(speichern,'Speichern'),
+const W={neu:gesichert(neu,'Neues Projekt'),weiter:gesichert(weiter,'Weiter'),oeffnen:gesichert(oeffnen,'Öffnen'),zuletzt:gesichert(zuletztOeffnen,'Öffnen'),speichern:gesichert(speichern,'Speichern'),
  speichernUnter:gesichert(()=>speichernUnter(),'Speichern unter'),schliessen:gesichert(schliessen,'Schließen'),uebernehmen:gesichert(uebernehmen,'Übernehmen'),
  startbild:gesichert(startbild,'Startbildschirm'),zuletztImport:gesichert(zuletztImport,'Zuletzt geöffnet')};
 window.RITL_DOC={version:VERSION,tool:TOOL,endung:EXT,
  neu:W.neu,oeffnen:W.oeffnen,speichern:W.speichern,speichernUnter:W.speichernUnter,schliessen:W.schliessen,uebernehmen:()=>W.uebernehmen(true),startbild:W.startbild,aenderung,zuletztExport,zuletztImport:W.zuletztImport,
  get name(){return S.offen?(S.name||'Neues Projekt'):''},get geaendert(){return S.geaendert},get offen(){return S.offen},get datei(){return S.handle?S.handle.name:S.gespeichert&&S.name?dateiName(S.name):''},
- get zuletzt(){return zuletztExport()},get groesse(){return{bytes:S.bytes,warnAbMB:WARN_MB(),zwSeltenAbMB:ZWG_MB(),zwGrossMin:ZWG_MIN(),zwischenspeicher:zwModus(S.bytes)}},get fs(){return FS_OK()},_state:()=>({...S,handle:!!S.handle}),_zwischen:()=>zwischen()};
+ get zuletzt(){return zuletztExport()},get groesse(){return{bytes:S.bytes,warnAbMB:WARN_MB(),zwSeltenAbMB:ZWG_MB(),zwGrossMin:ZWG_MIN(),zwischenspeicher:zwModus(S.bytes)}},get fs(){return FS_OK()},_state:()=>({...S,handle:!!S.handle}),_standLeer:()=>standLeer(),_zwischen:()=>zwischen()};
 // Header-Knöpfe Neu · Öffnen … · Speichern · Speichern unter … kommen aus RITL-UI 1.6
 try{if(window.RITLUI&&typeof window.RITLUI.dokument==='function')window.RITLUI.dokument(window.RITL_DOC)}catch(e){}
 melden();

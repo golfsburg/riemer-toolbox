@@ -1,4 +1,4 @@
-# ritl-doc 1.3 – Projekte als eigene Datei (Tool-Typ „Dokument“)
+# ritl-doc 1.4 – Projekte als eigene Datei (Tool-Typ „Dokument“)
 
 Baustein: [`ritl-doc.html`](ritl-doc.html) · Änderungen: [`CHANGELOG.md`](CHANGELOG.md) · Testseite: [`test.html`](test.html)
 Vorhaben Tool-Typen „Dokument“/„Datenbank“ (25.11.2026). Pilot: PDF.ritl = dokument, DRIVE.ritl = datenbank; übrige Tools über Rollout R-19.
@@ -27,6 +27,7 @@ window.RITL_DOC_ADAPTER = {
   dateien: () => [{ id, name, mime, blob }],     // optional, auch Promise
   laden: ({ daten, einstellungen, dateien, kopf }) => { … },   // Projekt ins Tool laden (dateien mit blob)
   leer: () => { … },                             // Tool auf ein leeres Projekt setzen
+  istLeer: () => true | false,                   // empfohlen (ab 1.4): hat das Tool keinen Inhalt? (auch Promise)
   vorschlag: () => 'Angebot Muster',             // optional: Namensvorschlag für „Speichern unter“
   warnAbMB: 200, zwSeltenAbMB: 500, zwGrossMin: 5, // optional (ab 1.1): Grenzen für große Projekte, siehe unten
   alt: () => ({ daten, einstellungen, dateien }) | null,       // optional: alter Stand im Browser (Übernahme)
@@ -45,6 +46,15 @@ ritl-doc meldet `e.message` als Hinweis unten und das bisher offene Projekt blei
 („Neues Projekt: …“, „Speichern: …“). Alle API-Aufrufe (`neu`, `oeffnen`, `speichern`, `speichernUnter`, `schliessen`, `uebernehmen`, `startbild`,
 `zuletztImport`) verwerfen nie, sondern liefern dann `false` – auch Header-Knöpfe und Strg+S/O lösen keine unbehandelte Promise-Rejection mehr aus.
 Misslingt „Wiederherstellen“ beim Start, bleibt der Zwischenspeicher erhalten (nächster Start fragt erneut). Optionaler Platz für den Startbildschirm im Tool: `<div data-ritl-doc-start hidden></div>` – sonst Dialog.
+
+**Vorhandener Stand ohne Projektdatei (ab 1.4, A-198):** Liegt beim Startbildschirm noch ein Stand im Tool (z. B. lokal gesichert
+oder von ritl-bk wiederhergestellt), wird er nie ohne Rückfrage geleert:
+- **Esc** im Startbildschirm (und der Knopf „Mit diesem Stand weiterarbeiten“) übernimmt den Stand als ungespeichertes Projekt
+  („• Neues Projekt“) – `leer()` wird dabei **nicht** aufgerufen. Nur wenn das Tool leer ist, entsteht ein neues leeres Projekt.
+- **Neues Projekt / Öffnen / Zuletzt geöffnet** fragen „Nicht gespeicherter Stand“: Verwerfen · Abbrechen · Speichern.
+- **Speichern / Speichern unter** ohne offenes Projekt speichern den vorhandenen Stand (bisher wurde vorher geleert).
+- „Leer“ erkennt ritl-doc über `istLeer()` (genau, empfohlen), sonst über den Vergleich mit dem Stand direkt nach dem letzten `leer()`
+  (je Browser gemerkt), sonst über eine Schätzung (Text, Listen oder Dateien = Inhalt). Ohne `istLeer()` wird im Zweifel nachgefragt.
 
 ## API `window.RITL_DOC`
 
@@ -86,7 +96,8 @@ Warnung → Zwischenspeicher nach Neuladen → beforeunload → Zuletzt geöffne
 ab 1.1 zusätzlich Größen-Test (Hinweis einmal je Projekt, nicht blockierend, Escape, Format, Zwischenspeicher selten/ausgesetzt, 210 MB mit Standardgrenzen);
 ab 1.3 Fehler-Teil (`laden`/`leer` werfen über `window.T_LADENFEHLER`/`T_LEERFEHLER` der Testseite → Meldung, keine unbehandelte Rejection,
 Zwischenspeicher bleibt; Fremdwerte mit `"'<>` in Zuletzt geöffnet und Ordner der Firma nur als Text, `javascript:`-Link ignoriert, Hell/Dunkel).
-Einzelne Teile: `RDOC_NUR=fehler` bzw. `groesse` bzw. `fs`.
+ab 1.4 Esc-Teil (Startbildschirm mit vorhandenem Stand: Esc und „Mit diesem Stand weiterarbeiten“ behalten ihn, Neu/Öffnen fragen nach, Strg+S speichert ihn, ohne Stand wie bisher; `?stand=…`, `?istleer=1`).
+Einzelne Teile: `RDOC_NUR=fehler` bzw. `groesse` bzw. `fs` bzw. `esc`.
 
 Rundläufe im Repo (starten selbst einen kleinen Webserver auf dem Repo, Playwright muss installiert sein), aus dem Repo-Stamm:
 

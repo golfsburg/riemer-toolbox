@@ -4,6 +4,14 @@ Meetings planen (TIMING.ritl) und Präsentationen aus Abschnitten zusammenstelle
 Bis V3.8.11 hieß das Tool **PPTX.ritl** (Tool-ID `pptx-ritl`).
 Neueste Version oben. Ältere Versionen siehe Admin › Tools › Versionen (Tabelle `tool_versions`); dieser CHANGELOG beginnt mit V2.9.
 
+## V3.9.3 · 15.12.2026 · DEV
+
+**Behoben**
+- **Esc im Startdialog „AGENDA.ritl – Projekt“ löscht den Stand nicht mehr** (A-198): Lag noch ein TIMING-Stand im Browser (z. B. nach „Verwerfen“ beim Start), wurde er mit Esc ohne Rückfrage geleert. Jetzt geht es mit diesem Stand weiter (als ungespeichertes Projekt); „Neues Projekt“ und „Öffnen …“ fragen vorher nach. Neuer Knopf „Mit diesem Stand weiterarbeiten“.
+
+**Geändert**
+- Baustein ritl-doc 1.4 eingebaut; AGENDA meldet „leer“ genau (keine PPTX, TIMING ohne Punkte/Teilnehmer/Teams/Räume, Standard-Titel – das Datum zählt nicht).
+
 ## V3.9.2 · 15.12.2026 · DEV
 
 **Neu**

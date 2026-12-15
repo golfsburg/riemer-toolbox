@@ -2,6 +2,22 @@
 
 Baustein für Tools vom Typ „Dokument“: Projekte als eigene Datei `<Projektname>.<tool>.ritl`. Neueste Version oben.
 
+## 1.4 · 15.12.2026 · DEV
+Auftrag A-198 (Fund aus der Prüfung A-197, AGENDA).
+
+**Behoben**
+- **Esc im Startbildschirm löscht keinen Stand mehr:** Bisher löste Esc im Dialog „<Tool> – Projekt“ „Neues Projekt“ aus – ohne offenes Projekt ohne Rückfrage, und `leer()` leerte einen Stand, der noch im Tool lag (z. B. lokal gesichert, nach „Verwerfen“ des Zwischenspeichers). Jetzt geht es mit diesem Stand als ungespeichertes Projekt weiter („• Neues Projekt“, Zwischenspeicher läuft); nur bei leerem Tool entsteht ein neues leeres Projekt.
+- **Neues Projekt / Öffnen / Zuletzt geöffnet** fragen bei so einem Stand nach: „Nicht gespeicherter Stand“ – Verwerfen · Abbrechen · Speichern (speichert den Stand als Projektdatei, danach geht es weiter).
+- **Speichern / Strg+S / Speichern unter** ohne offenes Projekt speichern den vorhandenen Stand – vorher wurde zuerst geleert und ein leeres Projekt gespeichert. Gleiches beim Start mit `start: false`.
+
+**Neu**
+- Startbildschirm: Hinweis „Im Tool liegt noch ein Stand …“ mit Knopf **„Mit diesem Stand weiterarbeiten“** (auch für Touch ohne Esc).
+- Adapter **`istLeer()`** (empfohlen): meldet genau, ob das Tool leer ist (Standardwerte zählen nicht). Ohne `istLeer()` vergleicht ritl-doc mit dem Stand direkt nach dem letzten `leer()` (je Browser gemerkt), sonst schätzt es (Text, Listen, Dateien = Inhalt) – im Zweifel fragt es nach.
+- Testseite: `?stand=Text` (Testtool startet mit eigenem Stand), `?istleer=1` (Adapter mit `istLeer()`); Rundlauf-Teil `RDOC_NUR=esc` (18 Prüfungen).
+
+**Unverändert**
+- API und Dateiformat (`format:1`). Mit offenem Projekt verhalten sich Neu/Öffnen/Schließen wie bisher.
+
 ## 1.3 · 14.12.2026 · DEV
 Auftrag A-180 (Fund aus der Abnahme A-176, WALK360).
 
