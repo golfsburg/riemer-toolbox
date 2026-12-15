@@ -1,5 +1,12 @@
 # CHANGELOG – SCORE.ritl (fcpf-ergebnisse)
 
+## V2.3.2 · 15.12.2026 · DEV
+**Geändert**
+- **Zentraler Header RITL-UI (Regel S-01, A-209):** Der eigene Kopf ist durch den gemeinsamen Header der RIEMER Tools ersetzt – App-Bild, SCORE.ritl, Edition, DEV-Kennzeichen und **Version · Datum** (S-05), dazu Anleitung (?), Hell/Dunkel, An-/Abmelden und die Toolbox-Kachel. **Design** und **Verein** (nur für Vereins-Admins) stehen als Tool-Knöpfe im Header.
+- **Handy (bis 620 px):** Der Header ist einzeilig; Design, Verein, Anleitung, Hell/Dunkel und Anmelden liegen im Menü **„⋯“** (Bottom-Sheet). Unverändert: Die Filterleiste klappt beim Herunterscrollen weg und kommt beim Hochscrollen wieder, Fenster öffnen sich als Bottom-Sheet. Eingabefelder in Fenstern bleiben über der Bildschirmtastatur (S-33).
+- **Fußzeile (Regel S-04):** „© 2026 Peter Riemer · toolbox@riemer.co · RIEMER Tools“ mit Mail-Link statt Link auf riemer.co; rechts weiterhin „SCORE.ritl · #ritl_score · Daten: vereine.oefb.at“.
+- **Edition FCPF (Vereinsdesign)** bleibt wie bisher: ohne RIEMER-Kopf, Design und Hell/Dunkel in der Filterleiste, Vereins-Fußzeile mit Sponsoren.
+
 ## V2.3.1 · 15.12.2026 · DEV
 Gleicher Inhalt wie Beta V2.3 – Ausgangspunkt für die nächsten Dev-Versionen.
 
