@@ -1,5 +1,9 @@
 # CHANGELOG – SCORE.ritl (fcpf-ergebnisse)
 
+## V2.2.2 · 15.12.2026 · DEV
+**Geändert**
+- **Teilen nur mit dem Bild (Regel S-34, Entscheidung Peter T-204):** „Teilen“ im Posting-Fenster kopiert den Posting-Text zuerst in die Zwischenablage (Hinweis „Text kopiert – beim Posten einfügen“) und teilt dann **nur das Bild** – iOS legt beim Sichern keine zusätzliche Textdatei mehr ab. Ist die Zwischenablage nicht verfügbar, erscheint der Text in einem kleinen Fenster zum Markieren und Kopieren; ohne Teilen-Blatt wird das Bild heruntergeladen. Posting-Bild und -Text sind unverändert.
+
 ## V2.2.1 · 15.12.2026 · DEV
 Gebündelte Rollouts R-21 bis R-24 (A-199) – im FCPF-Vereinsdesign, Posting- und Bild-Funktionen unverändert.
 
