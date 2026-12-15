@@ -115,6 +115,7 @@ main{flex:1;width:100%;max-width:1240px;margin:0 auto;padding:28px 40px 48px}
 
 /* Tool-Kachel (einheitlich, Peter 15.12.2026): Symbol · Kicker · Titel · 2 Zeilen · Version · Abzeichen + Merkmal */
 .tool{position:relative;display:flex;flex-direction:column;width:100%;height:100%;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-panel);box-shadow:var(--shadow);text-decoration:none;color:inherit;transition:border-color .15s,transform .15s;text-align:left;font:inherit;padding:18px 18px 16px;cursor:pointer;min-width:0}
+.tool.nolink{cursor:default}
 a.tool:hover,button.tool:hover{border-color:var(--brand);transform:translateY(-2px)}
 .tool .ticon{display:flex;align-items:center;justify-content:center;height:52px;margin:0 0 18px;flex:none}
 .tool .ticon .appimg,.tool .ticon>svg{width:52px;height:52px}
@@ -417,6 +418,7 @@ function card(t, base, active, info) {
     '<p class="desc" title="' + esc(t.description || "") + '">' + esc(t.description || "") + "</p>" +
     '<div class="meta">' + meta + "</div>";
   if (active === false) return '<button type="button" class="tool locked" data-teaser="' + esc(t.id) + '">' + inner + "</button>";
+  if (t.url === "") return '<div class="tool nolink">' + inner + "</div>"; /* url '' = ohne Webseite (Revit-Add-in) – Kachel ohne Link; null → id/ */
   return '<a class="tool" href="' + esc(toolUrl(t, base)) + '" target="_blank" rel="noopener">' + inner + "</a>";
 }
 
