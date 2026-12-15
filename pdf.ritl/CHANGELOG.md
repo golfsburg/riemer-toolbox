@@ -3,6 +3,13 @@
 PDF-Dokumente aus Lesezeichen-Abschnitten und Einzelseiten zusammenstellen – mit verlinktem Inhaltsverzeichnis · #ritl_pdf
 Neueste Version oben. Versionen ≤ V1.3 nachträglich rekonstruiert (aus `tool_versions` und Entwicklungsverlauf).
 
+## V2.4.6 · 15.12.2026 · DEV
+**Neu**
+- **Link-Merkliste (A-213):** PDF.ritl merkt sich in diesem Browser jeden erfolgreich geladenen Online-Link mit Dateiname, Größe, Seitenzahl und Datum (höchstens 200 Einträge, Schlüssel `ritl-pdf-links`). Auch Links aus geöffneten Projekten und über „Link hinterlegen …“ kommen hinein.
+- Beim Öffnen eines Projekts ohne gespeicherten Link ordnet PDF.ritl den Link über Dateiname (und Größe) bzw. Größe aus der Merkliste zu – die Datei steht dann gleich unter „**Online-PDFs nachladen (n)**“ mit dem Hinweis „Link aus der Merkliste“, ohne Eintippen. „Link angeben …“ und „Link hinterlegen …“ schlagen passende Merklisten-Einträge vor.
+- Ansehen und leeren unter 03 Ausgabe › Projektdatei › „Link-Merkliste (n)“. Die Merkliste gehört zu den Einstellungen und wird mit dem **Backup** (Stufe Einstellungen) gesichert und beim Wiederherstellen zusammengeführt – so kennt auch ein zweites Gerät die Links.
+- Hilfe ergänzt.
+
 ## V2.4.5 · 15.12.2026 · DEV
 **Behoben**
 - **Online-PDFs wurden beim Öffnen als „lokal“ gezeigt (A-213):** Den Link eines Online-PDFs speichert PDF.ritl erst ab V2.4.2 im Projekt. Wurden die Online-PDFs mit V2.4.1 geladen und gespeichert und das Projekt danach auf „nur Verweise“ umgestellt, fehlte der Link – beim Öffnen gab es dann keinen Nachlade-Knopf.
