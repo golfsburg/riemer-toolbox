@@ -3,6 +3,12 @@
 Leistungsverzeichnisse nach ÖNORM A 2063 mit Materiallisten, Bieterangeboten und ONLV-Export · #ritl_lv
 Neueste Version oben. Versionen ≤ V9.2 nachträglich rekonstruiert (aus `tool_versions` und den Quellen-ZIPs).
 
+## V10.1.6 · 15.12.2026 · DEV
+Prüfen › „Zur Position“ zeigt auch Positionen ohne Materialliste (A-217).
+
+**Behoben**
+- **Prüfen › Zur Position:** Hat die Position noch keine Materialliste und ist im Bieterangebot „Nur Positionen mit Materialliste“ eingeschaltet, hebt der Sprung den Filter jetzt auf (Schalter sichtbar aus, kurzer Hinweis) – vorher blieb die gesuchte Position unsichtbar.
+
 ## V10.1.5 · 15.12.2026 · DEV
 Manuelle Produkte unter KUNDEN pflegen, Bieterangebot › Preise schlank, Prüfen zeigt offene Treffer (A-216, Nacharbeit).
 
