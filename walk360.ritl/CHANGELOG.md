@@ -3,6 +3,15 @@
 360°-Rundgang aus Insta360-Fotos mit Pfeil-Navigation · #ritl_walk360
 Neueste Version oben.
 
+## V0.3.4 · 15.12.2026 · DEV
+**Neu**
+- **Art je Standpunkt – Übergang oder View Point (A-189):** Jeder Standpunkt hat eine Art. **Übergang** zeigt wie bisher den Kreis mit Pfeil, **View Point** einen Kreis mit Auge. Die Art bestimmt das Symbol aller Pfeile, die auf diesen Standpunkt zeigen – im Rundgang, im geteilten Viewer (HTML-Paket, Ein-Datei-HTML) und im Mini-Plan (View Points gelb). Im Grundriss tragen View Points ein kleines Auge am Punkt.
+- **Bezeichnung und Art im Plan bearbeiten:** In PLAN.ritl, Box 02 „Standpunkt im Plan“, lassen sich Bezeichnung und Art (Symbol) direkt ändern; ebenso in RUNDGANG.ritl, Box 02 „Standpunkt“.
+
+**Geändert**
+- **Bezeichnung ist optional:** Bleibt sie leer, wird nur das Symbol gezeigt – ohne Beschriftung im Bild, im Grundriss und im geteilten Rundgang (vorher stand dort der Foto-Dateiname bzw. „Standpunkt n“). Für Bildschirmleser heißt der Punkt dann „Standpunkt n“.
+- Projektdatei: neues Feld `art` je Standpunkt. Ältere Projektdateien ohne Art öffnen unverändert, alle Standpunkte gelten dann als Übergang.
+
 ## V0.3.3 · 14.12.2026 · DEV
 **Geändert**
 - **Härtung der Datei-Bausteine (R-30, A-180):** ritl-doc 1.3 – keine unbehandelte Promise-Rejection mehr, eine abgewiesene Datei (z. B. neueres Dateiformat) wird gemeldet, und der Zwischenspeicher bleibt erhalten, wenn das Wiederherstellen misslingt. ritl-bk 2.16 – Texte im Backup-Dialog werden vollständig maskiert (auch `'`), die Stand-Nummer im Konfliktdialog ebenso. Am Verhalten ändert sich sonst nichts.
