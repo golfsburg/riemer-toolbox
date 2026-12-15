@@ -3,7 +3,11 @@
 PDF-Dokumente aus Lesezeichen-Abschnitten und Einzelseiten zusammenstellen – mit verlinktem Inhaltsverzeichnis · #ritl_pdf
 Neueste Version oben. Versionen ≤ V1.3 nachträglich rekonstruiert (aus `tool_versions` und Entwicklungsverlauf).
 
-## V2.5 · 15.12.2026 · BETA
+## V2.5.1 · 15.12.2026 · DEV
+**Geändert**
+- Dev-Folgeversion nach der Freigabe-Fassung V2.5 (Stabil): Inhalt wie V2.5, nur Versionsnummer – Ausgangspunkt für die weitere Entwicklung.
+
+## V2.5 · 15.12.2026 · STABLE
 Freigabe-Fassung aus DEV V2.4.6 – fasst die DEV-Versionen V2.4.1 bis V2.4.6 seit Stabil V2.4 zusammen (Details in den Einträgen darunter).
 
 **Neu**
