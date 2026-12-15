@@ -3,6 +3,67 @@
 Leistungsverzeichnisse nach ÖNORM A 2063 mit Materiallisten, Bieterangeboten und ONLV-Export · #ritl_lv
 Neueste Version oben. Versionen ≤ V9.2 nachträglich rekonstruiert (aus `tool_versions` und den Quellen-ZIPs).
 
+## V10.1.5 · 15.12.2026 · DEV
+Manuelle Produkte unter KUNDEN pflegen, Bieterangebot › Preise schlank, Prüfen zeigt offene Treffer (A-216, Nacharbeit).
+
+**Neu**
+- **KUNDEN › Kundenpreisliste:** Manuelle Produkte stehen oben, sind als „manuell“ gekennzeichnet (auch im Export, Spalte „Manuell“) und lassen sich dort **bearbeiten** (Material, Kurztext, Rabattgruppe, Listpreis, Nettopreis, PE) und **löschen** (mit Rückfrage). Hinzufügen über **„+ Neu“** oder „Produkte aus Excel einfügen“. Importierte Einträge bleiben nur lesbar.
+
+**Geändert**
+- **Bieterangebot › Preise:** Die Knöpfe „+ Neu“, „Export“ und „Löschen“ entfallen; die Tabelle ist nur noch eine Ansicht. Es bleibt „Produkte aus Excel einfügen“. Bei manuellen Produkten (Kürzel „M“) führt der Stift zum Kunden unter KUNDEN, wo sie bearbeitet und gelöscht werden.
+- **Prüfen (Befestigung/Brandschutz):** Standardmäßig nur **offene Treffer** – Positionen mit Stichwort- bzw. LG-Treffer, denen noch nichts zugeordnet ist. „Zugeordnet“ heißt: Materialliste mit mindestens einem Artikel (Zeile mit Art.-Nr.); im Bieterangebot zusätzlich Materialwert der Position > 0 (mindestens ein Preis gefunden). Schalter **„alle Treffer anzeigen“**; Zähler „offen x von y“.
+
+## V10.1.4 · 15.12.2026 · DEV
+Manuelle Produkte beim Import der Kundenpreisliste (A-216, Nacharbeit).
+
+**Geändert**
+- **Ersetzen und Aktualisieren** der Kundenpreisliste behalten manuelle Produkte. Steht die Artikelnummer eines manuellen Produkts in der importierten Datei, wird es zu einem normalen Eintrag der Kundenpreisliste: Werte aus der Datei, das Kennzeichen „manuell“ entfällt.
+- **Hinweis nach dem Import** (Meldung und in der Box „Kundenpreisliste“): „x manuelle Produkte bleiben erhalten und müssen weiterhin manuell gepflegt werden“ und „y manuelle Produkte wurden durch die Kundenpreisliste ersetzt“.
+- Abgleich der Artikelnummern beim Import ohne Unterscheidung von Groß-/Kleinschreibung.
+
+## V10.1.3 · 15.12.2026 · DEV
+Bieterangebot › Preise nur noch zum Ergänzen, Kundenpreisliste unter KUNDEN einsehen (A-216, Nacharbeit).
+
+**Neu**
+- **KUNDEN › Kundenpreisliste:** Box zum Einsehen der aktuellen Liste des Kunden – Material, Kurztext, Rabattgruppe, Listpreis, Nettopreis, PE, Stufe und wirksamer EP des Kunden, Kennzeichen „manuell“, Suche und Export XLSX. Die Preise sind dort nicht änderbar; geändert wird nur über Rabattüberschreibungen, Nettopreise und Projektrabatte.
+- **„Produkte aus Excel einfügen“** (unter KUNDEN und im Bieterangebot › Preise): ergänzt fehlende Produkte in der Kundenpreisliste der Kundennummer, gekennzeichnet als **„manuell“**. Artikel, die schon aus dem Import in der Liste stehen, bleiben unverändert; manuelle Produkte lassen sich durch erneutes Einfügen aktualisieren.
+
+**Geändert**
+- **Bieterangebot › LV-Daten:** kein „Weiter zu Positionen“ mehr – das bleibt dem Ausschreibungs-LV vorbehalten.
+- **Bieterangebot › Preise:** „Preisliste importieren“ und „Preisliste auswählen“ entfallen – die Liste kommt fest über die Kundennummer (Import unter KUNDEN). „Preisliste aus Excel einfügen“ heißt jetzt „Produkte aus Excel einfügen“. Importierte Zeilen sind dort nur noch lesbar, manuelle Produkte (Kürzel „M“) bleiben änderbar.
+- **Ersetzen einer Preisliste** behält die manuellen Produkte (weiter gekennzeichnet).
+
+## V10.1.2 · 15.12.2026 · DEV
+Kunde und Preisliste 1:1 über die Kundennummer (A-216, Nacharbeit).
+
+**Geändert**
+- **Je Kundennummer genau eine Preisliste und je Preisliste genau ein Kunde** – die Verknüpfung läuft nur über die Kundennummer. Die Zuordnung von Hand und mehrere Listen je Kunde entfallen; im Kunden steht die eine Preisliste mit Artikelzahl, Stand und „Export XLSX“.
+- **Import einer Preisliste:** Gibt es für die Kundennummer schon eine Liste, fragt LV.ritl „Aktualisieren“ (Artikel ergänzen bzw. überschreiben) oder „Ersetzen“ – eine zweite Liste entsteht nie. Fehlt der Kunde, wird er automatisch angelegt. Ohne Kundennummer im Dateinamen fragt der Import nach ihr; ohne Nummer wird nicht importiert. Neu im Kunden: „Preisliste importieren“ (Datei einer anderen Kundennummer wird abgelehnt).
+- **Kundennummer gesperrt:** Sie wird beim Anlegen eines Kunden abgefragt (Pflicht, eindeutig) und ist danach nicht mehr änderbar, weil Angebote über sie auf die Preisliste verweisen.
+- **Kunde löschen** löscht seine Preisliste mit (mit Rückfrage).
+- Einfügen von Preisen ohne vorhandene Preisliste ist gesperrt (zuerst eine Liste mit Kundennummer importieren).
+- Wiederherstellen führt Kunden über die Kundennummer zusammen (kein doppelter Kunde neben einem automatisch angelegten).
+
+**Behoben / Übernahme vorhandener Daten**
+- Gibt es aus älteren Daten oder Backups **mehrere Listen je Kundennummer**, gilt die neueste. Die übrigen und **Listen ohne Kundennummer** zeigt KUNDEN unter „Preislisten prüfen“ an – mit „Export XLSX“, „Löschen“ bzw. „Kundennummer zuordnen“. Nichts wird ohne Rückfrage gelöscht.
+
+## V10.1.1 · 15.12.2026 · DEV
+Bereich KUNDEN mit Preislisten, Rabatten, Nettopreisen und Projektrabatten (A-216).
+
+**Neu**
+- **Bereich KUNDEN** neben PROJEKTE und VORLAGEN: Kundenstamm mit Kundennummer, Name, Adresse, Ansprechpartner, Telefon, E-Mail und Notiz, Suche in der Kundenliste. Beim ersten Öffnen werden die Kunden aus den vorhandenen Preislisten angelegt (über Kundennummer bzw. Name); „Aus Preislisten“ ordnet später importierte Listen zu.
+- **Kunden-Preisliste je Kundennummer** ist mit Rabatten und Nettopreisen die Basis (Zuordnung mit Gültigkeit von/bis). Es gibt keinen stillen Rückfall auf andere Listen: Fehlt ein Artikel, steht er im Angebot als **„nicht in Kundenpreisliste“**.
+- **Rabattüberschreibungen** je Rabattgruppe (% vom Listpreis, mit Gültigkeit), **Nettopreise** je Artikel (fester Preis, optional nur für ein Projekt) und **Projektrabatte** je Projekt (pauschal und je Rabattgruppe).
+- **Angebot rechnet nach Stufen:** Nettopreis → Projektrabatt → Rabattüberschreibung → Kunden-Preisliste; ein von Hand eingetragener EP gilt weiterhin vor allem, Lohnanteil und Aufschlag bleiben unverändert. Je Materialzeile zeigt ein Kürzel (N, P, R, K, M), welche Stufe gegriffen hat – mit Erklärung beim Darüberfahren. Im Kopf des Angebots stehen Kunde, Konditionen und „Kunde öffnen“.
+- **Preis prüfen:** Im Kunden zeigt eine Artikel-Nr. (optional mit Projekt) sofort den wirksamen Preis und die Stufe.
+- **Kundenpreisliste als XLSX:** Export mit dem wirksamen Preis je Artikel samt Stufe und den Konditionen (Blätter Preise, Kunde, Rabatte, Nettopreise, Projektrabatte); Import übernimmt die Konditionen-Blätter wieder.
+- **Gesamt-Export:** neue Gruppe KUNDEN (Kunden, Konditionen) als XLSX/PPTX.
+
+**Geändert**
+- Preislisten-Import speichert jetzt auch Rabattgruppe, Rabattgruppenbezeichnung und K.Typ (bisher verworfen) – vorhandene Listen ohne Rabattgruppe einmal neu importieren, damit Rabattüberschreibungen greifen.
+- Backup PROJEKTE und Wiederherstellen enthalten die Kundendaten; das Backup (ritl-bk) sichert sie automatisch mit. Ältere Backups und Daten bleiben gültig.
+- **Teilen ohne TXT-Datei (Regel S-34, Rollout R-31):** Am Handy/Tablet teilt LV.ritl beim Speichern nur noch die Datei – iOS legt bei „In Dateien sichern“ keine zusätzliche TXT mehr ab (Baustein ritl-teilen, ritl-export 1.0.2).
+
 ## V10.1 · 15.12.2026 · BETA
 Freigabe-Fassung aus DEV V10.0.9 – fasst die DEV-Versionen V9.6 bis V10.0.9 seit Beta V9.5 zusammen (Details in den Einträgen darunter).
 
