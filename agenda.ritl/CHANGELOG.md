@@ -4,6 +4,25 @@ Meetings planen (TIMING.ritl) und Präsentationen aus Abschnitten zusammenstelle
 Bis V3.8.11 hieß das Tool **PPTX.ritl** (Tool-ID `pptx-ritl`).
 Neueste Version oben. Ältere Versionen siehe Admin › Tools › Versionen (Tabelle `tool_versions`); dieser CHANGELOG beginnt mit V2.9.
 
+## V3.10 · 15.12.2026 · BETA
+Freigabe-Fassung aus DEV V3.9.7 – fasst die DEV-Versionen V3.9.1 bis V3.9.7 seit Beta V3.9 zusammen (Details in den Einträgen darunter).
+
+**Neu**
+- **Abschnitts-Agenda (DECK › 03 Ausgabe, Standard aus):** Auf Wunsch steht vor jedem Abschnitt der Präsentation dieselbe Agenda wie in der Übersicht – der aktuelle Abschnitt ist in der Akzentfarbe markiert (Fläche, Randstrich, fett), die übrigen Einträge sind grau gedämpft. Alle Einträge bleiben verlinkt; sie springen auf die Abschnitts-Agenda des jeweiligen Abschnitts. Gilt im Storyboard (Vorschau, Seitenzahlen) und in der erzeugten PPTX (Bildschirmpräsentation). Mit der Agenda aus TIMING.ritl genauso (eine Abschnitts-Agenda je Agendapunkt).
+- **Haus-Symbol auf der Abschnitts-Agenda (Standard aus):** kleines quadratisches Symbol, springt zur Agenda-Übersicht. Position wie das Inhalt-Symbol.
+
+**Geändert**
+- **Inhalt-Symbol springt zur Abschnitts-Agenda des eigenen Abschnitts:** Ist die Abschnitts-Agenda eingeschaltet, führt das Symbol mit den 4 Balken auf jeder Inhaltsfolie zur Agenda-Folie *dieses* Abschnitts (QuickInfo „Abschnitts-Agenda“). Bei mehreren Abschnitten unter einem Agendapunkt aus TIMING.ritl gilt die Agenda-Folie des Agendapunkts. Ohne Abschnitts-Agenda (und für Abschnitte ohne Agendapunkt) geht es wie bisher zur Übersicht. Das Haus-Symbol springt weiter zur Agenda-Übersicht.
+- **Baustein ritl-doc 1.4.2** (Nachprüfung A-198): sicherere Leer-Erkennung für Tools ohne `istLeer()`. AGENDA hat `istLeer()` – Verhalten unverändert.
+- **Baustein ritl-doc 1.4.1** (Nacharbeit A-198): Ist AGENDA leer, setzt Esc bzw. „Neues Projekt“ wieder alle Standardwerte. Geänderte Ausgabe-Einstellungen gelten jetzt als vorhandener Stand – Neu/Öffnen fragen vorher nach, Esc behält sie.
+- **Inhalt- und Haus-Symbol kleiner und näher an der Ecke:** beide Symbole auf 75 % der bisherigen Kantenlänge, Abstand zum Folienrand eine halbe Symbolbreite – für alle vier Positionen (oben/unten, links/rechts).
+- **Abschnitts-Agenda besser lesbar:** Die gedämpften Nummernkacheln sind dunkelgrau (weiße Schrift mit Kontrast ≥ 4,5:1 statt ≈ 1,8:1).
+- Baustein ritl-doc 1.4 eingebaut; AGENDA meldet „leer“ genau (keine PPTX, TIMING ohne Punkte/Teilnehmer/Teams/Räume, Standard-Titel – das Datum zählt nicht).
+- **Inhalt-Knopf auf jeder Folie:** statt „← Inhalt“ ein kleines quadratisches Symbol mit vier waagrechten Balken, der zweite kräftiger. Ohne Text; Alternativtext und QuickInfo „Inhalt“. Die Symbole sind PowerPoint-Formen (vektoriell, druck- und exporttauglich).
+
+**Behoben**
+- **Esc im Startdialog „AGENDA.ritl – Projekt“ löscht den Stand nicht mehr** (A-198): Lag noch ein TIMING-Stand im Browser (z. B. nach „Verwerfen“ beim Start), wurde er mit Esc ohne Rückfrage geleert. Jetzt geht es mit diesem Stand weiter (als ungespeichertes Projekt); „Neues Projekt“ und „Öffnen …“ fragen vorher nach. Neuer Knopf „Mit diesem Stand weiterarbeiten“.
+
 ## V3.9.7 · 15.12.2026 · DEV
 
 **Geändert**

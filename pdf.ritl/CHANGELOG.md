@@ -3,6 +3,38 @@
 PDF-Dokumente aus Lesezeichen-Abschnitten und Einzelseiten zusammenstellen – mit verlinktem Inhaltsverzeichnis · #ritl_pdf
 Neueste Version oben. Versionen ≤ V1.3 nachträglich rekonstruiert (aus `tool_versions` und Entwicklungsverlauf).
 
+## V2.5 · 15.12.2026 · BETA
+Freigabe-Fassung aus DEV V2.4.6 – fasst die DEV-Versionen V2.4.1 bis V2.4.6 seit Stabil V2.4 zusammen (Details in den Einträgen darunter).
+
+**Neu**
+- **Link-Merkliste (A-213):** PDF.ritl merkt sich in diesem Browser jeden erfolgreich geladenen Online-Link mit Dateiname, Größe, Seitenzahl und Datum (höchstens 200 Einträge, Schlüssel `ritl-pdf-links`). Auch Links aus geöffneten Projekten und über „Link hinterlegen …“ kommen hinein.
+- Beim Öffnen eines Projekts ohne gespeicherten Link ordnet PDF.ritl den Link über Dateiname (und Größe) bzw. Größe aus der Merkliste zu – die Datei steht dann gleich unter „**Online-PDFs nachladen (n)**“ mit dem Hinweis „Link aus der Merkliste“, ohne Eintippen. „Link angeben …“ und „Link hinterlegen …“ schlagen passende Merklisten-Einträge vor.
+- Ansehen und leeren unter 03 Ausgabe › Projektdatei › „Link-Merkliste (n)“. Die Merkliste gehört zu den Einstellungen und wird mit dem **Backup** (Stufe Einstellungen) gesichert und beim Wiederherstellen zusammengeführt – so kennt auch ein zweites Gerät die Links.
+- Hilfe ergänzt.
+- **Projektdatei: Quelldateien mitspeichern oder nur Verweise (A-213):** Unter 03 Ausgabe › Projektdatei wählst du, ob die Quell-PDFs in der `.pdf.ritl`-Datei stecken (Standard wie bisher, mit Anzeige der Größe) oder **nur Verweise** gespeichert werden – Dateiname und, bei Online-PDFs, der Link. Beim Öffnen ohne eingebettete Datei werden Online-PDFs automatisch über ihren Link neu geladen; lokale Dateien sucht PDF.ritl im verbundenen Ordner, sonst steht „Auswahl wartet auf … Datei(en)“ mit „Dateien nachladen“ – danach ist die Zusammenstellung vollständig wiederhergestellt. Der Link eines Online-PDFs wird jetzt auch beim Mitspeichern im Projekt vermerkt.
+- **Storyboard:** Jedes Abschnitts-Inhaltsverzeichnis erscheint als eigene Karte mit Vorschaubild vor seinem Abschnitt (wie in AGENDA.ritl), mit Seitenzahl.
+- **Online-PDFs über Link (A-213):** In der Bibliothek „Online-PDF über Link …“ – je Zeile ein Link; auch mit Strg+V einfügen (außerhalb von Feldern) oder einen Link auf das Tool ziehen. Jedes PDF wird direkt vom Browser geladen und wie eine geöffnete Datei übernommen (auch in der Projektdatei). Tracking-Anhänge wie `_gl`, `_ga`, `_gcl_au`, `_fplc`, `utm_…`, `gclid`, `fbclid` werden entfernt, `http` wird zu `https`. Fortschritt in MB und ein klarer Fehler je Link (nicht erreichbar bzw. Server erlaubt keinen direkten Abruf, kein PDF, Webseite statt PDF, zu groß über 300 MB, doppelt oder schon geladen). Nichts läuft über RIEMER-Server.
+- **Inhaltsverzeichnis vor jedem Abschnitt (wie die Abschnitts-Agenda in AGENDA.ritl):** Neuer Schalter unter 03 Ausgabe › Inhaltsverzeichnis. Jeder Abschnitt beginnt mit einer Übersichtsseite: Nummer-Symbol, Abschnittstitel, „Abschnitt n von N · x Seiten“ und klickbare Einträge mit Seitenzahl – die Unterpunkte (Lesezeichen unterhalb der Abschnittsebene) bzw., wenn es keine gibt, jede Seite des Abschnitts. Lange Listen gehen auf mehrere Seiten.
+- Navigation dazu: Das Inhalt-Symbol (Balken) auf jeder Seite führt zum Inhaltsverzeichnis des eigenen Abschnitts, das Haus-Symbol auf der Übersichtsseite zurück zum Inhaltsverzeichnis. Einträge des Inhaltsverzeichnisses und die Lesezeichen springen auf die Übersichtsseite des Abschnitts.
+- Storyboard zählt die Übersichtsseiten mit und zeigt je Abschnitt eine Vorschau („≡ Übersicht“). Hell und dunkel.
+
+**Geändert**
+- **Online-PDFs beim Öffnen per Klick nachladen (A-213):** Ein Projekt, das mit „nur Verweise“ gespeichert wurde, lädt Online-PDFs nicht mehr still im Hintergrund. In der Bibliothek steht unter „Auswahl wartet auf … Datei(en)“ jedes fehlende Online-PDF als Link-Eintrag (Klick lädt dieses eine) und der Knopf **„Online-PDFs nachladen (n)“** (lädt alle). Es öffnet sich der Link-Dialog mit Fortschritt in MB und Fehler je Link; die Dateien bekommen wieder ihren gespeicherten Namen, die Zusammenstellung wird danach automatisch wiederhergestellt. Lokale Dateien sind als „lokal“ markiert und kommen wie bisher über den verbundenen Ordner bzw. „Dateien nachladen“.
+- Hinweise unter 03 Ausgabe › Projektdatei, Meldung beim Öffnen und Hilfe angepasst.
+- **Abschnitts-Agenda wie in AGENDA.ritl DECK (A-213):** Der Schalter heißt jetzt „Abschnitts-Agenda vor jedem Abschnitt“. Vor jedem Abschnitt steht das Inhaltsverzeichnis mit **allen** Abschnitten, der jetzt folgende ist farbig hervorgehoben (Fläche und Randstrich in der Akzentfarbe), die übrigen sind gedämpft (graue Nummer, normale Schrift). Alle Einträge sind verlinkt und springen auf die Abschnitts-Agenda des jeweiligen Abschnitts. Bei vielen Abschnitten erscheint – wie in DECK – die Seite des Inhaltsverzeichnisses, auf der der Abschnitt steht. Die Liste der Unterpunkte bzw. Seiten je Abschnitt (V2.4.1/V2.4.2) entfällt.
+- Symbole wie in DECK: Balken-Symbol auf jeder Seite → Abschnitts-Agenda des eigenen Abschnitts, Haus auf der Abschnitts-Agenda → Inhaltsverzeichnis.
+- Storyboard-Karten zeigen die Abschnitts-Agenda; Seitenzahlen im Inhaltsverzeichnis-Vorschaubild berücksichtigen die Zwischenseiten. Hilfe angepasst.
+- Hilfe zur Projektdatei ergänzt.
+- Hilfe um Online-PDFs und Abschnitts-Inhaltsverzeichnisse ergänzt.
+
+**Behoben**
+- **Online-PDFs wurden beim Öffnen als „lokal“ gezeigt (A-213):** Den Link eines Online-PDFs speichert PDF.ritl erst ab V2.4.2 im Projekt. Wurden die Online-PDFs mit V2.4.1 geladen und gespeichert und das Projekt danach auf „nur Verweise“ umgestellt, fehlte der Link – beim Öffnen gab es dann keinen Nachlade-Knopf.
+- **Retten beim Öffnen:** Jede fehlende Datei ohne gespeicherten Link hat jetzt „**Link angeben …**“. Der Link-Dialog öffnet sich für genau diese Datei; die Datei wird geladen, bekommt ihren gespeicherten Namen und die Auswahl wird wiederhergestellt. Bei Hilti-Namen wie `5967075-original.pdf` ist der Link als Vorschlag eingetragen (`https://assets.hilti.com/api/public/content/5967075-original`, bitte prüfen).
+- **Vorbeugen:** Unter 03 Ausgabe › Projektdatei listet „nur Verweise“ alle geladenen PDFs **ohne Link** mit „**Link hinterlegen …**“. Der Link wird geprüft (die Datei am Link muss gleich groß sein) und dann mit dem Projekt gespeichert, ohne das PDF doppelt zu laden.
+- Geprüft: Der Link bleibt erhalten beim Speichern und Öffnen (ritl-doc), beim Umbenennen, beim Mitspeichern und späteren Umstellen auf „nur Verweise“ und in der minifizierten Fassung.
+- **Abschnitts-Inhaltsverzeichnis – Symbole fehlten:** Haus-Symbol (→ Inhaltsverzeichnis) und Balken-Symbol (→ Inhaltsverzeichnis des Abschnitts) hingen am Schalter „◀ Inhalt-Knopf auf jeder Seite“; war er aus, fehlten sie. Jetzt gehören die Symbole fest zum Abschnitts-Inhaltsverzeichnis; unter „Seiten“ steht dazu eine Erklärung, die Position bleibt wählbar.
+- Hinweis bei fehlenden Dateien nennt jetzt die Dateinamen und den Weg „Dateien nachladen“.
+
 ## V2.4.6 · 15.12.2026 · DEV
 **Neu**
 - **Link-Merkliste (A-213):** PDF.ritl merkt sich in diesem Browser jeden erfolgreich geladenen Online-Link mit Dateiname, Größe, Seitenzahl und Datum (höchstens 200 Einträge, Schlüssel `ritl-pdf-links`). Auch Links aus geöffneten Projekten und über „Link hinterlegen …“ kommen hinein.
