@@ -3,6 +3,10 @@
 Zielmanagement: Ziele je Rolle, Mitarbeiter mit individuellen Zielwerten, Bonus/Merit, Jahresverlauf und Dashboard für Teamleiter · #ritl_kpi
 Neueste Version oben.
 
+## V1.2.1 · 15.12.2026 · DEV
+**Geändert**
+- Dev-Folgeversion nach der Beta V1.2: gleicher Stand wie V1.2, nur Versionsnummer. Weitere Entwicklung ab hier.
+
 ## V1.2 · 15.12.2026 · BETA
 Freigabe-Fassung aus DEV V1.1.15 – fasst die DEV-Versionen V1.0.0 bis V1.1.15 zusammen (Details in den Einträgen darunter).
 

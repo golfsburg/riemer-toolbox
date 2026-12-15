@@ -3,6 +3,10 @@
 Vorlage und Spielwiese für den Skill `/riemer-webapp-design` · #ritl_muster
 Neueste Version oben. Versionen ≤ V2.2 nachträglich aus den veröffentlichten Ständen (Tabelle `tool_versions`) rekonstruiert.
 
+## V3.11.1 · 15.12.2026 · DEV
+**Geändert**
+- Dev-Folgeversion nach der Beta V3.11: gleicher Stand wie V3.11, nur Versionsnummer. Weitere Entwicklung ab hier.
+
 ## V3.11 · 15.12.2026 · BETA
 Freigabe-Fassung aus DEV V3.10.18 – fasst die DEV-Versionen V3.3 bis V3.10.18 seit Stabil V3.2 zusammen (Details in den Einträgen darunter).
 

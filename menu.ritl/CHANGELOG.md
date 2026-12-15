@@ -3,6 +3,10 @@
 Speisekarten- & Menü-Designer: Sets, Gänge, Speisendatenbank mit Allergenen (LMIV), 6 Druckformate, Export als PDF, PPTX und Druck in exakt einer Seite · #ritl_menu
 Neueste Version oben. Versionen ≤ V1.7 nachträglich rekonstruiert (aus `tool_versions`, Quellen-ZIPs und Repo-Historie).
 
+## V3.1.1 · 15.12.2026 · DEV
+**Geändert**
+- Dev-Folgeversion nach der Beta V3.1: gleicher Stand wie V3.1, nur Versionsnummer. Weitere Entwicklung ab hier.
+
 ## V3.1 · 15.12.2026 · BETA
 Freigabe-Fassung aus DEV V3.0.39 – fasst die DEV-Versionen V2.5 bis V3.0.39 seit Stabil V2.4 zusammen (Details in den Einträgen darunter).
 

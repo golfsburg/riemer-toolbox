@@ -3,6 +3,10 @@
 Fahrtenbuch, Fahrzeuge, Tanken, Werkstatt, Pickerl §57a und Statistik · #ritl_drive
 Neueste Version oben.
 
+## V2.5.1 · 15.12.2026 · DEV
+**Geändert**
+- Dev-Folgeversion nach der Beta V2.5: gleicher Stand wie V2.5, nur Versionsnummer. Weitere Entwicklung ab hier.
+
 ## V2.5 · 15.12.2026 · BETA
 Freigabe-Fassung aus DEV V2.4.10 – fasst die DEV-Versionen V1.2 bis V2.4.10 seit Stabil V1.1 zusammen (Details in den Einträgen darunter).
 
