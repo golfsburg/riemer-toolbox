@@ -3,6 +3,13 @@
 Leistungsverzeichnisse nach ÖNORM A 2063 mit Materiallisten, Bieterangeboten und ONLV-Export · #ritl_lv
 Neueste Version oben. Versionen ≤ V9.2 nachträglich rekonstruiert (aus `tool_versions` und den Quellen-ZIPs).
 
+## V10.1.11 · 15.12.2026 · DEV
+Materialpaket: Zuschnitte mit Einheit mm (A-219, Präzisierung Peter 15.12.2026).
+
+**Behoben**
+- **Zeilen mit „Länge mm“** (Schienen, Träger) bekommen die Einheit **mm**: Menge = Stück, Länge = mm je Stück, je Länge eine eigene Zeile. Das Angebot rechnet sie wie jede LV-Zeile mit Länge – Menge × Länge, umgerechnet in die Einheit der Preisliste. Beispiel: 2 × 500 mm = 1 m × 20 €/m = 20 €; I-Träger 1 × 2235 mm × 100 €/m = 223,50 €. Vorher (V10.1.10) wurden sie als Stk übernommen und je Stück angeboten.
+- Zeilen ohne Länge behalten ihre Einheit (Stk).
+
 ## V10.1.10 · 15.12.2026 · DEV
 Materialpaket: Länge in die Spalte „Länge“ der Materialliste (A-219, Befund Peter 15.12.2026).
 
