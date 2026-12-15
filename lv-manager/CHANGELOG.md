@@ -3,6 +3,14 @@
 Leistungsverzeichnisse nach ÖNORM A 2063 mit Materiallisten, Bieterangeboten und ONLV-Export · #ritl_lv
 Neueste Version oben. Versionen ≤ V9.2 nachträglich rekonstruiert (aus `tool_versions` und den Quellen-ZIPs).
 
+## V10.1.8 · 15.12.2026 · DEV
+Ausschreibungs-LV ohne „Zum Angebot“ (A-220); Materialpaket mit echter Revit-Datei abgestimmt (A-219).
+
+**Geändert**
+- **Ausschreibungs-LV › Positionen:** Die Knöpfe „Zum Angebot →“ bzw. „Zum Angebot“ entfallen – der Weg ins Angebot ist dem Bieterangebot vorbehalten.
+- **Materialpaket:** Quelle „Durchbruch“ bekommt eine eigene Unterleistungsgruppe (LG 90, ULG 03 „Durchbrüche“); Durchbrüche und Abschottungen ohne Material zeigen „Material offen“.
+- **Materialpaket – Zuschnitte:** Artikel in „Stk“ mit „Länge mm“ (z. B. Montageschienen 2 × 500 mm) werden als Meter je Stück übernommen (2 × 0,5 m = 1 m, Einheit m); der Zuschnitt steht im Produkttext. So passen sie zu Preislisten in Metern und zu „Länge gesamt m“ im Paket.
+
 ## V10.1.7 · 15.12.2026 · DEV
 Materialpaket aus Revit importieren (A-219, Idee I-073 ①).
 
