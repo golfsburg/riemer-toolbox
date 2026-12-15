@@ -4,6 +4,11 @@ Meetings planen (TIMING.ritl) und Präsentationen aus Abschnitten zusammenstelle
 Bis V3.8.11 hieß das Tool **PPTX.ritl** (Tool-ID `pptx-ritl`).
 Neueste Version oben. Ältere Versionen siehe Admin › Tools › Versionen (Tabelle `tool_versions`); dieser CHANGELOG beginnt mit V2.9.
 
+## V3.9.5 · 15.12.2026 · DEV
+
+**Geändert**
+- **Baustein ritl-doc 1.4.1** (Nacharbeit A-198): Ist AGENDA leer, setzt Esc bzw. „Neues Projekt“ wieder alle Standardwerte. Geänderte Ausgabe-Einstellungen gelten jetzt als vorhandener Stand – Neu/Öffnen fragen vorher nach, Esc behält sie.
+
 ## V3.9.4 · 15.12.2026 · DEV
 
 **Geändert**
