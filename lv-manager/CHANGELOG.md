@@ -3,6 +3,80 @@
 Leistungsverzeichnisse nach ÖNORM A 2063 mit Materiallisten, Bieterangeboten und ONLV-Export · #ritl_lv
 Neueste Version oben. Versionen ≤ V9.2 nachträglich rekonstruiert (aus `tool_versions` und den Quellen-ZIPs).
 
+## V10.1 · 15.12.2026 · BETA
+Freigabe-Fassung aus DEV V10.0.9 – fasst die DEV-Versionen V9.6 bis V10.0.9 seit Beta V9.5 zusammen (Details in den Einträgen darunter).
+
+**Neu**
+- **Reiter „Prüfen“ – Vorfilter Befestigung und Brandschutz (Idee I-009, Schritt ①):** Im geöffneten LV (Ausschreibungs-LV, Vorlage oder Bieterangebot) findet der neue Reiter alle Positionen, die mit **Befestigung** oder **Brandschutz** zu tun haben. Gefunden wird über die Leistungsgruppen der LB-HT (z. B. LG 55 Brandschutzklappen, ULG 83.10–83.13 Feuerschutz/Abschottungen, ULG 09.30 Tragprofile, ULG 54.10 Befestigungen) und über Stichworte im Kurz- und Langtext (z. B. Dübel, Anker, Montageschiene, Abhängung, Rohrschelle, Abschottung, Manschette, EI 90). Groß-/Kleinschreibung ist egal, ein Teilwort reicht („Dübel“ findet „Spreizdübel“).
+- **Trefferliste** mit Positionsnummer, Kurztext, Bereich (Befestigung/Brandschutz) und **Grund** (welche LG/ULG, welches Stichwort in Kurz- oder Langtext). Suche, Filter nach Bereich und Grund, **Zur Position** springt zur Position (in Positionen bzw. im Angebot) und hebt sie kurz hervor. Die Zahl der Treffer steht am Reiter.
+- **Stichwortliste bearbeitbar:** Einträge (Stichwort, LG oder ULG je Bereich) hinzufügen und entfernen; vorbelegt mit sinnvollen Standardwerten, **Standard wiederherstellen** jederzeit möglich. Die Liste lässt sich als **JSON** oder **XLSX** speichern und wieder **importieren** – Vorbereitung für eine gemeinsame Liste im Team-Ordner.
+- **Export:** „Treffer Befestigung/Brandschutz“ und „Stichwortliste“ als XLSX/PPTX direkt am Bereich und im Gesamt-Export (Gruppe PRÜFEN).
+- Alles läuft lokal im Browser – keine KI, kein Server, keine Produktvorschläge (folgen in einem späteren Schritt). Vorhandene LVs und Daten bleiben unverändert; eine geänderte Stichwortliste ist im Backup enthalten.
+- **Export XLSX/PPTX (Regel S-27, Rollout R-23, Baustein ritl-export 1.0.1):** Knopf **Export** im Kopf öffnet den Export-Dialog mit Auswahl (Gruppe, Alle, Keine) und erzeugt eine Excel-Datei (ein Blatt je Tabelle) bzw. eine PowerPoint-Datei im RIEMER-Folienlayout. Enthalten: PROJEKTE (Projekte), VORLAGEN (Vorlagenordner, Positionsvorlagen), POSITIONEN (Positionen, Materiallisten), PREISE (aktive Preisliste), ANGEBOT (Angebot mit EP/GP, Angebotssummen). Dazu je Bereich kleine Knöpfe **XLSX/PPTX** (Kopf „Alle Projekte“/„Alle Vorlagenordner“, Werkzeugzeile in Positionen, Preise und Angebot). Das bisherige **„XLS Angebot“** bleibt unverändert und lässt sich im Dialog zusätzlich mitwählen (eigene Datei). Die Auswahl im Dialog wird mit den Einstellungen im Backup gesichert.
+- **Teilen-Blatt beim Speichern am Handy und Tablet:** Exporte und „Backup speichern“ öffnen am Touchscreen das Teilen-Blatt („In Dateien sichern“, AirDrop, Mail) – in der Home-Bildschirm-App zeigte iOS Downloads bisher nur als Vorschau. Am Computer bleibt es beim normalen Download; lässt der Browser das Teilen nicht zu, wird ebenfalls normal geladen.
+- **Eigenes App-Symbol für den Home-Bildschirm:** In Safari „Teilen → Zum Home-Bildschirm“ legt LV.ritl jetzt mit eigenem Symbol und Namen ab (vorher ein Bildschirmfoto der Seite). Gilt für die Anmeldeseite und das Tool.
+- **Einheitliches Backup (ritl-bk 2.0, S-17):** Das Backup kommt jetzt aus dem gemeinsamen Baustein aller RIEMER Tools. Fenster und Abläufe bleiben wie gewohnt, „04 Dateiablage“ bleibt im Fenster „Backup“.
+- **Neue Begriffe:** Datenquelle **A · Lokal**, **B · Ordner**, **C · Server** und Stufe **1 · settings**, **2 · datenbank**, **3 · storage** (kurz z. B. C3).
+- **„Backup einrichten“:** zeigt oben, was die Lizenz höchstens erlaubt (z. B. „Lizenz: höchstens C3“) und das Kontingent. Du wählst Datenquelle und Stufe darunter; was über der Lizenz liegt, ist gesperrt („· durch die Lizenz begrenzt“). Die Wahl gilt für LV.ritl auf allen Geräten; „Vorgabe der Lizenz verwenden“ setzt sie zurück.
+- **Datenquelle wechseln** mit Rückfrage – der Stand wird dabei übernommen (in den Ordner geschrieben bzw. mit dem Server abgeglichen).
+- **Fenster „Backup“ › 03 Zentral:** Stände der Historie lassen sich mit 🗑 löschen; darunter steht die Belegung „x von y MB“.
+- Ein neues Gerät ohne eigene Daten übernimmt den Stand vom Server bzw. aus dem Ordner ohne Rückfrage und lädt neu.
+- **Backup-Stufe je Lizenz (S-16):** Die Stufe (settings, datenbank oder storage) legt der Anbieter im Lizenz-Admin fest. Sie gilt in allen RIEMER Tools und auf allen Geräten – das Backup muss nicht mehr auf jedem Gerät einzeln eingerichtet werden.
+  - Lokal (01) gilt die Stufe der Lizenz (bei A mindestens datenbank). Zentral (02): bei B die Stufe der Lizenz (mindestens datenbank), bei A settings, ohne Server-Freigabe höchstens datenbank.
+  - Zentrales Sichern ist mit Lizenz immer eingeschaltet. Nur „Lokal in den Ordner sichern“ bleibt je Gerät, weil der Ordner auf jedem Gerät verknüpft werden muss.
+- „Backup einrichten“ öffnet sich mit Lizenz nicht mehr von selbst (nur bei A, solange kein Ordner verknüpft ist) und zeigt oben die Stufe der Lizenz; die Auswahl ist gesperrt.
+- **Server als Datenquelle (RITL-Sync):** In „Backup einrichten“ › 02 Zentral lässt sich „Server ist die Datenquelle“ einschalten (Stufe `settings`, `datenbank` oder `storage`). LV.ritl lädt dann beim Start den Serverstand und schreibt jede Änderung nach wenigen Sekunden zurück – so arbeiten mehrere Geräte mit demselben Stand. Wie beim zentralen Backup bleiben die Leistungsbeschreibungen dabei lokal.
+- Jeder Stand am Server hat eine Nummer. Hat ein anderes Gerät inzwischen gespeichert und gibt es auch hier Änderungen, fragt das Tool: „Serverstand übernehmen“ oder „Meinen Stand behalten“. Neuere Stände anderer Geräte werden beim Zurückkehren ins Fenster und jede Minute erkannt und ohne eigene Änderungen automatisch geladen; LV.ritl lädt danach kurz neu.
+- **storage über den Server:** Mit „Server ist die Datenquelle“ werden hochgeladene Dateien (Dateiablage) einzeln am Server abgelegt und auf allen Geräten abgeglichen – zusammen höchstens 50 MB je Lizenz.
+- **Datenquelle je Lizenz (Admin):** Welche Variante gilt, legt der Anbieter im Lizenz-Admin fest.
+  - **A · Ordner ist die Datenbank (Datenhoheit):** Die Datei `Backup_LV-ritl.json` im verknüpften OneDrive-/SharePoint-Ordner ist der aktuelle Stand. LV.ritl lädt sie beim Start, schreibt jede Änderung nach wenigen Sekunden zurück und erkennt Änderungen anderer Geräte (beim Zurückkehren ins Fenster und alle 20 s). Bei gleichzeitigen Änderungen fragt das Tool „Stand im Ordner übernehmen“ oder „Meinen Stand behalten“; Konfliktkopien von OneDrive werden angezeigt. Am Server liegen nur die Einstellungen (settings) samt Ordnername.
+  - **B · Server ist die Datenbank:** „Server ist die Datenquelle“ ist automatisch eingeschaltet (Stufe datenbank oder storage) – auf allen Geräten und in jedem Browser.
+- „Backup einrichten“ zeigt die Variante der Lizenz und sperrt die Auswahl, die dazu nicht passt.
+
+**Geändert**
+- **Dialoge mit Enter und Esc (Regel S-25, Rollout R-21):** Enter löst in jedem Dialog den Hauptknopf aus (Speichern, Importieren, Einfügen, OK …), Esc bricht ohne Änderung ab. Im mehrzeiligen Textfeld bleibt Enter ein Zeilenumbruch (Strg+Enter speichert), Enter auf Checkboxen und Auswahllisten löst nichts aus, gehaltenes Enter speichert nur einmal. Info-Dialoge (Anleitung) schließen mit Enter. Beim Öffnen steht der Fokus im Dialog (bei Positionsvorlagen im Stichwort), nach dem Schließen wieder dort, wo er vorher war.
+- **Menüband und Reiterleiste kompakt (Regel S-26, Rollout R-22):** Das Menüband in PROJEKTE, VORLAGEN und im Projekt ist jetzt eine Zeile (≈45 statt 118 px) mit Symbol und Text nebeneinander; die Gruppennamen stehen als Hinweis beim Darüberfahren. Passt es nicht in die Breite, lässt es sich seitlich wischen – ohne Bildlaufleiste, eine weiche Kante zeigt weitere Knöpfe. Die Reiterleiste ist ebenfalls 45 px hoch, am Handy ohne Bildlaufleiste, Knöpfe mindestens 40 px.
+- **Bereichsfarben (Regel S-28, Rollout R-24):** Boxen und Kennzahl-Kacheln zeigen ihre Funktion mit einer Bereichsfarbe (hell und dunkel). Zuordnung:
+  - Zone a (Blau): Übersicht und Navigation – Alle Projekte, Alle Vorlagenordner, Projekt-/Ordnerinhalt, Kennzahl-Kacheln (Positionen, Export)
+  - Zone b (Laubgrün): LV bearbeiten – LV-Kenndaten, LV-Ersteller/Planer, Auftraggeber, Bieter-Daten, Bieter, Positionsvorlagen
+  - Zone c (Bernstein): Preise und Kalkulation – Preisliste importieren, Globale Kalkulationsparameter
+  - Zone d (Violett): interne/globale Angaben und Bibliothek – Angebot Ersteller (global), Intern (projektspezifisch), Leistungsbeschreibungen
+- Bausteine aktualisiert: **RITL-UI 1.7** (Seite hinter offenen Dialogen gesperrt) und **ritl-bk 2.14**.
+- **Tool-Typ „Datenbank“ (Regel S-23, Rollout R-19):** Das Tool ist als Typ Datenbank gekennzeichnet – Daten bleiben wie bisher im Tool, keine Projektdateien.
+- Backup-Baustein auf **ritl-bk 2.12** aktualisiert (Verhalten unverändert).
+- **Scrollen (R-15):** Der Kopf (Header) läuft beim Scrollen aus dem Bild, die Reiterleiste bleibt oben stehen. Das Mausrad über der Reiterleiste schiebt nur die Leiste seitlich und scrollt nicht mehr die Seite; innere Scrollbereiche und Dialoge geben das Scrollen nicht an die Seite weiter.
+- **Backup intern vereinfacht** (Optionen des Bausteins ritl-bk statt eigener Umwege): Der Abgleich mit Server bzw. Ordner und das zentrale Sichern starten erst, wenn LV.ritl seine Daten geladen hat; nach dem Übernehmen eines Stands lädt LV.ritl neu, sobald alles (auch die Dateien vom Server) übernommen ist. „04 Dateiablage“ im Fenster „Backup“ sieht aus und funktioniert wie bisher.
+- **Auf-/Zuklappen gilt nicht mehr als Änderung:** Es entsteht dadurch kein neuer Stand am Server, im Ordner oder in der Historie. Der Zustand wird mit der nächsten echten Änderung mitgesichert.
+- **Am Handy und Tablet:** Eingabefelder in 16 px – iOS zoomt beim Antippen nicht mehr hinein.
+- Fenster erscheinen am Handy als Blatt von unten über die volle Breite; die Seite dahinter scrollt nicht mit.
+- Platz für Notch und Home-Leiste (Safe-Area); Knöpfe reagieren ohne Verzögerung auf Tippen.
+- Backup: alle Datenquellen gleichzeitig aktiv, jede in ihrer Stufe (ritl-bk 2.7)
+- **Leistungsbeschreibungen gehören jetzt zur Stufe 3 · storage:** Stufe 2 · datenbank enthält Projekte, LVs, Angebote, Vorlagen und Preislisten; die geladenen Leistungsbeschreibungen kommen mit Stufe 3 in die Backup-Datei (lokal und im Ordner). Am Server liegen wie bisher keine LB-Daten – bei C3 gehen die ONLB-Originale über die Dateiablage auf alle Geräte.
+- Mit Lizenz gilt die Vorgabe sofort, ohne dass sich „Backup einrichten“ öffnet (nur bei B ohne verknüpften Ordner).
+- C · Server mit Stufe 1 gleicht nur die Einstellungen (Hell/Dunkel, auf-/zugeklappte Bereiche) über den Server ab; die Daten bleiben im Browser.
+- Nach dem Übernehmen eines Stands vom Server oder aus dem Ordner lädt LV.ritl erst neu, wenn auch alle Dateien geladen sind. Ältere Backups mit Leistungsbeschreibungen lassen sich weiter vollständig wiederherstellen.
+- Von der Lizenz festgelegte Häkchen und Stufen (auch bei Datenquelle A und B) tragen den Hinweis „durch die Lizenz festgelegt“ – die Sperre ist gewollt.
+- Gesperrte storage-Zeile unter 02 Zentral: „nur mit ‚Server ist die Datenquelle‘ (Freigabe im Admin)“ statt „zentral folgt später“.
+- In der Admin-Vorschau steht „Admin-Vorschau – zentrale Funktionen hier nicht verfügbar“ statt einer stillen Sperre.
+- Ohne Server-Freigabe heißt der Hinweis bei „Server ist die Datenquelle“ jetzt „Freigabe im Admin (Datenquelle ‚Server‘)“.
+- „Server ist die Datenquelle“ ist nur wählbar, wenn die Lizenz im Admin dafür freigegeben ist; sonst ist das Häkchen gesperrt mit Hinweis.
+- Status im Backup-Dialog und am Backup-Symbol zeigt die Datenquelle mit Stand-Nummer. Ohne Netz wird gesammelt und beim Wiederverbinden abgeglichen; die 10-Tage-Historie läuft weiter.
+- Auf- und zugeklappte Bereiche lösen keine Abfrage zwischen Geräten mehr aus.
+- Variante A funktioniert nur in Chrome oder Edge am Computer. In Safari, Firefox und auf iPhone/iPad erklärt das Tool das im Backup-Dialog.
+- Fußzeile nach RIEMER-Webapp-Design (Regel 25): links „© <Jahr> Peter Riemer · toolbox@riemer.co · RIEMER Tools“ mit Link `mailto:toolbox@riemer.co` statt Link auf riemer.co; rechts „LV.ritl · #ritl_lv · ÖNORM A2063 · lokal im Browser“.
+- Die Seite scrollt jetzt als Ganzes (Rahmen mindestens fensterhoch als Flex-Spalte); die Fußzeile steht mit `margin-top:auto` und `position:sticky; bottom:0` immer am unteren Fensterrand – bei wenig Inhalt unten am Fenster, bei viel Inhalt beim Scrollen sichtbar. Kompakt in einer Zeile (12,5 px), unter 620 px ohne rechte Kurzinfo.
+- Meldungen (Toasts) sitzen über der Fußzeile (64 px vom unteren Rand).
+
+**Behoben**
+- Ein Gerät, das einen Stand vom Server übernommen hatte, schickte ihn nach dem Neuladen unverändert noch einmal – das andere Gerät meldete dann beim nächsten Speichern einen Konflikt.
+- Ein neues Gerät mit Datenquelle C oder B fragt nicht mehr fälschlich „Neuerer Stand am Server/im Ordner“.
+- Datenquelle B: storage ist unter 02 Zentral immer wählbar, auch wenn die Prüfung am Server gerade nicht klappt, und springt nach „Übernehmen“ nicht mehr auf datenbank zurück.
+- Datenquelle A (Ordner ist die Datenbank): Ändert ein anderes Gerät nur Einstellungen (z. B. Hell/Dunkel), fragt LV.ritl nicht mehr fälschlich „Neuerer Stand im Ordner“. Für den Ordner zählen nur noch die Arbeitsdaten; die Einstellungen gleicht der Server ab.
+- Hat nur dieses Gerät eine Einstellung geändert und liegt im Ordner inzwischen ein neuerer Stand, lädt LV.ritl ihn ohne Abfrage, statt „Neuerer Stand im Ordner“ zu fragen.
+- Gibt es gleichzeitig eine Abfrage für den Ordner und eine für den Server, kommen sie nacheinander – die zweite überschreibt die erste nicht mehr.
+- „Ordner verknüpfen“ in „Backup einrichten“: Der Abgleich startet erst mit „Übernehmen“, die Abfrage schiebt sich nicht mehr über das offene Fenster.
+- Lässt sich die Ordner-Verknüpfung im Browser nicht speichern, bleibt LV.ritl nicht mehr hängen.
+
 ## V10.0.9 · 03.12.2026 · DEV
 **Neu**
 - **Reiter „Prüfen“ – Vorfilter Befestigung und Brandschutz (Idee I-009, Schritt ①):** Im geöffneten LV (Ausschreibungs-LV, Vorlage oder Bieterangebot) findet der neue Reiter alle Positionen, die mit **Befestigung** oder **Brandschutz** zu tun haben. Gefunden wird über die Leistungsgruppen der LB-HT (z. B. LG 55 Brandschutzklappen, ULG 83.10–83.13 Feuerschutz/Abschottungen, ULG 09.30 Tragprofile, ULG 54.10 Befestigungen) und über Stichworte im Kurz- und Langtext (z. B. Dübel, Anker, Montageschiene, Abhängung, Rohrschelle, Abschottung, Manschette, EI 90). Groß-/Kleinschreibung ist egal, ein Teilwort reicht („Dübel“ findet „Spreizdübel“).
