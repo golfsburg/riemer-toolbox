@@ -3,6 +3,16 @@
 PDF-Dokumente aus Lesezeichen-Abschnitten und Einzelseiten zusammenstellen – mit verlinktem Inhaltsverzeichnis · #ritl_pdf
 Neueste Version oben. Versionen ≤ V1.3 nachträglich rekonstruiert (aus `tool_versions` und Entwicklungsverlauf).
 
+## V2.4.1 · 15.12.2026 · DEV
+**Neu**
+- **Online-PDFs über Link (A-213):** In der Bibliothek „Online-PDF über Link …“ – je Zeile ein Link; auch mit Strg+V einfügen (außerhalb von Feldern) oder einen Link auf das Tool ziehen. Jedes PDF wird direkt vom Browser geladen und wie eine geöffnete Datei übernommen (auch in der Projektdatei). Tracking-Anhänge wie `_gl`, `_ga`, `_gcl_au`, `_fplc`, `utm_…`, `gclid`, `fbclid` werden entfernt, `http` wird zu `https`. Fortschritt in MB und ein klarer Fehler je Link (nicht erreichbar bzw. Server erlaubt keinen direkten Abruf, kein PDF, Webseite statt PDF, zu groß über 300 MB, doppelt oder schon geladen). Nichts läuft über RIEMER-Server.
+- **Inhaltsverzeichnis vor jedem Abschnitt (wie die Abschnitts-Agenda in AGENDA.ritl):** Neuer Schalter unter 03 Ausgabe › Inhaltsverzeichnis. Jeder Abschnitt beginnt mit einer Übersichtsseite: Nummer-Symbol, Abschnittstitel, „Abschnitt n von N · x Seiten“ und klickbare Einträge mit Seitenzahl – die Unterpunkte (Lesezeichen unterhalb der Abschnittsebene) bzw., wenn es keine gibt, jede Seite des Abschnitts. Lange Listen gehen auf mehrere Seiten.
+- Navigation dazu: Das Inhalt-Symbol (Balken) auf jeder Seite führt zum Inhaltsverzeichnis des eigenen Abschnitts, das Haus-Symbol auf der Übersichtsseite zurück zum Inhaltsverzeichnis. Einträge des Inhaltsverzeichnisses und die Lesezeichen springen auf die Übersichtsseite des Abschnitts.
+- Storyboard zählt die Übersichtsseiten mit und zeigt je Abschnitt eine Vorschau („≡ Übersicht“). Hell und dunkel.
+
+**Geändert**
+- Hilfe um Online-PDFs und Abschnitts-Inhaltsverzeichnisse ergänzt.
+
 ## V2.4 · 15.12.2026 · BETA
 Freigabe-Fassung aus DEV V2.3.2 – fasst die DEV-Versionen V2.3.1 bis V2.3.2 seit Beta V2.3 zusammen (Details in den Einträgen darunter).
 
