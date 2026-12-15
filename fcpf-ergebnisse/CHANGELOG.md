@@ -1,5 +1,8 @@
 # CHANGELOG – SCORE.ritl (fcpf-ergebnisse)
 
+## V2.3.1 · 15.12.2026 · DEV
+Gleicher Inhalt wie Beta V2.3 – Ausgangspunkt für die nächsten Dev-Versionen.
+
 ## V2.3 · 15.12.2026 · BETA
 Freigabe-Fassung aus DEV V2.2.5 – fasst die DEV-Versionen V2.2.1 bis V2.2.5 seit Beta V2.2 zusammen (Details in den Einträgen darunter).
 

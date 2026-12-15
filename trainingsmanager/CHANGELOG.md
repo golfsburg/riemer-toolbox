@@ -2,6 +2,9 @@
 
 Neueste Version oben.
 
+## V3.6.1 · 15.12.2026 · DEV
+Gleicher Inhalt wie Beta V3.6 – Ausgangspunkt für die nächsten Dev-Versionen.
+
 ## V3.6 · 15.12.2026 · BETA
 Freigabe-Fassung aus DEV V3.5.4 – fasst die DEV-Versionen V3.5.1 bis V3.5.4 seit Stabil V3.5 zusammen (Details in den Einträgen darunter).
 
