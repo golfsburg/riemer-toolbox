@@ -3,6 +3,34 @@
 Beziehungs- und Stakeholder-Map für Firmen, Ansprechpartner, Projekte und Gewerke · #ritl_stake
 Neueste Version oben.
 
+## V2.7 · 15.12.2026 · BETA
+Freigabe-Fassung aus DEV V2.6.11 – fasst die DEV-Versionen V2.6.1 bis V2.6.11 seit Stabil V2.6 zusammen (Details in den Einträgen darunter).
+
+**Neu**
+- **Export als XLSX und PPTX (Regel S-27, Rollout R-23, Baustein ritl-export 1.0.1):** Jede Tabelle lässt sich einzeln als Excel- und PowerPoint-Datei exportieren – MAP: Firmen & Ansprechpartner, Projekte & Gewerke, Beziehungen, Schlüsselpersonen, Risiken & Lücken; DATA: Firmen, Ansprechpartner, Projekte. Die Map selbst gibt es als PPTX-Folie (Knoten, Beziehungen, Legende). Der Knopf **Export** im Kopf öffnet den Gesamt-Export mit Auswahl; aktive Filter und FOKUS stehen in der Datei. Die Auswahl wird im Backup mitgesichert.
+- **Module im Link (Regel S-21):** Jedes Modul hat einen eigenen Link mit `#name` (#map, #data). Ein Link oder Lesezeichen öffnet direkt dieses Modul, Neu laden bleibt im Modul, „Zurück“/„Vor“ im Browser wechseln zwischen den zuletzt geöffneten Modulen.
+- **Teilen-Blatt beim Speichern am Handy und Tablet:** Exporte und „Backup speichern“ öffnen am Touchscreen das Teilen-Blatt („In Dateien sichern“, AirDrop, Mail) – in der Home-Bildschirm-App zeigte iOS Downloads bisher nur als Vorschau. Am Computer bleibt es beim normalen Download; lässt der Browser das Teilen nicht zu, wird ebenfalls normal geladen.
+
+**Geändert**
+- **Bereichsfarben (Regel S-28, Rollout R-24):** Die Boxen zeigen ihre Funktion mit einer von vier Farben. Zone a (Blau): Übersicht – MAP „Map/Matrix“, DATA „Bestand“ · Zone b (Laubgrün): Arbeiten/Eingabe – MAP „Beziehungen“, DATA „Import“ · Zone c (Bernstein): Auswertung – MAP „Auswertung“ · Zone d (Violett): Sonstiges – DATA „Daten“ (Beispiel laden/Leeren). Je Ansicht höchstens drei Farben, kein Rot.
+- **Enter/Esc in Dialogen (Regel S-25, Rollout R-21):** Ein zentraler Handler: Enter löst den Hauptknopf aus (Speichern, Verstanden, Schließen), Esc bricht ab – auch ohne Feld. Info-Dialoge schließen mit Enter, in Textfeldern bleibt Enter ein Zeilenumbruch, Strg+Enter speichert. Filter-/Favoriten-Popups schließen zuerst mit Esc; der Favoriten-Name speichert mit Enter.
+- **Ribbon kompakt (Regel S-26, Rollout R-22):** Das Reiter-Ribbon ist nur noch ≈45 px hoch und zeigt nie eine Bildlaufleiste; weitere Reiter deutet eine Verlaufskante an. Sichtbarer Fokus-Ring auf den Reitern.
+- Bausteine: **RITL-UI 1.7**, **ritl-bk 2.14**, **ritl-export 1.0.1**.
+- **Scrollen nach Ebenen (Regel S-18, Rollout R-20):** Solange ein Dialog, Filter-/Favoriten-Popup, Rollen-Auswahl, Auswahl-Popup oder die fixierte Arbeitsfläche (🔒) offen ist, scrollt die Seite im Hintergrund nicht mehr – weder per Mausrad noch per Touch noch per Tastatur. Die Sperre kommt zentral aus RITL-UI 1.7.
+- Listen, Matrix und Ribbon reichen am Ende an das Fenster weiter; Mausrad über dem Ribbon scrollt die Seite.
+- Esc schließt zuerst das oberste Popup, erst danach die fixierte Arbeitsfläche.
+- Bausteine aktualisiert: **RITL-UI 1.7**, **ritl-bk 2.14**.
+- **Tool-Typ „Datenbank“ (Regel S-23, Rollout R-19):** Das Tool ist als Typ Datenbank gekennzeichnet – Daten bleiben wie bisher im Tool, keine Projektdateien.
+- Backup-Baustein auf **ritl-bk 2.12** aktualisiert (Verhalten unverändert).
+- **Scrollen (R-15):** Der Kopf läuft beim Scrollen aus, die Modul-Leiste (Ribbon) bleibt oben stehen. Das Mausrad über der Leiste schiebt nur die Leiste waagrecht, nie die Seite; Dialoge und innere Bereiche scrollen für sich, ohne die Seite dahinter mitzunehmen.
+- Filter „Herkunft nur PM“, Ansprechpartner in den Firmen-Boxen und „Fixieren“ gehören zu den Einstellungen im Backup.
+- **Backup intern vereinfacht:** Ältere Backup- und Favoriten-Dateien aus der Zeit vor STAKE.ritl (MUSTER.ritl) nimmt jetzt der gemeinsame Backup-Baustein an – beim Wiederherstellen, beim Favoriten-Import und auch aus dem verknüpften Ordner. Für Nutzer ändert sich sonst nichts.
+- Backup: alle Datenquellen gleichzeitig aktiv, jede in ihrer Stufe (ritl-bk 2.7)
+
+**Behoben**
+- **Auswahl-Fenster der Map:** Enter im Namensfeld schließt das Fenster „Auswahl bearbeiten“ nicht mehr, und Esc hebt die Auswahl wieder auf (bzw. verlässt die fixierte Arbeitsfläche 🔒), statt nur das Fenster auszublenden.
+- **Export:** Fehlende Zahlenwerte (Einfluss, Stärke, Fokus-Level) erscheinen als leere Zelle, nie als 0 oder NaN.
+
 ## V2.6.11 · 28.11.2026 · DEV
 **Geändert**
 - **Bereichsfarben (Regel S-28, Rollout R-24):** Die Boxen zeigen ihre Funktion mit einer von vier Farben. Zone a (Blau): Übersicht – MAP „Map/Matrix“, DATA „Bestand“ · Zone b (Laubgrün): Arbeiten/Eingabe – MAP „Beziehungen“, DATA „Import“ · Zone c (Bernstein): Auswertung – MAP „Auswertung“ · Zone d (Violett): Sonstiges – DATA „Daten“ (Beispiel laden/Leeren). Je Ansicht höchstens drei Farben, kein Rot.
