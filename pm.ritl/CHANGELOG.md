@@ -3,6 +3,14 @@
 Projektmanagement: Projekt-Portfolio mit Gewerken, Anwendungen und Businesses (Lead › Spezifikation Opportunity › Spezifikation › Opportunity), Umsatzplan, Dashboard und Zeitplan · #ritl_pm
 Neueste Version oben. Versionen ≤ V1.1 nachträglich rekonstruiert (Projektmanager V1.x, selbstspeichernde HTML-Datei).
 
+## V3.3.2 · 15.12.2026 · DEV
+**Behoben**
+- **Esc im Startdialog löscht keinen Stand mehr (R-32, A-201):** Liegt im Tool noch ein Stand ohne Projektdatei, geht es nach Esc im Startdialog „PM – Projekt“ damit weiter – als ungespeichertes Projekt („• Neues Projekt“), nichts wird geleert. Nur ein leeres Tool startet ein neues Projekt ohne Rückfrage. **Neu** und **Öffnen …** fragen bei so einem Stand vorher nach.
+- Als Stand zählen eigene Projekte (das Beispielprojekt nicht), Logbuch, Standard-Sets, Projekttypen, Firmen, Meldefristen, Anhänge und ein gesetzter Filter; Kennungen und Zeitstempel nicht.
+
+**Geändert**
+- Baustein ritl-doc 1.3 → 1.4.2 (Regel S-35), Projekt-Adapter mit eigener Leer-Prüfung (`istLeer`).
+
 ## V3.3.1 · 15.12.2026 · DEV
 
 **Geändert**
