@@ -3,6 +3,9 @@
 Engineering Navigator: Kundenvergleich, Besuchspriorisierung und Gebiets-Review aus JFC-Reports · #ritl_jfc
 Neueste Version oben. Versionen ≤ V3.6 als „JFC Engineering Navigator“.
 
+## V4.1.1 · 15.12.2026 · DEV
+Entwicklung auf Basis Beta V4.1 fortgesetzt, keine Änderungen.
+
 ## V4.1 · 04.12.2026 · BETA
 Freigabe-Fassung, entspricht V4.0.19 (DEV) – nur umbenannt, Inhalt unverändert. Zusammenfassung der Neuerungen seit der letzten Beta (V4.1 vom 02.12.2026 = V4.0.10):
 
