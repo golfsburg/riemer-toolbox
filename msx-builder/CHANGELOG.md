@@ -4,6 +4,14 @@
 Start: index.html im Browser öffnen (Chrome/Edge/Firefox) oder auf GitHub Pages ablegen.
 Ein neues Projekt startet mit einer leeren Zeichnung (ab V5.9.9 ohne Beispielzeichnung).
 
+## V5.12.3 · 15.12.2026 · DEV
+**Behoben**
+- **Esc im Startdialog löscht keinen Stand mehr (R-32, A-201):** Liegt im Tool noch ein Stand ohne Projektdatei, geht es nach Esc im Startdialog „MSX – Projekt“ damit weiter – als ungespeichertes Projekt („• Neues Projekt“), nichts wird geleert. Nur ein leeres Tool startet ein neues Projekt ohne Rückfrage. **Neu** und **Öffnen …** fragen bei so einem Stand vorher nach.
+- Als Stand zählen Zeichnungen, Messwerte und weitere Unterprojekte, ein eigener Projektname, geänderte Eingaben (Maßstab, Toleranz …) sowie eigene Vorlage, Rohrnormen, Revit-Zuordnung und geänderte Anzeige-Optionen; Beispiele, Kennungen und Zeitstempel nicht.
+
+**Geändert**
+- Baustein ritl-doc 1.3 → 1.4.2 (Regel S-35), Projekt-Adapter mit eigener Leer-Prüfung (`istLeer`).
+
 ## V5.12.2 · 14.12.2026 · DEV
 **Geändert**
 - **Härtung der Datei-Bausteine (R-30, A-180):** ritl-doc 1.3 – keine unbehandelte Promise-Rejection mehr, eine abgewiesene Datei (z. B. neueres Dateiformat) wird gemeldet, und der Zwischenspeicher bleibt erhalten, wenn das Wiederherstellen misslingt. ritl-bk 2.16 – Texte im Backup-Dialog werden vollständig maskiert (auch `'`), die Stand-Nummer im Konfliktdialog ebenso. Am Verhalten ändert sich sonst nichts.
