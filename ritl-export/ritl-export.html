@@ -1,5 +1,5 @@
 <!--ritl-export:start-->
-<!-- ritl-export 1.0.1 · 27.11.2026 – einheitlicher Export der RIEMER Tools: Tabellen → XLSX/PPTX, Darstellungen → PPTX, einzeln oder gesamt
+<!-- ritl-export 1.0.2 · 15.12.2026 – einheitlicher Export der RIEMER Tools: Tabellen → XLSX/PPTX, Darstellungen → PPTX, einzeln oder gesamt
      mit Auswahl-Dialog. Herausgelöst aus dem Pilot STAFF.ritl V1.0.6–V1.0.9. Nichts Tool-Spezifisches hier ändern (Block byte-gleich einbetten).
      Voraussetzung (Pflicht): JSZip 3.10.1 als window.JSZip VOR dem Block (der Baustein lädt es NICHT; fehlt es, sind alle Export-Knöpfe
      gesperrt und eine Meldung erscheint). Kein SheetJS. Standard-Klassen des Skills (.dh/.db/.df, .btn, .status, .hint).
@@ -42,7 +42,7 @@
 <script>
 window.RITLEXP=(function(){
 "use strict";
-const VERSION='1.0.1';
+const VERSION='1.0.2';
 const C={brand:'1F5FC2',ink:'1B1F24',ink2:'2D333B',muted:'5F6773',line:'E3E6EB',line2:'CDD2D9',soft:'F4F5F7',good:'0F7B6C',warn:'C2410C',white:'FFFFFF'};
 const FONT='Inter';
 const W=13.333,H=7.5,MX=0.5;
@@ -239,11 +239,12 @@ async function makeDeck(items,title){const c=ctx(),deck=new Deck({tool:CFG.tool|
   entries.push({label:it.group+' · '+it.label,page:s0+1+off})}
  if(multi){deck.tocSlide(entries);deck.slides.splice(1,0,deck.slides.pop())}
  return deck}
-/* Speichern: CFG.download, sonst am Touchscreen Teilen-Blatt (S-20), sonst Download – data-noshare verhindert doppeltes Teilen mit ritl-teilen */
+/* Speichern: CFG.download, sonst am Touchscreen Teilen-Blatt (S-20), sonst Download – data-noshare verhindert doppeltes Teilen mit ritl-teilen.
+   Nur die Datei teilen, ohne title/text (S-34): iOS legt sonst bei „In Dateien sichern“ zusätzlich eine TXT-Datei ab. */
 async function save(blob,name){
  if(typeof CFG.download==='function'){await CFG.download(blob,name);return 'ok'}
  try{if(matchMedia('(pointer:coarse)').matches&&navigator.share&&navigator.canShare&&window.File){const f=new File([blob],name,{type:blob.type||'application/octet-stream'});
-  if(navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:name});return 'ok'}catch(e){if(e&&e.name==='AbortError')return 'abort'}}}}catch(e){}
+  if(navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return 'ok'}catch(e){if(e&&e.name==='AbortError')return 'abort'}}}}catch(e){}
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.setAttribute('data-noshare','1');document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000);return 'ok'}
 const fertig=(r,f,was)=>toast(r==='abort'?T('Export abgebrochen.'):T('{0} gespeichert ({1}).',f,was));
 async function runOwn(items,k){for(const it of items){await it[k]()}}

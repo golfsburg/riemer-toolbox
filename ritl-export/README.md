@@ -1,4 +1,4 @@
-# ritl-export 1.0.1 – einheitlicher Export der RIEMER Tools (ab 27.11.2026)
+# ritl-export 1.0.2 – einheitlicher Export der RIEMER Tools (ab 27.11.2026)
 
 Idee **I-001** (Peter, 27.11.2026), Auftrag A-066; Nachbesserung 1.0.1 aus der Abnahme (A-067). Regel **S-27** in `STANDARDS.md`. Herausgelöst aus dem Pilot **STAFF.ritl V1.0.6–V1.0.9**; erstes Tool mit Baustein: **STAFF.ritl V1.0.10**.
 Baustein: [`ritl-export.html`](ritl-export.html) · Änderungen: [`CHANGELOG.md`](CHANGELOG.md) · EN-Texte: [`translations_en.tsv`](translations_en.tsv) / [`.sql`](translations_en.sql) (nicht eingespielt).
@@ -7,7 +7,7 @@ Baustein: [`ritl-export.html`](ritl-export.html) · Änderungen: [`CHANGELOG.md`
 oder gesammelt über den **Export-Dialog** mit Auswahl (Gruppe, Alle, Keine, Alle Tabellen, Alle als PPTX). Eine Datei je Format:
 XLSX mit einem Blatt je Tabelle + Blatt „Export-Info“, PPTX mit **Titelfolie und Inhaltsverzeichnis** (ab 2 Einträgen) im einheitlichen RIEMER-Folienlayout.
 
-**Auslieferung 1.0.1:** eingebetteter Block `<!--ritl-export:start-->…<!--ritl-export:end-->` (CSS + Dialog + JS), **byte-gleich** wie ritl-bk eingebaut
+**Auslieferung 1.0.2:** eingebetteter Block `<!--ritl-export:start-->…<!--ritl-export:end-->` (CSS + Dialog + JS), **byte-gleich** wie ritl-bk eingebaut
 (Build-Skript bzw. Platzhalter `<!--@RITL-EXPORT-->`). Keine Server-Tabelle, keine Edge Function – eine Auslieferung über den Lizenzserver kommt
 erst nach Peters Wort.
 
