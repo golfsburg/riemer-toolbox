@@ -3,6 +3,10 @@
 Vorlage und Spielwiese für den Skill `/riemer-webapp-design` · #ritl_muster
 Neueste Version oben. Versionen ≤ V2.2 nachträglich aus den veröffentlichten Ständen (Tabelle `tool_versions`) rekonstruiert.
 
+## V3.10.18 · 15.12.2026 · DEV
+**Behoben**
+- **Keine zusätzliche TXT-Datei mehr beim Speichern am iPhone/iPad (A-190):** Das Teilen-Blatt („In Dateien sichern“) bekommt nur noch die Datei, ohne Titel – iOS hat den Titel bisher als eigene `.txt` daneben abgelegt. Gilt für alle Downloads (Baustein `ritl-teilen`) und für den XLSX/PPTX-Export (Baustein **ritl-export 1.0.2**). Datei, Dateiname und Format bleiben gleich. Neue Regel **S-34**, Rollout R-31.
+
 ## V3.10.17 · 14.12.2026 · DEV
 **Geändert**
 - **Härtung der Datei-Bausteine (R-30, A-180):** ritl-doc 1.3 – keine unbehandelte Promise-Rejection mehr, eine abgewiesene Datei (z. B. neueres Dateiformat) wird gemeldet, und der Zwischenspeicher bleibt erhalten, wenn das Wiederherstellen misslingt. ritl-bk 2.16 – Texte im Backup-Dialog werden vollständig maskiert (auch `'`), die Stand-Nummer im Konfliktdialog ebenso. Am Verhalten ändert sich sonst nichts.

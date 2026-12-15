@@ -3,6 +3,10 @@
 360°-Rundgang aus Insta360-Fotos mit Pfeil-Navigation · #ritl_walk360
 Neueste Version oben.
 
+## V0.3.5 · 15.12.2026 · DEV
+**Behoben**
+- **Keine zusätzliche TXT-Datei mehr beim Speichern am iPhone/iPad (A-190):** Beim Speichern (Rundgang, HTML-Paket, Backup) öffnet das Teilen-Blatt jetzt nur mit der Datei, ohne Titel – iOS hat den Titel bei „In Dateien sichern“ bisher als eigene `.txt` daneben abgelegt. Datei, Dateiname und Format bleiben gleich (Regel S-34).
+
 ## V0.3.4 · 15.12.2026 · DEV
 **Neu**
 - **Art je Standpunkt – Übergang oder View Point (A-189):** Jeder Standpunkt hat eine Art. **Übergang** zeigt wie bisher den Kreis mit Pfeil, **View Point** einen Kreis mit Auge. Die Art bestimmt das Symbol aller Pfeile, die auf diesen Standpunkt zeigen – im Rundgang, im geteilten Viewer (HTML-Paket, Ein-Datei-HTML) und im Mini-Plan (View Points gelb). Im Grundriss tragen View Points ein kleines Auge am Punkt.

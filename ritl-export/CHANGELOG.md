@@ -2,6 +2,12 @@
 
 Gemeinsamer Export-Baustein: Tabellen → XLSX/PPTX, Darstellungen → PPTX, einzeln oder gesamt mit Auswahl. Neueste Version oben.
 
+## 1.0.2 · 15.12.2026 · DEV
+Auftrag A-190 (Peter, 15.12.2026: beim Speichern am iPhone/iPad entsteht zusätzlich eine TXT-Datei). Schnittstelle unverändert.
+
+**Behoben**
+- **Keine zusätzliche TXT-Datei mehr am iPhone/iPad:** Das Teilen-Blatt beim Speichern (Touchscreen) bekommt nur noch die Datei – ohne `title`. iOS hat den Titel bei „In Dateien sichern“ als eigene `.txt` abgelegt. Datei, Dateiname und MIME-Typ bleiben gleich. Regel **S-34**, Rollout **R-31** (zusammen mit dem Baustein `ritl-teilen`).
+
 ## 1.0.1 · 27.11.2026 · DEV
 Nachbesserung aus der Abnahme A-066 (Auftrag A-067). Schnittstelle unverändert; STAFF.ritl übernimmt 1.0.1 später mit Rollout R-23.
 
