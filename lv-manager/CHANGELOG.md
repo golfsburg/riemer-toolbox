@@ -3,6 +3,52 @@
 Leistungsverzeichnisse nach ÖNORM A 2063 mit Materiallisten, Bieterangeboten und ONLV-Export · #ritl_lv
 Neueste Version oben. Versionen ≤ V9.2 nachträglich rekonstruiert (aus `tool_versions` und den Quellen-ZIPs).
 
+## V10.1.11 · 15.12.2026 · DEV
+Materialpaket: Zuschnitte mit Einheit mm (A-219, Präzisierung Peter 15.12.2026).
+
+**Behoben**
+- **Zeilen mit „Länge mm“** (Schienen, Träger) bekommen die Einheit **mm**: Menge = Stück, Länge = mm je Stück, je Länge eine eigene Zeile. Das Angebot rechnet sie wie jede LV-Zeile mit Länge – Menge × Länge, umgerechnet in die Einheit der Preisliste. Beispiel: 2 × 500 mm = 1 m × 20 €/m = 20 €; I-Träger 1 × 2235 mm × 100 €/m = 223,50 €. Vorher (V10.1.10) wurden sie als Stk übernommen und je Stück angeboten.
+- Zeilen ohne Länge behalten ihre Einheit (Stk).
+
+## V10.1.10 · 15.12.2026 · DEV
+Materialpaket: Länge in die Spalte „Länge“ der Materialliste (A-219, Befund Peter 15.12.2026).
+
+**Behoben**
+- **Längen aus dem Materialpaket** („Länge mm“, z. B. I-Montageträger 2235 / 1042 / 2185 mm) stehen jetzt in der Spalte **„Länge“** der Materialliste – in Positionen, Angebot und Export. Einheit bleibt Stk, Menge = Stück (z. B. 2 bei 845 mm); gleiche Artikelnummer mit anderer Länge bleibt eine eigene Zeile. Der Text-Zusatz „· L=… mm“ entfällt dafür.
+- Bei diesen Zeilen in Stück ist die Länge eine **Angabe**: Das Angebot rechnet Stück × EP (nicht Stück × Länge).
+- Die Spalte für die Länge wird auch erkannt, wenn sie im Paket nur „Länge“ heißt.
+
+## V10.1.9 · 15.12.2026 · DEV
+Materialpaket: Schienen in Stück je Länge (A-219, Entscheidung Peter 15.12.2026).
+
+**Geändert**
+- **Zuschnitte** (Artikel in „Stk“ mit „Länge mm“, z. B. Montageschienen, I-Träger) werden in **Stück je Länge** übernommen: Einheit bleibt Stk, Menge = Stück je Typ-Stück, die Länge steht an der Zeile („· L=500 mm“) – in Positionen, Angebot und Export. Gleiche Artikelnummer mit anderer Länge bleibt eine eigene Materialzeile. Die Umrechnung in Meter aus V10.1.8 entfällt.
+
+## V10.1.8 · 15.12.2026 · DEV
+Ausschreibungs-LV ohne „Zum Angebot“ (A-220); Materialpaket mit echter Revit-Datei abgestimmt (A-219).
+
+**Geändert**
+- **Ausschreibungs-LV › Positionen:** Die Knöpfe „Zum Angebot →“ bzw. „Zum Angebot“ entfallen – der Weg ins Angebot ist dem Bieterangebot vorbehalten.
+- **Materialpaket:** Quelle „Durchbruch“ bekommt eine eigene Unterleistungsgruppe (LG 90, ULG 03 „Durchbrüche“); Durchbrüche und Abschottungen ohne Material zeigen „Material offen“.
+- **Materialpaket – Zuschnitte:** Artikel in „Stk“ mit „Länge mm“ wurden als Meter je Stück übernommen (in V10.1.9 auf Stück je Länge zurückgestellt).
+
+## V10.1.7 · 15.12.2026 · DEV
+Materialpaket aus Revit importieren (A-219, Idee I-073 ①).
+
+**Neu**
+- **Projekt › „Materialpaket“** importiert die XLSX-Datei „Materialpaket V1“ aus Revit V4dev (Blätter „Typen“ und „Material“; Kopfzeile = erste Zeile mit „Quelle“ in Spalte A, Spalten über ihre Namen).
+- **Vorschau** vor dem Übernehmen: Revit-Projekt, Stand, Typen mit Anzahl, Materialzeilen je Typ, Aktion (neu/aktualisieren mit Mengenänderung), Artikel ohne Preis in der Kundenpreisliste der Bieterangebote, Abschottungen mit **„Material offen“**. Ziel: ein vorhandenes Ausschreibungs-LV des Projekts oder ein neues „Materialpaket …“.
+- **Je Typ eine Position** (LG 90 „Materialpaket (Revit)“, ULG 01 Platzhalter / 02 Abschottungen) mit Menge = Anzahl und Materialliste je Stück; Langtext mit Typ, Befestigungstyp bzw. Abschottungsart, Bauteil, Brandschutz und Herkunft.
+- **Erneuter Import gleicht ab statt doppelt anzulegen:** Wiedererkennung über Quelle + TypId; Menge und Materialliste werden aktualisiert, Kurz- und Langtext bleiben. Typen, die im neuen Paket fehlen, werden gemeldet und nicht gelöscht.
+- Bieterangebote des Ausschreibungs-LVs werden mitgezogen; die Preise rechnet das Angebot wie gewohnt aus der Kundenpreisliste (Stufen), fehlende Artikel stehen dort als „nicht in Kundenpreisliste“.
+- Positionen aus dem Materialpaket tragen in Positionen und Angebot das Kennzeichen **„Revit“**, Abschottungen ohne Material **„Material offen“**.
+
+## V10.1.6 · 15.12.2026 · DEV
+Prüfen › „Zur Position“ zeigt auch Positionen ohne Materialliste (A-217).
+
+**Behoben**
+- **Prüfen › Zur Position:** Hat die Position noch keine Materialliste und ist im Bieterangebot „Nur Positionen mit Materialliste“ eingeschaltet, hebt der Sprung den Filter jetzt auf (Schalter sichtbar aus, kurzer Hinweis) – vorher blieb die gesuchte Position unsichtbar.
+
 ## V10.1.5 · 15.12.2026 · DEV
 Manuelle Produkte unter KUNDEN pflegen, Bieterangebot › Preise schlank, Prüfen zeigt offene Treffer (A-216, Nacharbeit).
 
