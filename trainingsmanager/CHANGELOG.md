@@ -2,6 +2,31 @@
 
 Neueste Version oben.
 
+## V3.6.1 · 15.12.2026 · DEV
+Gleicher Inhalt wie Beta V3.6 – Ausgangspunkt für die nächsten Dev-Versionen.
+
+## V3.6 · 15.12.2026 · BETA
+Freigabe-Fassung aus DEV V3.5.4 – fasst die DEV-Versionen V3.5.1 bis V3.5.4 seit Stabil V3.5 zusammen (Details in den Einträgen darunter).
+
+**Neu**
+- **Abspiel-Leiste am Handy:** feste Leiste unten (mit Safe-Area) mit ⟲ Neu · ◀ Schritt · ▶ Abspielen/Pause · Schritt ▶ · Tempo · Zeitleiste – hoch zweizeilig, quer einzeilig, alle Knöpfe 44 px. Gilt für alle Übungen mit Abspielen; iPad und PC bleiben unverändert.
+- **Bewegung (3D):** Knopf „↺ Ansicht“ setzt die gedrehte Ansicht zurück (bisher nur per Doppeltippen).
+- **Bereichsfarben (Regel S-28, Rollout R-24):** Boxen zeigen ihre Funktion mit einer von vier Farben. Zone a (Blau): Übersichtskarten · Zone b (Laubgrün): Bedienleisten, Eingabe und Taktiktafel-Formulare · Zone c (Bernstein): Übungsbeschreibung · Zone d (Violett): Einstellungen/Optionen. Höchstens drei Zonen je Ansicht, kein Rot.
+
+**Geändert**
+- **Spielfeld und Steuerung gleichzeitig sichtbar:** Am Handy wird das Feld höchstens so groß, dass es samt Leiste auf den Bildschirm passt (iPhone quer 268 statt 456 px); „Abspielen“ holt das Feld ganz ins Bild.
+- **Quer:** Schritt-Text und Entscheidung stehen rechts neben dem Feld statt darüber. **Hoch:** Entscheidung ①/② erscheint kompakt direkt über der Leiste.
+- **Handy ohne Zoom:** Auswahlfelder und Eingaben am Touch-Gerät in 16 px – iOS zoomt beim Antippen (Tempo, Entscheidung, Ansicht) nicht mehr hinein.
+- **Safe-Area:** `viewport-fit=cover`; Inhalt, Menüband und Fuß halten im Querformat Abstand zur Notch.
+- **Tippziele ≥ 44 px am Touch-Gerät:** Kopfknöpfe („‹ Toolbox“, Speicher, Neu, Vollbild), Reiter, Knöpfe und Auswahlfelder in den Bedienleisten, Zeitleiste, „Übungsbeschreibung“; Checkboxen 22 px.
+- **Reiter mit Verlaufskante** links/rechts, solange weitere Reiter außerhalb liegen (wie beim Menüband).
+- Tastatur-Hinweis („Leertaste = Play/Pause …“) wird am Touch-Gerät ausgeblendet.
+- **Dialoge per Tastatur (Regel S-25, Rollout R-21):** In „Neu“ und „Speicher“ gilt Enter = Hauptknopf (Verbinden bzw. Schließen) und Esc = Schließen; ein zentraler Handler ersetzt die eigenen Esc-Handler.
+- **Menüband kompakt (Regel S-26, Rollout R-22):** einzeilig (≈45 px) ohne Bildlaufleiste, Verlaufskante bei Platzmangel, Gruppennamen als Tooltip, sichtbarer Fokusrahmen.
+- Offenes Overlay sperrt das Scrollen der Seite (S-18).
+- Theme aus `riemer-theme` (hell/dunkel) wird beim Start übernommen.
+- **Tool-Typ „Datenbank“ (Regel S-23, Rollout R-19):** Das Tool ist als Typ Datenbank gekennzeichnet – Daten bleiben wie bisher im Tool, keine Projektdateien.
+
 ## V3.5.4 · 15.12.2026 · DEV
 **Neu**
 - **Abspiel-Leiste am Handy:** feste Leiste unten (mit Safe-Area) mit ⟲ Neu · ◀ Schritt · ▶ Abspielen/Pause · Schritt ▶ · Tempo · Zeitleiste – hoch zweizeilig, quer einzeilig, alle Knöpfe 44 px. Gilt für alle Übungen mit Abspielen; iPad und PC bleiben unverändert.
