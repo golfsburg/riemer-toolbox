@@ -1,5 +1,13 @@
 # CHANGELOG – SCORE.ritl (fcpf-ergebnisse)
 
+## V2.2.4 · 15.12.2026 · DEV
+Mobil-Verbesserungen aus der Analyse A-202, Punkt 3 (A-205).
+
+**Geändert**
+- **Spiele als Kartenliste am Handy (bis 620 px):** Jedes Spiel ist eine Karte – oben KW, Datum und Mannschaft, darunter die Begegnung mit dem **Ergebnis groß rechts** (Halbzeit in Klammern), dann Torschützen und Kurzbericht. Der Posting-Knopf sitzt oben rechts in der Karte (44 × 44 px). Kein waagrechtes Wischen und kein eigenes Scrollen im Bereich mehr – die Seite scrollt einfach weiter. Am Desktop bleibt die Tabelle wie bisher.
+- **Diagramm-Infos per Tippen:** Punkteverlauf, Punkte pro Spiel, Tore und Gegentore und Tore je Kalenderwoche zeigen die Details auch am Handy – antippen zeigt, Tippen daneben schließt. Die Trefferpunkte im Punkteverlauf sind bei Touch größer. Mit der Maus wie bisher.
+- **Größere Tippziele bei Touch:** „?“-Anleitung, Posting-Knöpfe und „Testspiele zeigen“ mindestens 44 px hoch (Checkbox 22 px).
+
 ## V2.2.3 · 15.12.2026 · DEV
 **Behoben**
 - **Kein Hineinzoomen beim Antippen von Eingabefeldern am Handy (Regel S-20):** Auf Touch-Geräten haben alle Eingabefelder mindestens 16 px Schrift – Suchfeld der Spiele, Design, Posting, Verein verwalten, Jetzt posten. Zoomen mit zwei Fingern bleibt möglich; am Desktop sieht alles aus wie bisher.
