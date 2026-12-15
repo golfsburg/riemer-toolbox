@@ -8,16 +8,16 @@ Bereich KUNDEN mit Preislisten, Rabatten, Nettopreisen und Projektrabatten (A-21
 
 **Neu**
 - **Bereich KUNDEN** neben PROJEKTE und VORLAGEN: Kundenstamm mit Kundennummer, Name, Adresse, Ansprechpartner, Telefon, E-Mail und Notiz, Suche in der Kundenliste. Beim ersten Öffnen werden die Kunden aus den vorhandenen Preislisten angelegt (über Kundennummer bzw. Name); „Aus Preislisten“ ordnet später importierte Listen zu.
-- **Preislisten je Kunde:** Kunden-Preisliste und **Alternativ-Preislisten** mit Gültigkeit (von/bis) in einstellbarer Reihenfolge (Rückfall-Kette). Dazu eine **Standard-Preisliste** für alle Kunden als Rückfall für Artikel, die in der Kundenliste fehlen.
+- **Kunden-Preisliste je Kundennummer** ist mit Rabatten und Nettopreisen die Basis (Zuordnung mit Gültigkeit von/bis). Es gibt keinen stillen Rückfall auf andere Listen: Fehlt ein Artikel, steht er im Angebot als **„nicht in Kundenpreisliste“**.
 - **Rabattüberschreibungen** je Rabattgruppe (% vom Listpreis, mit Gültigkeit), **Nettopreise** je Artikel (fester Preis, optional nur für ein Projekt) und **Projektrabatte** je Projekt (pauschal und je Rabattgruppe).
-- **Angebot rechnet nach Stufen:** Nettopreis → Projektrabatt → Rabattüberschreibung → Kunden-/Alternativ-Preisliste → Standard-Preisliste; ein von Hand eingetragener EP gilt weiterhin vor allem. Je Materialzeile zeigt ein Kürzel (N, P, R, K, A, S, M), welche Stufe gegriffen hat – mit Erklärung beim Darüberfahren. Im Kopf des Angebots stehen Kunde, Konditionen und „Kunde öffnen“.
+- **Angebot rechnet nach Stufen:** Nettopreis → Projektrabatt → Rabattüberschreibung → Kunden-Preisliste; ein von Hand eingetragener EP gilt weiterhin vor allem, Lohnanteil und Aufschlag bleiben unverändert. Je Materialzeile zeigt ein Kürzel (N, P, R, K, M), welche Stufe gegriffen hat – mit Erklärung beim Darüberfahren. Im Kopf des Angebots stehen Kunde, Konditionen und „Kunde öffnen“.
 - **Preis prüfen:** Im Kunden zeigt eine Artikel-Nr. (optional mit Projekt) sofort den wirksamen Preis und die Stufe.
 - **Kundenpreisliste als XLSX:** Export mit dem wirksamen Preis je Artikel samt Stufe und den Konditionen (Blätter Preise, Kunde, Rabatte, Nettopreise, Projektrabatte); Import übernimmt die Konditionen-Blätter wieder.
 - **Gesamt-Export:** neue Gruppe KUNDEN (Kunden, Konditionen) als XLSX/PPTX.
 
 **Geändert**
 - Preislisten-Import speichert jetzt auch Rabattgruppe, Rabattgruppenbezeichnung und K.Typ (bisher verworfen) – vorhandene Listen ohne Rabattgruppe einmal neu importieren, damit Rabattüberschreibungen greifen.
-- Backup PROJEKTE und Wiederherstellen enthalten die Kundendaten und die Standard-Preisliste; das Backup (ritl-bk) sichert sie automatisch mit. Ältere Backups und Daten bleiben gültig.
+- Backup PROJEKTE und Wiederherstellen enthalten die Kundendaten; das Backup (ritl-bk) sichert sie automatisch mit. Ältere Backups und Daten bleiben gültig.
 - **Teilen ohne TXT-Datei (Regel S-34, Rollout R-31):** Am Handy/Tablet teilt LV.ritl beim Speichern nur noch die Datei – iOS legt bei „In Dateien sichern“ keine zusätzliche TXT mehr ab (Baustein ritl-teilen, ritl-export 1.0.2).
 
 ## V10.1 · 15.12.2026 · BETA
