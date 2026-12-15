@@ -2,6 +2,25 @@
 
 Neueste Version oben.
 
+## V3.6.2 · 15.12.2026 · DEV
+Design-Umbau auf RIEMER-Standard (A-210, Peter 15.12.2026): Vereins-Design mit Grün, Wappen und Sponsoren entfällt.
+
+**Neu**
+- **Header RITL-UI** (Regel S-01): TRAIN.ritl mit eigenem App-Bild (Taktiktafel mit Spielfeld und zwei Spielern), Eyebrow „Trainingsübungen & Taktiktafel · #ritl_train“, Edition, DEV-Kennzeichen, Version · Datum (S-05), Hell/Dunkel, Anmelden, Toolbox. Am Handy einzeilig mit „⋯“-Menü; „Neu“ (Versionshinweise, Glocke) ist angeheftet.
+- **Anleitung** hinter „?“: Übung wählen, Abspielen (inkl. Tastatur), Taktiktafel.
+- **App-Bild als Favicon** im Browser-Tab (S-15).
+
+**Geändert**
+- **Farben und Schriften nach der RIEMER-Farbkarte** (Inter, JetBrains Mono, Akzent Blau), hell und dunkel; Vereinsschrift Barlow und Grün/Rot-Akzente entfernt.
+- **Bereiche als Modul-Ribbon:** Passspiel, Dribbling, Torschuss, Spielformen, Bewegung, Taktiktafel, Alle Übungen als Reiter mit Anzahl der Einträge; Bereichswechsel ist ein Schritt im Browser-Verlauf (Zurück wechselt ins vorige Modul). Übungen in der Leiste darunter.
+- **Knöpfe Speicher, Neu, Vollbild** im RITL-UI-Header mit Symbol; der DE/EN-Umschalter ist ausgeblendet (TRAIN ist nur deutsch).
+- **Fußzeile** einzeilig nach Standard (S-04): „© 2026 Peter Riemer · toolbox@riemer.co · RIEMER Tools“, am PC am Fensterrand.
+- Bereichsfarben (S-28) unverändert: a Übersicht · b Bedienung/Eingabe · c Beschreibung · d Optionen.
+- Spielfeld bleibt rasengrün; Abspiel-Leiste am Handy, Tippziele 44 px und „kein Zoom“ unverändert.
+
+**Entfernt**
+- Vereinswappen, Link „‹ Übersicht/Toolbox“ (übernimmt RITL-UI), Sponsoren-Leiste und #GEMMAFCPF in der Fußzeile.
+
 ## V3.6.1 · 15.12.2026 · DEV
 Gleicher Inhalt wie Beta V3.6 – Ausgangspunkt für die nächsten Dev-Versionen.
 
