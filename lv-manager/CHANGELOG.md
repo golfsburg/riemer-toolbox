@@ -3,6 +3,14 @@
 Leistungsverzeichnisse nach ÖNORM A 2063 mit Materiallisten, Bieterangeboten und ONLV-Export · #ritl_lv
 Neueste Version oben. Versionen ≤ V9.2 nachträglich rekonstruiert (aus `tool_versions` und den Quellen-ZIPs).
 
+## V10.1.4 · 15.12.2026 · DEV
+Manuelle Produkte beim Import der Kundenpreisliste (A-216, Nacharbeit).
+
+**Geändert**
+- **Ersetzen und Aktualisieren** der Kundenpreisliste behalten manuelle Produkte. Steht die Artikelnummer eines manuellen Produkts in der importierten Datei, wird es zu einem normalen Eintrag der Kundenpreisliste: Werte aus der Datei, das Kennzeichen „manuell“ entfällt.
+- **Hinweis nach dem Import** (Meldung und in der Box „Kundenpreisliste“): „x manuelle Produkte bleiben erhalten und müssen weiterhin manuell gepflegt werden“ und „y manuelle Produkte wurden durch die Kundenpreisliste ersetzt“.
+- Abgleich der Artikelnummern beim Import ohne Unterscheidung von Groß-/Kleinschreibung.
+
 ## V10.1.3 · 15.12.2026 · DEV
 Bieterangebot › Preise nur noch zum Ergänzen, Kundenpreisliste unter KUNDEN einsehen (A-216, Nacharbeit).
 
