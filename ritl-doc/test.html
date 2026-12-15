@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>TEST.ritl – ritl-doc 1.4.1</title>
+<title>TEST.ritl – ritl-doc 1.4.2</title>
 <script>
 (function(){var t=null;try{t=localStorage.getItem("riemer-theme")}catch(e){}
  if(t!=="light"&&t!=="dark")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";
@@ -53,7 +53,7 @@ pre{margin:0;font:500 12px/18px var(--mono);white-space:pre-wrap;word-break:brea
 </style>
 </head>
 <body>
-<header data-ritl-header data-name="TEST" data-eyebrow="ritl-doc 1.4.1 · Testseite Tool-Typ Dokument" data-tool="test-ritl" data-ver="V1.0.0" data-date="25.11.2026" data-lang="none" data-help="none">
+<header data-ritl-header data-name="TEST" data-eyebrow="ritl-doc 1.4.2 · Testseite Tool-Typ Dokument" data-tool="test-ritl" data-ver="V1.0.0" data-date="25.11.2026" data-lang="none" data-help="none">
  <svg data-ritl-icon viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="10" fill="#1F5FC2"/><path d="M15 13h12l6 6v16H15z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><path d="M27 13v6h6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/></svg>
  <div data-ritl-actions>
   <button type="button" id="backupBtn" aria-label="Backup"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4h10v8H2zM2 4l1.5-2.5h7L12 4M5 8h4"/></svg><span class="lbl">Backup</span></button>
@@ -81,7 +81,7 @@ pre{margin:0;font:500 12px/18px var(--mono);white-space:pre-wrap;word-break:brea
 </main>
 <script>
 // ── Testtool: Titel, Notizen, Dateien – Adapter für ritl-doc und ritl-bk (typ dokument) ──
-const T={titel:'',notiz:'',dateien:[],ansicht:'standard',id:'',zeit:''};
+const T={titel:'',notiz:'',dateien:[],ansicht:'standard',id:'',zeit:'',betrag:0,aktiv:false,datum:''};
 const $=id=>document.getElementById(id);
 function zeigen(){$('t-titel').value=T.titel;$('t-notiz').value=T.notiz;
  $('t-files').innerHTML=T.dateien.length?T.dateien.map(f=>`<li><span>${f.name.replace(/</g,'&lt;')}</span><small>${f.blob.size} B · ${f.mime}</small></li>`).join(''):'<li class="leer">Keine Dateien</li>'}
@@ -95,21 +95,24 @@ $('t-gross').onclick=()=>{const mb=Math.max(0.1,parseFloat(String($('t-mb').valu
 $('t-leeren').onclick=()=>{T.dateien=[];zeigen();aendern()};
 $('t-file').onchange=async e=>{for(const f of e.target.files){const b=new Blob([await f.arrayBuffer()],{type:f.type||'application/octet-stream'});T.dateien.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:f.name,mime:b.type,blob:b})}e.target.value='';zeigen();aendern()};
 const QG=new URLSearchParams(location.search),QN=k=>QG.has(k)?Number(QG.get(k)):undefined;
-// ritl-doc 1.4 (A-198): ?stand=Text – das Testtool hat beim Start schon einen eigenen Stand (wie ein Tool, das lokal sichert) · ?istleer=1 – Adapter mit istLeer()
+// ritl-doc 1.4 (A-198): ?stand=Text – das Testtool hat beim Start schon einen eigenen Stand (wie ein Tool, das lokal sichert) · ?ohneistleer=1 – Adapter ohne istLeer() (Notnagel)
 if(QG.has('stand')){T.titel=QG.get('stand');T.notiz='Stand aus dem Tool'}
 // 1.4.1: ?einst=Wert – Stand nur in den Einstellungen · Kennung und Zeitstempel ändern sich bei jedem Laden (dürfen nicht als Stand zählen)
-if(QG.has('einst'))T.ansicht=QG.get('einst');T.id=Math.random().toString(36).slice(2);T.zeit=new Date().toISOString();
+if(QG.has('einst'))T.ansicht=QG.get('einst');
+// 1.4.2: ?zahl=5 · ?aktiv=1 · ?datumobj=1 (Inhalt als Zahl, true bzw. Objekt unter dem Schlüssel „datum“) · ?ohneeinst=1 (einstellungen() leer)
+if(QG.has('zahl'))T.betrag=Number(QG.get('zahl'));if(QG.has('aktiv'))T.aktiv=true;if(QG.has('datumobj'))T.datum={tage:['Mo','Mi']};T.id=Math.random().toString(36).slice(2);T.zeit=new Date().toISOString();
 window.RITL_DOC_ADAPTER={tool:QG.get('tool')||'test-ritl',name:'TEST',endung:'test',ereignis:'test:change',version:'V1.0.0',
  warnAbMB:QN('warnmb'),zwSeltenAbMB:QN('zwmb'),zwGrossMin:QN('zwmin'),
- daten:()=>({id:T.id,erstellt:T.zeit,titel:T.titel,notiz:T.notiz}),
+ daten:()=>({id:T.id,erstellt:T.zeit,titel:T.titel,notiz:T.notiz,betrag:T.betrag,aktiv:T.aktiv,datum:T.datum}),
  vorschlag:()=>T.titel,
- einstellungen:()=>({ansicht:T.ansicht}),
+ einstellungen:()=>QG.has('ohneeinst')?{}:({ansicht:T.ansicht}),
  dateien:()=>T.dateien.map(f=>({id:f.id,name:f.name,mime:f.mime,blob:f.blob})),
  // ritl-doc 1.3: window.T_LADENFEHLER = Text → laden weist die Datei ab (wie WALK360 bei neuerem Format), ein Promise verwirft
- laden:async o=>{if(window.T_LADENFEHLER){await 0;throw new Error(window.T_LADENFEHLER)}T.titel=o.daten.titel||'';T.notiz=o.daten.notiz||'';T.ansicht=(o.einstellungen&&o.einstellungen.ansicht)||'standard';T.dateien=(o.dateien||[]).map(f=>({id:f.id,name:f.name,mime:f.mime,blob:f.blob}));zeigen()},
- leer:()=>{if(window.T_LEERFEHLER)throw new Error(window.T_LEERFEHLER);T.titel='';T.notiz='';T.dateien=[];T.ansicht='standard';T.id=Math.random().toString(36).slice(2);T.zeit=new Date().toISOString();zeigen()},
+ laden:async o=>{if(window.T_LADENFEHLER){await 0;throw new Error(window.T_LADENFEHLER)}T.titel=o.daten.titel||'';T.notiz=o.daten.notiz||'';T.ansicht=(o.einstellungen&&o.einstellungen.ansicht)||'standard';T.betrag=o.daten.betrag||0;T.aktiv=!!o.daten.aktiv;T.datum=o.daten.datum||'';T.dateien=(o.dateien||[]).map(f=>({id:f.id,name:f.name,mime:f.mime,blob:f.blob}));zeigen()},
+ leer:()=>{if(window.T_LEERFEHLER)throw new Error(window.T_LEERFEHLER);T.titel='';T.notiz='';T.dateien=[];T.ansicht='standard';T.betrag=0;T.aktiv=false;T.datum='';T.id=Math.random().toString(36).slice(2);T.zeit=new Date().toISOString();zeigen()},
  alt:()=>{try{const o=JSON.parse(localStorage.getItem('riemer-test-alt')||'null');return o&&o.titel?{daten:o}:null}catch(e){return null}}};
-if(QG.has('istleer'))window.RITL_DOC_ADAPTER.istLeer=()=>!T.titel&&!T.notiz&&!T.dateien.length&&T.ansicht==='standard';
+// ab 1.4.2: istLeer() wie in einem regelkonformen Tool (Pflicht, S-35) – ?ohneistleer=1 prüft den Notnagel ohne istLeer()
+if(!QG.has('ohneistleer'))window.RITL_DOC_ADAPTER.istLeer=()=>!T.titel&&!T.notiz&&!T.dateien.length&&T.ansicht==='standard'&&!T.betrag&&!T.aktiv&&!T.datum;
 // ?tool=pdf-ritl – andere Tool-Kennung (z. B. für backup.typ vom Server) · ?adaptertyp=dokument|datenbank|leer – typ im ritl-bk-Adapter
 const Q=new URLSearchParams(location.search),QT=Q.get('tool')||'test-ritl',QA=Q.has('adaptertyp')?Q.get('adaptertyp'):'dokument';
 window.RITL_BK={tool:QT,name:'TEST',prefix:'test',ereignis:'test:change',...(QA==='dokument'||QA==='datenbank'?{typ:QA}:{}),

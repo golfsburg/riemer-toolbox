@@ -1,4 +1,4 @@
-# ritl-doc 1.4.1 – Projekte als eigene Datei (Tool-Typ „Dokument“)
+# ritl-doc 1.4.2 – Projekte als eigene Datei (Tool-Typ „Dokument“)
 
 Baustein: [`ritl-doc.html`](ritl-doc.html) · Änderungen: [`CHANGELOG.md`](CHANGELOG.md) · Testseite: [`test.html`](test.html)
 Vorhaben Tool-Typen „Dokument“/„Datenbank“ (25.11.2026). Pilot: PDF.ritl = dokument, DRIVE.ritl = datenbank; übrige Tools über Rollout R-19.
@@ -56,10 +56,11 @@ oder von ritl-bk wiederhergestellt), wird er nie ohne Rückfrage geleert:
 - **`istLeer()` ist Pflicht (ab 1.4.1, Regel S-35):** `true`, wenn das Tool weder Daten noch projektbezogene Einstellungen noch Dateien
   vom Nutzer hat – Standardwerte (Vorgabe-Titel, heutiges Datum, Status „Entwurf“, Zufalls-IDs) zählen **nicht**. Ist das Tool leer, ruft
   ritl-doc wie bisher `leer()` auf (Standardwerte werden gesetzt); sonst wird `leer()` nie ohne Rückfrage aufgerufen.
-- **Notnagel ohne `istLeer()`** (nur bis zum Rollout R-32): Vergleich von `daten()` + `einstellungen()` mit dem Stand direkt nach dem letzten
-  `leer()` (je Browser gemerkt); ohne gemerkten Stand Schätzung – Text/Listen in `daten()`, Listen in `einstellungen()`, Dateien = Inhalt.
-  Felder wie `id`, `version`, `erstellt`, `datum`, `zeit` und reine Datums-/Uhrzeit-Texte zählen nicht. Im Zweifel fragt ritl-doc nach;
-  Einstellungen, die nur aus Text bestehen, erkennt erst der Vergleich – deshalb `istLeer()`.
+- **Notnagel ohne `istLeer()`** (nur bis zum Rollout R-32, ab 1.4.2 fail-safe): Vergleich von `daten()` + `einstellungen()` mit dem Stand
+  direkt nach dem letzten `leer()` (je Browser gemerkt). Ohne gemerkten Stand gilt nur **eindeutig leer** als leer: jeder Text, jede Zahl ≠ 0,
+  `true`, jede nicht leere Liste und jede Datei ist Inhalt. Ausgenommen sind nur **einzelne Text-Werte** unter Schlüsseln wie `id`, `version`,
+  `erstellt`, `datum`, `zeit` (Kennungen/Zeitstempel) – Objekte, Listen oder Zahlen darunter zählen. Im Zweifel fragt ritl-doc nach
+  (ein Tool ohne `istLeer()` fragt deshalb beim ersten „Neues Projekt“ in einem Browser meist einmal nach).
 
 ## API `window.RITL_DOC`
 
@@ -102,7 +103,7 @@ ab 1.1 zusätzlich Größen-Test (Hinweis einmal je Projekt, nicht blockierend, 
 ab 1.3 Fehler-Teil (`laden`/`leer` werfen über `window.T_LADENFEHLER`/`T_LEERFEHLER` der Testseite → Meldung, keine unbehandelte Rejection,
 Zwischenspeicher bleibt; Fremdwerte mit `"'<>` in Zuletzt geöffnet und Ordner der Firma nur als Text, `javascript:`-Link ignoriert, Hell/Dunkel).
 ab 1.4 Esc-Teil (Startbildschirm mit vorhandenem Stand: Esc und „Mit diesem Stand weiterarbeiten“ behalten ihn, Neu/Öffnen fragen nach, Strg+S speichert ihn, ohne Stand wie bisher; `?stand=…`, `?istleer=1`).
-Einzelne Teile: `RDOC_NUR=fehler` bzw. `groesse` bzw. `fs` bzw. `esc`.
+Einzelne Teile: `RDOC_NUR=fehler` bzw. `groesse` bzw. `fs` bzw. `esc`. Testseite mit `istLeer()` (wie ein regelkonformes Tool), Notnagel über `?ohneistleer=1`; 1.4.2: `?zahl=5`, `?aktiv=1`, `?datumobj=1`, `?ohneeinst=1`.
 
 Rundläufe im Repo (starten selbst einen kleinen Webserver auf dem Repo, Playwright muss installiert sein), aus dem Repo-Stamm:
 

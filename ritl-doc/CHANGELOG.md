@@ -2,6 +2,16 @@
 
 Baustein für Tools vom Typ „Dokument“: Projekte als eigene Datei `<Projektname>.<tool>.ritl`. Neueste Version oben.
 
+## 1.4.2 · 15.12.2026 · DEV
+Nachprüfung A-198 – betrifft nur Tools **ohne** `istLeer()` (Notnagel), jetzt fail-safe.
+
+**Behoben**
+- **Notnagel konnte noch ohne Rückfrage leeren:** Unter Schlüsseln wie `zeit`, `datum`, `typ`, `app` wurden ganze Objekte/Listen übergangen, Zahlen und `true` zählten nicht als Inhalt (z. B. `{betrag:5}`, `{aktiv:true}`). Jetzt sind nur noch **einzelne Text-Werte** unter diesen Schlüsseln Nebensache; Zahlen ≠ 0, `true`, Objekte und Listen darunter sind Inhalt.
+- Ohne gemerkten Leer-Stand gilt nur ein **eindeutig leeres** Tool als leer (auch Text in den Einstellungen zählt) – lieber einmal zu oft fragen.
+
+**Geändert**
+- Testseite: `istLeer()` standardmäßig (wie ein regelkonformes Tool), Notnagel mit `?ohneistleer=1`; neue Fälle `?zahl=`, `?aktiv=1`, `?datumobj=1`, `?ohneeinst=1`. Rundlauf `RDOC_NUR=esc` 33 Prüfungen.
+
 ## 1.4.1 · 15.12.2026 · DEV
 Nacharbeit aus der Abnahme A-198.
 

@@ -3,6 +3,11 @@
 Vorlage und Spielwiese für den Skill `/riemer-webapp-design` · #ritl_muster
 Neueste Version oben. Versionen ≤ V2.2 nachträglich aus den veröffentlichten Ständen (Tabelle `tool_versions`) rekonstruiert.
 
+## V3.11.4 · 15.12.2026 · DEV
+
+**Geändert**
+- **Referenz ritl-doc 1.4.2** (Nachprüfung A-198): Notnagel ohne `istLeer()` fail-safe – Zahlen, `true` und Objekte unter Schlüsseln wie `datum`/`zeit` zählen als Inhalt; ohne gemerkten Leer-Stand fragt ritl-doc im Zweifel nach. MUSTER selbst hat `istLeer()` – Verhalten unverändert.
+
 ## V3.11.3 · 15.12.2026 · DEV
 
 **Geändert**

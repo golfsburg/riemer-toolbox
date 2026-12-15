@@ -4,6 +4,11 @@ Meetings planen (TIMING.ritl) und Präsentationen aus Abschnitten zusammenstelle
 Bis V3.8.11 hieß das Tool **PPTX.ritl** (Tool-ID `pptx-ritl`).
 Neueste Version oben. Ältere Versionen siehe Admin › Tools › Versionen (Tabelle `tool_versions`); dieser CHANGELOG beginnt mit V2.9.
 
+## V3.9.6 · 15.12.2026 · DEV
+
+**Geändert**
+- **Baustein ritl-doc 1.4.2** (Nachprüfung A-198): sicherere Leer-Erkennung für Tools ohne `istLeer()`. AGENDA hat `istLeer()` – Verhalten unverändert.
+
 ## V3.9.5 · 15.12.2026 · DEV
 
 **Geändert**
