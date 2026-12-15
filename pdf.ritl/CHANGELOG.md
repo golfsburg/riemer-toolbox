@@ -3,6 +3,13 @@
 PDF-Dokumente aus Lesezeichen-Abschnitten und Einzelseiten zusammenstellen – mit verlinktem Inhaltsverzeichnis · #ritl_pdf
 Neueste Version oben. Versionen ≤ V1.3 nachträglich rekonstruiert (aus `tool_versions` und Entwicklungsverlauf).
 
+## V2.4.5 · 15.12.2026 · DEV
+**Behoben**
+- **Online-PDFs wurden beim Öffnen als „lokal“ gezeigt (A-213):** Den Link eines Online-PDFs speichert PDF.ritl erst ab V2.4.2 im Projekt. Wurden die Online-PDFs mit V2.4.1 geladen und gespeichert und das Projekt danach auf „nur Verweise“ umgestellt, fehlte der Link – beim Öffnen gab es dann keinen Nachlade-Knopf.
+- **Retten beim Öffnen:** Jede fehlende Datei ohne gespeicherten Link hat jetzt „**Link angeben …**“. Der Link-Dialog öffnet sich für genau diese Datei; die Datei wird geladen, bekommt ihren gespeicherten Namen und die Auswahl wird wiederhergestellt. Bei Hilti-Namen wie `5967075-original.pdf` ist der Link als Vorschlag eingetragen (`https://assets.hilti.com/api/public/content/5967075-original`, bitte prüfen).
+- **Vorbeugen:** Unter 03 Ausgabe › Projektdatei listet „nur Verweise“ alle geladenen PDFs **ohne Link** mit „**Link hinterlegen …**“. Der Link wird geprüft (die Datei am Link muss gleich groß sein) und dann mit dem Projekt gespeichert, ohne das PDF doppelt zu laden.
+- Geprüft: Der Link bleibt erhalten beim Speichern und Öffnen (ritl-doc), beim Umbenennen, beim Mitspeichern und späteren Umstellen auf „nur Verweise“ und in der minifizierten Fassung.
+
 ## V2.4.4 · 15.12.2026 · DEV
 **Geändert**
 - **Online-PDFs beim Öffnen per Klick nachladen (A-213):** Ein Projekt, das mit „nur Verweise“ gespeichert wurde, lädt Online-PDFs nicht mehr still im Hintergrund. In der Bibliothek steht unter „Auswahl wartet auf … Datei(en)“ jedes fehlende Online-PDF als Link-Eintrag (Klick lädt dieses eine) und der Knopf **„Online-PDFs nachladen (n)“** (lädt alle). Es öffnet sich der Link-Dialog mit Fortschritt in MB und Fehler je Link; die Dateien bekommen wieder ihren gespeicherten Namen, die Zusammenstellung wird danach automatisch wiederhergestellt. Lokale Dateien sind als „lokal“ markiert und kommen wie bisher über den verbundenen Ordner bzw. „Dateien nachladen“.
