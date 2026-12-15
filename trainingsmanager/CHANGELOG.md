@@ -2,6 +2,14 @@
 
 Neueste Version oben.
 
+## V3.5.4 · 15.12.2026 · DEV
+**Neu**
+- **Abspiel-Leiste am Handy:** feste Leiste unten (mit Safe-Area) mit ⟲ Neu · ◀ Schritt · ▶ Abspielen/Pause · Schritt ▶ · Tempo · Zeitleiste – hoch zweizeilig, quer einzeilig, alle Knöpfe 44 px. Gilt für alle Übungen mit Abspielen; iPad und PC bleiben unverändert.
+
+**Geändert**
+- **Spielfeld und Steuerung gleichzeitig sichtbar:** Am Handy wird das Feld höchstens so groß, dass es samt Leiste auf den Bildschirm passt (iPhone quer 268 statt 456 px); „Abspielen“ holt das Feld ganz ins Bild.
+- **Quer:** Schritt-Text und Entscheidung stehen rechts neben dem Feld statt darüber. **Hoch:** Entscheidung ①/② erscheint kompakt direkt über der Leiste.
+
 ## V3.5.3 · 15.12.2026 · DEV
 **Geändert**
 - **Handy ohne Zoom:** Auswahlfelder und Eingaben am Touch-Gerät in 16 px – iOS zoomt beim Antippen (Tempo, Entscheidung, Ansicht) nicht mehr hinein.
