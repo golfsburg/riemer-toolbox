@@ -4,6 +4,18 @@ Meetings planen (TIMING.ritl) und Präsentationen aus Abschnitten zusammenstelle
 Bis V3.8.11 hieß das Tool **PPTX.ritl** (Tool-ID `pptx-ritl`).
 Neueste Version oben. Ältere Versionen siehe Admin › Tools › Versionen (Tabelle `tool_versions`); dieser CHANGELOG beginnt mit V2.9.
 
+## V3.9.2 · 15.12.2026 · DEV
+
+**Neu**
+- **Abschnitts-Agenda (DECK › 03 Ausgabe, Standard aus):** Auf Wunsch steht vor jedem Abschnitt der Präsentation dieselbe Agenda wie in der Übersicht – der aktuelle Abschnitt ist in der Akzentfarbe markiert (Fläche, Randstrich, fett), die übrigen Einträge sind grau gedämpft. Alle Einträge bleiben verlinkt; sie springen auf die Abschnitts-Agenda des jeweiligen Abschnitts. Gilt im Storyboard (Vorschau, Seitenzahlen) und in der erzeugten PPTX (Bildschirmpräsentation). Mit der Agenda aus TIMING.ritl genauso (eine Abschnitts-Agenda je Agendapunkt).
+- **Haus-Symbol auf der Abschnitts-Agenda (Standard aus):** kleines quadratisches Symbol, springt zur Agenda-Übersicht. Position wie das Inhalt-Symbol.
+
+**Geändert**
+- **Inhalt-Knopf auf jeder Folie:** statt „← Inhalt“ ein kleines quadratisches Symbol mit vier waagrechten Balken, der zweite kräftiger. Ohne Text; Alternativtext und QuickInfo „Inhalt“. Die Symbole sind PowerPoint-Formen (vektoriell, druck- und exporttauglich).
+
+**Kompatibilität**
+- Neue Einstellungen `secToc`/`secHome` mit Standard „aus“ – bestehende Projekte, Backups und Auswahl-Dateien erzeugen dieselbe Präsentation wie bisher (bis auf das neue Inhalt-Symbol).
+
 ## V3.9.1 · 15.12.2026 · DEV
 
 **Geändert**
