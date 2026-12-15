@@ -2,6 +2,10 @@
 
 Neueste Version oben.
 
+## V3.6.3 · 15.12.2026 · DEV
+**Behoben**
+- **Glocken-Knopf „Neu“:** Der blaue Hinweis-Punkt liegt am Handy (Header einzeilig, ≤ 620 px) direkt an der Glocke an, statt abgesetzt oben rechts über dem Knopf; am PC unverändert am Symbol.
+
 ## V3.6.2 · 15.12.2026 · DEV
 Design-Umbau auf RIEMER-Standard (A-210, Peter 15.12.2026): Vereins-Design mit Grün, Wappen und Sponsoren entfällt.
 
