@@ -3,6 +3,17 @@
 Leistungsverzeichnisse nach ÖNORM A 2063 mit Materiallisten, Bieterangeboten und ONLV-Export · #ritl_lv
 Neueste Version oben. Versionen ≤ V9.2 nachträglich rekonstruiert (aus `tool_versions` und den Quellen-ZIPs).
 
+## V10.1.7 · 15.12.2026 · DEV
+Materialpaket aus Revit importieren (A-219, Idee I-073 ①).
+
+**Neu**
+- **Projekt › „Materialpaket“** importiert die XLSX-Datei „Materialpaket V1“ aus Revit V4dev (Blätter „Typen“ und „Material“; Kopfzeile = erste Zeile mit „Quelle“ in Spalte A, Spalten über ihre Namen).
+- **Vorschau** vor dem Übernehmen: Revit-Projekt, Stand, Typen mit Anzahl, Materialzeilen je Typ, Aktion (neu/aktualisieren mit Mengenänderung), Artikel ohne Preis in der Kundenpreisliste der Bieterangebote, Abschottungen mit **„Material offen“**. Ziel: ein vorhandenes Ausschreibungs-LV des Projekts oder ein neues „Materialpaket …“.
+- **Je Typ eine Position** (LG 90 „Materialpaket (Revit)“, ULG 01 Platzhalter / 02 Abschottungen) mit Menge = Anzahl und Materialliste je Stück; Langtext mit Typ, Befestigungstyp bzw. Abschottungsart, Bauteil, Brandschutz und Herkunft.
+- **Erneuter Import gleicht ab statt doppelt anzulegen:** Wiedererkennung über Quelle + TypId; Menge und Materialliste werden aktualisiert, Kurz- und Langtext bleiben. Typen, die im neuen Paket fehlen, werden gemeldet und nicht gelöscht.
+- Bieterangebote des Ausschreibungs-LVs werden mitgezogen; die Preise rechnet das Angebot wie gewohnt aus der Kundenpreisliste (Stufen), fehlende Artikel stehen dort als „nicht in Kundenpreisliste“.
+- Positionen aus dem Materialpaket tragen in Positionen und Angebot das Kennzeichen **„Revit“**, Abschottungen ohne Material **„Material offen“**.
+
 ## V10.1.6 · 15.12.2026 · DEV
 Prüfen › „Zur Position“ zeigt auch Positionen ohne Materialliste (A-217).
 
