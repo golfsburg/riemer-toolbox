@@ -3,6 +3,18 @@
 PDF-Dokumente aus Lesezeichen-Abschnitten und Einzelseiten zusammenstellen – mit verlinktem Inhaltsverzeichnis · #ritl_pdf
 Neueste Version oben. Versionen ≤ V1.3 nachträglich rekonstruiert (aus `tool_versions` und Entwicklungsverlauf).
 
+## V2.4 · 15.12.2026 · BETA
+Freigabe-Fassung aus DEV V2.3.2 – fasst die DEV-Versionen V2.3.1 bis V2.3.2 seit Beta V2.3 zusammen (Details in den Einträgen darunter).
+
+**Geändert**
+- Baustein ritl-doc 1.3 → 1.4.2 (Regel S-35), Projekt-Adapter mit eigener Leer-Prüfung (`istLeer`).
+- **Härtung der Datei-Bausteine (R-30, A-180):** ritl-doc 1.3 – keine unbehandelte Promise-Rejection mehr, eine abgewiesene Datei (z. B. neueres Dateiformat) wird gemeldet, und der Zwischenspeicher bleibt erhalten, wenn das Wiederherstellen misslingt. ritl-bk 2.16 – Texte im Backup-Dialog werden vollständig maskiert (auch `'`), die Stand-Nummer im Konfliktdialog ebenso. Am Verhalten ändert sich sonst nichts.
+- Baut auf V2.2.2 (DEV) auf und enthält damit alle Neuerungen seit der Beta V2.3 (= V2.1.3): Export XLSX/PPTX, Enter/Esc in Dialogen, kompaktes Ribbon, Bereichsfarben.
+
+**Behoben**
+- **Esc im Startdialog löscht keinen Stand mehr (R-32, A-200):** Liegt im Tool noch ein Stand ohne Projektdatei, geht es nach Esc im Startdialog „PDF – Projekt“ damit weiter – als ungespeichertes Projekt („• Neues Projekt“), nichts wird geleert. Nur ein leeres Tool startet ein neues Projekt ohne Rückfrage. **Neu** und **Öffnen …** fragen bei so einem Stand vorher nach.
+- Als Stand zählen PDFs, Abschnitte, Startfolie, Planvergleich, Deckblatt-Werte oder geänderte Ausgabe-Optionen; Kennungen und Zeitstempel nicht.
+
 ## V2.3.2 · 15.12.2026 · DEV
 **Behoben**
 - **Esc im Startdialog löscht keinen Stand mehr (R-32, A-200):** Liegt im Tool noch ein Stand ohne Projektdatei, geht es nach Esc im Startdialog „PDF – Projekt“ damit weiter – als ungespeichertes Projekt („• Neues Projekt“), nichts wird geleert. Nur ein leeres Tool startet ein neues Projekt ohne Rückfrage. **Neu** und **Öffnen …** fragen bei so einem Stand vorher nach.
