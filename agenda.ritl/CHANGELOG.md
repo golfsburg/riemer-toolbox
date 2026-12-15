@@ -4,6 +4,12 @@ Meetings planen (TIMING.ritl) und Präsentationen aus Abschnitten zusammenstelle
 Bis V3.8.11 hieß das Tool **PPTX.ritl** (Tool-ID `pptx-ritl`).
 Neueste Version oben. Ältere Versionen siehe Admin › Tools › Versionen (Tabelle `tool_versions`); dieser CHANGELOG beginnt mit V2.9.
 
+## V3.9.4 · 15.12.2026 · DEV
+
+**Geändert**
+- **Inhalt- und Haus-Symbol kleiner und näher an der Ecke:** beide Symbole auf 75 % der bisherigen Kantenlänge, Abstand zum Folienrand eine halbe Symbolbreite – für alle vier Positionen (oben/unten, links/rechts).
+- **Abschnitts-Agenda besser lesbar:** Die gedämpften Nummernkacheln sind dunkelgrau (weiße Schrift mit Kontrast ≥ 4,5:1 statt ≈ 1,8:1).
+
 ## V3.9.3 · 15.12.2026 · DEV
 
 **Behoben**
