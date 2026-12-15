@@ -4,7 +4,11 @@ Meetings planen (TIMING.ritl) und Präsentationen aus Abschnitten zusammenstelle
 Bis V3.8.11 hieß das Tool **PPTX.ritl** (Tool-ID `pptx-ritl`).
 Neueste Version oben. Ältere Versionen siehe Admin › Tools › Versionen (Tabelle `tool_versions`); dieser CHANGELOG beginnt mit V2.9.
 
-## V3.10 · 15.12.2026 · BETA
+## V3.10.1 · 15.12.2026 · DEV
+**Geändert**
+- Dev-Folgeversion nach der Freigabe-Fassung V3.10 (Stabil): Inhalt wie V3.10, nur Versionsnummer – Ausgangspunkt für die weitere Entwicklung.
+
+## V3.10 · 15.12.2026 · STABLE
 Freigabe-Fassung aus DEV V3.9.7 – fasst die DEV-Versionen V3.9.1 bis V3.9.7 seit Beta V3.9 zusammen (Details in den Einträgen darunter).
 
 **Neu**
