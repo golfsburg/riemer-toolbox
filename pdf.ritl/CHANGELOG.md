@@ -3,6 +3,18 @@
 PDF-Dokumente aus Lesezeichen-Abschnitten und Einzelseiten zusammenstellen – mit verlinktem Inhaltsverzeichnis · #ritl_pdf
 Neueste Version oben. Versionen ≤ V1.3 nachträglich rekonstruiert (aus `tool_versions` und Entwicklungsverlauf).
 
+## V2.4.2 · 15.12.2026 · DEV
+**Neu**
+- **Projektdatei: Quelldateien mitspeichern oder nur Verweise (A-213):** Unter 03 Ausgabe › Projektdatei wählst du, ob die Quell-PDFs in der `.pdf.ritl`-Datei stecken (Standard wie bisher, mit Anzeige der Größe) oder **nur Verweise** gespeichert werden – Dateiname und, bei Online-PDFs, der Link. Beim Öffnen ohne eingebettete Datei werden Online-PDFs automatisch über ihren Link neu geladen; lokale Dateien sucht PDF.ritl im verbundenen Ordner, sonst steht „Auswahl wartet auf … Datei(en)“ mit „Dateien nachladen“ – danach ist die Zusammenstellung vollständig wiederhergestellt. Der Link eines Online-PDFs wird jetzt auch beim Mitspeichern im Projekt vermerkt.
+- **Storyboard:** Jedes Abschnitts-Inhaltsverzeichnis erscheint als eigene Karte mit Vorschaubild vor seinem Abschnitt (wie in AGENDA.ritl), mit Seitenzahl.
+
+**Behoben**
+- **Abschnitts-Inhaltsverzeichnis – Symbole fehlten:** Haus-Symbol (→ Inhaltsverzeichnis) und Balken-Symbol (→ Inhaltsverzeichnis des Abschnitts) hingen am Schalter „◀ Inhalt-Knopf auf jeder Seite“; war er aus, fehlten sie. Jetzt gehören die Symbole fest zum Abschnitts-Inhaltsverzeichnis; unter „Seiten“ steht dazu eine Erklärung, die Position bleibt wählbar.
+- Hinweis bei fehlenden Dateien nennt jetzt die Dateinamen und den Weg „Dateien nachladen“.
+
+**Geändert**
+- Hilfe zur Projektdatei ergänzt.
+
 ## V2.4.1 · 15.12.2026 · DEV
 **Neu**
 - **Online-PDFs über Link (A-213):** In der Bibliothek „Online-PDF über Link …“ – je Zeile ein Link; auch mit Strg+V einfügen (außerhalb von Feldern) oder einen Link auf das Tool ziehen. Jedes PDF wird direkt vom Browser geladen und wie eine geöffnete Datei übernommen (auch in der Projektdatei). Tracking-Anhänge wie `_gl`, `_ga`, `_gcl_au`, `_fplc`, `utm_…`, `gclid`, `fbclid` werden entfernt, `http` wird zu `https`. Fortschritt in MB und ein klarer Fehler je Link (nicht erreichbar bzw. Server erlaubt keinen direkten Abruf, kein PDF, Webseite statt PDF, zu groß über 300 MB, doppelt oder schon geladen). Nichts läuft über RIEMER-Server.
