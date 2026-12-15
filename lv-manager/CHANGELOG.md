@@ -3,6 +3,18 @@
 Leistungsverzeichnisse nach ÖNORM A 2063 mit Materiallisten, Bieterangeboten und ONLV-Export · #ritl_lv
 Neueste Version oben. Versionen ≤ V9.2 nachträglich rekonstruiert (aus `tool_versions` und den Quellen-ZIPs).
 
+## V10.1.3 · 15.12.2026 · DEV
+Bieterangebot › Preise nur noch zum Ergänzen, Kundenpreisliste unter KUNDEN einsehen (A-216, Nacharbeit).
+
+**Neu**
+- **KUNDEN › Kundenpreisliste:** Box zum Einsehen der aktuellen Liste des Kunden – Material, Kurztext, Rabattgruppe, Listpreis, Nettopreis, PE, Stufe und wirksamer EP des Kunden, Kennzeichen „manuell“, Suche und Export XLSX. Die Preise sind dort nicht änderbar; geändert wird nur über Rabattüberschreibungen, Nettopreise und Projektrabatte.
+- **„Produkte aus Excel einfügen“** (unter KUNDEN und im Bieterangebot › Preise): ergänzt fehlende Produkte in der Kundenpreisliste der Kundennummer, gekennzeichnet als **„manuell“**. Artikel, die schon aus dem Import in der Liste stehen, bleiben unverändert; manuelle Produkte lassen sich durch erneutes Einfügen aktualisieren.
+
+**Geändert**
+- **Bieterangebot › LV-Daten:** kein „Weiter zu Positionen“ mehr – das bleibt dem Ausschreibungs-LV vorbehalten.
+- **Bieterangebot › Preise:** „Preisliste importieren“ und „Preisliste auswählen“ entfallen – die Liste kommt fest über die Kundennummer (Import unter KUNDEN). „Preisliste aus Excel einfügen“ heißt jetzt „Produkte aus Excel einfügen“. Importierte Zeilen sind dort nur noch lesbar, manuelle Produkte (Kürzel „M“) bleiben änderbar.
+- **Ersetzen einer Preisliste** behält die manuellen Produkte (weiter gekennzeichnet).
+
 ## V10.1.2 · 15.12.2026 · DEV
 Kunde und Preisliste 1:1 über die Kundennummer (A-216, Nacharbeit).
 
