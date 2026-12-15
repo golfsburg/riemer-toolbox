@@ -1,5 +1,9 @@
 # CHANGELOG – SCORE.ritl (fcpf-ergebnisse)
 
+## V2.2.3 · 15.12.2026 · DEV
+**Behoben**
+- **Kein Hineinzoomen beim Antippen von Eingabefeldern am Handy (Regel S-20):** Auf Touch-Geräten haben alle Eingabefelder mindestens 16 px Schrift – Suchfeld der Spiele, Design, Posting, Verein verwalten, Jetzt posten. Zoomen mit zwei Fingern bleibt möglich; am Desktop sieht alles aus wie bisher.
+
 ## V2.2.2 · 15.12.2026 · DEV
 **Geändert**
 - **Teilen nur mit dem Bild (Regel S-34, Entscheidung Peter T-204):** „Teilen“ im Posting-Fenster kopiert den Posting-Text zuerst in die Zwischenablage (Hinweis „Text kopiert – beim Posten einfügen“) und teilt dann **nur das Bild** – iOS legt beim Sichern keine zusätzliche Textdatei mehr ab. Ist die Zwischenablage nicht verfügbar, erscheint der Text in einem kleinen Fenster zum Markieren und Kopieren; ohne Teilen-Blatt wird das Bild heruntergeladen. Posting-Bild und -Text sind unverändert.
