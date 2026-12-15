@@ -3,6 +3,11 @@
 PDF-Dokumente aus Lesezeichen-Abschnitten und Einzelseiten zusammenstellen – mit verlinktem Inhaltsverzeichnis · #ritl_pdf
 Neueste Version oben. Versionen ≤ V1.3 nachträglich rekonstruiert (aus `tool_versions` und Entwicklungsverlauf).
 
+## V2.4.4 · 15.12.2026 · DEV
+**Geändert**
+- **Online-PDFs beim Öffnen per Klick nachladen (A-213):** Ein Projekt, das mit „nur Verweise“ gespeichert wurde, lädt Online-PDFs nicht mehr still im Hintergrund. In der Bibliothek steht unter „Auswahl wartet auf … Datei(en)“ jedes fehlende Online-PDF als Link-Eintrag (Klick lädt dieses eine) und der Knopf **„Online-PDFs nachladen (n)“** (lädt alle). Es öffnet sich der Link-Dialog mit Fortschritt in MB und Fehler je Link; die Dateien bekommen wieder ihren gespeicherten Namen, die Zusammenstellung wird danach automatisch wiederhergestellt. Lokale Dateien sind als „lokal“ markiert und kommen wie bisher über den verbundenen Ordner bzw. „Dateien nachladen“.
+- Hinweise unter 03 Ausgabe › Projektdatei, Meldung beim Öffnen und Hilfe angepasst.
+
 ## V2.4.3 · 15.12.2026 · DEV
 **Geändert**
 - **Abschnitts-Agenda wie in AGENDA.ritl DECK (A-213):** Der Schalter heißt jetzt „Abschnitts-Agenda vor jedem Abschnitt“. Vor jedem Abschnitt steht das Inhaltsverzeichnis mit **allen** Abschnitten, der jetzt folgende ist farbig hervorgehoben (Fläche und Randstrich in der Akzentfarbe), die übrigen sind gedämpft (graue Nummer, normale Schrift). Alle Einträge sind verlinkt und springen auf die Abschnitts-Agenda des jeweiligen Abschnitts. Bei vielen Abschnitten erscheint – wie in DECK – die Seite des Inhaltsverzeichnisses, auf der der Abschnitt steht. Die Liste der Unterpunkte bzw. Seiten je Abschnitt (V2.4.1/V2.4.2) entfällt.
