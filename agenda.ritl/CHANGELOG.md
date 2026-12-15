@@ -4,6 +4,11 @@ Meetings planen (TIMING.ritl) und Präsentationen aus Abschnitten zusammenstelle
 Bis V3.8.11 hieß das Tool **PPTX.ritl** (Tool-ID `pptx-ritl`).
 Neueste Version oben. Ältere Versionen siehe Admin › Tools › Versionen (Tabelle `tool_versions`); dieser CHANGELOG beginnt mit V2.9.
 
+## V3.9.7 · 15.12.2026 · DEV
+
+**Geändert**
+- **Inhalt-Symbol springt zur Abschnitts-Agenda des eigenen Abschnitts:** Ist die Abschnitts-Agenda eingeschaltet, führt das Symbol mit den 4 Balken auf jeder Inhaltsfolie zur Agenda-Folie *dieses* Abschnitts (QuickInfo „Abschnitts-Agenda“). Bei mehreren Abschnitten unter einem Agendapunkt aus TIMING.ritl gilt die Agenda-Folie des Agendapunkts. Ohne Abschnitts-Agenda (und für Abschnitte ohne Agendapunkt) geht es wie bisher zur Übersicht. Das Haus-Symbol springt weiter zur Agenda-Übersicht.
+
 ## V3.9.6 · 15.12.2026 · DEV
 
 **Geändert**
