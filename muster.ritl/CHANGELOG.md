@@ -3,6 +3,11 @@
 Vorlage und Spielwiese für den Skill `/riemer-webapp-design` · #ritl_muster
 Neueste Version oben. Versionen ≤ V2.2 nachträglich aus den veröffentlichten Ständen (Tabelle `tool_versions`) rekonstruiert.
 
+## V3.11.3 · 15.12.2026 · DEV
+
+**Geändert**
+- **Referenz ritl-doc 1.4.1** (Nacharbeit A-198): bei leerem Projekt setzt „Neues Projekt“/Esc wieder die Standardwerte (`leer()`); Einstellungen zählen als vorhandener Stand; Kennungen und Zeitstempel lösen keine unnötige Rückfrage aus. `istLeer()` ist jetzt Pflicht (Regel S-35).
+
 ## V3.11.2 · 15.12.2026 · DEV
 
 **Geändert**

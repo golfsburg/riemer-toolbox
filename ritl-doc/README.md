@@ -1,4 +1,4 @@
-# ritl-doc 1.4 – Projekte als eigene Datei (Tool-Typ „Dokument“)
+# ritl-doc 1.4.1 – Projekte als eigene Datei (Tool-Typ „Dokument“)
 
 Baustein: [`ritl-doc.html`](ritl-doc.html) · Änderungen: [`CHANGELOG.md`](CHANGELOG.md) · Testseite: [`test.html`](test.html)
 Vorhaben Tool-Typen „Dokument“/„Datenbank“ (25.11.2026). Pilot: PDF.ritl = dokument, DRIVE.ritl = datenbank; übrige Tools über Rollout R-19.
@@ -27,7 +27,7 @@ window.RITL_DOC_ADAPTER = {
   dateien: () => [{ id, name, mime, blob }],     // optional, auch Promise
   laden: ({ daten, einstellungen, dateien, kopf }) => { … },   // Projekt ins Tool laden (dateien mit blob)
   leer: () => { … },                             // Tool auf ein leeres Projekt setzen
-  istLeer: () => true | false,                   // empfohlen (ab 1.4): hat das Tool keinen Inhalt? (auch Promise)
+  istLeer: () => true | false,                   // Pflicht ab 1.4.1: hat das Tool keinen Inhalt (Daten, Einstellungen, Dateien)? auch Promise
   vorschlag: () => 'Angebot Muster',             // optional: Namensvorschlag für „Speichern unter“
   warnAbMB: 200, zwSeltenAbMB: 500, zwGrossMin: 5, // optional (ab 1.1): Grenzen für große Projekte, siehe unten
   alt: () => ({ daten, einstellungen, dateien }) | null,       // optional: alter Stand im Browser (Übernahme)
@@ -50,11 +50,16 @@ Misslingt „Wiederherstellen“ beim Start, bleibt der Zwischenspeicher erhalte
 **Vorhandener Stand ohne Projektdatei (ab 1.4, A-198):** Liegt beim Startbildschirm noch ein Stand im Tool (z. B. lokal gesichert
 oder von ritl-bk wiederhergestellt), wird er nie ohne Rückfrage geleert:
 - **Esc** im Startbildschirm (und der Knopf „Mit diesem Stand weiterarbeiten“) übernimmt den Stand als ungespeichertes Projekt
-  („• Neues Projekt“) – `leer()` wird dabei **nicht** aufgerufen. Nur wenn das Tool leer ist, entsteht ein neues leeres Projekt.
+  („• Neues Projekt“) – `leer()` wird dabei **nicht** aufgerufen. Nur wenn das Tool leer ist, entsteht ein neues leeres Projekt (über `leer()`, ab 1.4.1).
 - **Neues Projekt / Öffnen / Zuletzt geöffnet** fragen „Nicht gespeicherter Stand“: Verwerfen · Abbrechen · Speichern.
 - **Speichern / Speichern unter** ohne offenes Projekt speichern den vorhandenen Stand (bisher wurde vorher geleert).
-- „Leer“ erkennt ritl-doc über `istLeer()` (genau, empfohlen), sonst über den Vergleich mit dem Stand direkt nach dem letzten `leer()`
-  (je Browser gemerkt), sonst über eine Schätzung (Text, Listen oder Dateien = Inhalt). Ohne `istLeer()` wird im Zweifel nachgefragt.
+- **`istLeer()` ist Pflicht (ab 1.4.1, Regel S-35):** `true`, wenn das Tool weder Daten noch projektbezogene Einstellungen noch Dateien
+  vom Nutzer hat – Standardwerte (Vorgabe-Titel, heutiges Datum, Status „Entwurf“, Zufalls-IDs) zählen **nicht**. Ist das Tool leer, ruft
+  ritl-doc wie bisher `leer()` auf (Standardwerte werden gesetzt); sonst wird `leer()` nie ohne Rückfrage aufgerufen.
+- **Notnagel ohne `istLeer()`** (nur bis zum Rollout R-32): Vergleich von `daten()` + `einstellungen()` mit dem Stand direkt nach dem letzten
+  `leer()` (je Browser gemerkt); ohne gemerkten Stand Schätzung – Text/Listen in `daten()`, Listen in `einstellungen()`, Dateien = Inhalt.
+  Felder wie `id`, `version`, `erstellt`, `datum`, `zeit` und reine Datums-/Uhrzeit-Texte zählen nicht. Im Zweifel fragt ritl-doc nach;
+  Einstellungen, die nur aus Text bestehen, erkennt erst der Vergleich – deshalb `istLeer()`.
 
 ## API `window.RITL_DOC`
 

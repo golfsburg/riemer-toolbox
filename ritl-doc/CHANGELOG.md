@@ -2,6 +2,18 @@
 
 Baustein für Tools vom Typ „Dokument“: Projekte als eigene Datei `<Projektname>.<tool>.ritl`. Neueste Version oben.
 
+## 1.4.1 · 15.12.2026 · DEV
+Nacharbeit aus der Abnahme A-198.
+
+**Behoben**
+- **Leeres Tool → wieder `leer()`:** Esc, Speichern ohne Projekt und Start mit `start: false` riefen in 1.4 bei leerem Tool `leer()` nicht mehr auf (Standardwerte fehlten, anders als in 1.3). Jetzt wie bisher ein neues leeres Projekt über `leer()` – es geht dabei nichts verloren.
+- **Einstellungen zählen als Stand:** Ohne `istLeer()` prüft ritl-doc jetzt `daten()` **und** `einstellungen()` – ein Stand nur in den projektbezogenen Einstellungen wird nicht mehr ohne Rückfrage geleert.
+- **Keine unnötigen Rückfragen mehr durch Kennungen und Zeitstempel:** Felder wie `id`, `version`, `erstellt`, `datum`, `zeit` und reine Datums-/Uhrzeit-Texte zählen beim Vergleich nicht als Inhalt (vorher galt ein leeres Tool mit Zufalls-ID nach dem Neuladen als „Stand“).
+
+**Geändert**
+- `istLeer()` im Adapter ist **Pflicht** (Regel S-35, Rollout R-32) und deckt Daten, Einstellungen und Dateien ab; Vergleich/Schätzung bleiben nur als Notnagel.
+- Rundlauf `RDOC_NUR=esc` um die Fälle M1–M3 erweitert (25 Prüfungen); Testseite `?einst=…`, Kennung/Zeitstempel in `daten()`.
+
 ## 1.4 · 15.12.2026 · DEV
 Auftrag A-198 (Fund aus der Prüfung A-197, AGENDA).
 
