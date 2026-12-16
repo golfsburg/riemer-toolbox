@@ -3,6 +3,13 @@
 Leistungsverzeichnisse nach ÖNORM A 2063 mit Materiallisten, Bieterangeboten und ONLV-Export · #ritl_lv
 Neueste Version oben. Versionen ≤ V9.2 nachträglich rekonstruiert (aus `tool_versions` und den Quellen-ZIPs).
 
+## V10.1.26 · 16.12.2026 · DEV
+Reiter Positionen: Box „Importe“, Drop-Zone auch für Materialpakete (A-243).
+
+**Geändert**
+- **Box „Importe“** im Reiter Positionen: „PMSE mehrere Lösungen – XLSX“ und „Positionen aus Excel einfügen“ stehen nebeneinander (mobil untereinander) in einer aufklappbaren Box; der Zustand wird gemerkt. Die Drop-Zone ist deutlich kleiner.
+- **Drop-Zone erkennt die Datei:** ein Materialpaket (Blatt „Typen“) geht an den Materialpaket-Import (Vorschau wie bisher, nur im Ausschreibungs-LV eines Projekts), jede andere XLSX an den PMSE-Import. In Vorlagen-LVs gibt es bei einem Materialpaket einen Hinweis statt eines Imports. Die Importe selbst sind unverändert.
+
 ## V10.1.25 · 16.12.2026 · DEV
 Keine Preise im Ausschreibungs-LV (A-240).
 
