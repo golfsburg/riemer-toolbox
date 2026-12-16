@@ -3,6 +3,18 @@
 Leistungsverzeichnisse nach ÖNORM A 2063 mit Materiallisten, Bieterangeboten und ONLV-Export · #ritl_lv
 Neueste Version oben. Versionen ≤ V9.2 nachträglich rekonstruiert (aus `tool_versions` und den Quellen-ZIPs).
 
+## V10.1.28 · 16.12.2026 · DEV
+Positionsmenge mit Nachkommastellen; Befestigungsabstand je Position mit sofortiger Mengenanzeige (A-245).
+
+**Behoben**
+- **Positionsmenge exakt:** Die Positionsliste zeigt die Menge genau wie in der Position – mit Nachkommastellen, ohne Rundung (z. B. 12,50 m, 0,75 h, 1.234,56 m). Ursache: Das Feld „LV-Menge“ war als ganze Zahl angelegt und rundete beim Bearbeiten, die Liste rundete zusätzlich. Das Feld nimmt jetzt Dezimalwerte (12,5 oder 1.234,56). Ebenso exakt: Angebot (Positionszeile, XLS-Zahlenformat), TXT-Formblatt, Kopie einer Position, ONLV-Ausgabe (lvmenge ohne Rundung) und die Angebots-ONLV-Rechnung.
+
+**Geändert**
+- **Befestigungsabstand je Position:** Der Schalter sitzt über der Materialtabelle und gilt für die ganze Position und alle Materialzeilen – Befestigungspunkte = aufrunden(LV-Menge lfm ÷ Abstand), jede Materialzeile × Menge je Punkt. Keine Einstellung mehr je Materialzeile (auch in Positionsvorlagen ein Schalter je Vorlage).
+- **Sofort sichtbar beim Einschalten:** Abstand mit Quelle (Abstandstabelle mit Material/DN oder von Hand), Anzahl der Befestigungspunkte und je Materialzeile die tatsächliche Menge („je Punkt → 10 Stk“). Ist der Abstand ungeklärt (⚠/✗), steht dort klar der Hinweis statt einer 0.
+- **Abstand von Hand** je Position möglich (gilt vor der Abstandstabelle).
+- **Altbestand:** Positionen, bei denen „je Abstand“ an einzelnen Materialzeilen gesetzt war, werden beim Laden auf die Position gehoben; galt es nur für einen Teil der Zeilen, erscheint ein Hinweis zum Prüfen der Mengen je Befestigungspunkt.
+
 ## V10.1.27 · 16.12.2026 · DEV
 KI-Import von Ausschreibungs-LVs aus PDF oder Excel mit Copilot (A-244, Idee I-074 ②).
 
