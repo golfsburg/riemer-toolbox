@@ -3,6 +3,12 @@
 Leistungsverzeichnisse nach ÖNORM A 2063 mit Materiallisten, Bieterangeboten und ONLV-Export · #ritl_lv
 Neueste Version oben. Versionen ≤ V9.2 nachträglich rekonstruiert (aus `tool_versions` und den Quellen-ZIPs).
 
+## V10.1.18 · 16.12.2026 · DEV
+KI-Analyse: Antwortformat für eine spätere Ausbaustufe vorbereitet (A-231, Nachtrag).
+
+**Geändert**
+- Das Antwortformat der KI-Analyse kennt zwei optionale Felder je Treffer: **„vorlage“** (später: Id einer Positionsvorlage aus einer mitgegebenen Liste) und **„kennwerte“** (später: z. B. DN, Abstand, EI, Untergrund). Sie werden gelesen, leer gelassen bzw. vorerst ignoriert; Prompt und Agent-Anleitung nennen sie. Das Format bleibt Version 1 – bestehende Agenten und Antworten funktionieren weiter.
+
 ## V10.1.17 · 16.12.2026 · DEV
 Box „KI-Analyse“ im Reiter Prüfen – Copilot findet Hilti-relevante Positionen, das Tool gleicht mit dem Angebot ab (A-231, Idee I-074 ①).
 
