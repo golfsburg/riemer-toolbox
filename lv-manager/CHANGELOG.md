@@ -3,6 +3,14 @@
 Leistungsverzeichnisse nach ÖNORM A 2063 mit Materiallisten, Bieterangeboten und ONLV-Export · #ritl_lv
 Neueste Version oben. Versionen ≤ V9.2 nachträglich rekonstruiert (aus `tool_versions` und den Quellen-ZIPs).
 
+## V10.1.15 · 16.12.2026 · DEV
+Materialpaket: Kurztext und Langtext aus Revit übernehmen (A-229).
+
+**Neu**
+- **Kurztext/Langtext:** Das Materialpaket (V4dev ≥ 1.3.10) liefert im Blatt „Typen“ die Spalten „Kurztext“ (z. B. Platzhalter_0001, Durchbruch_0001) und „Langtext“ (z. B. Abmessungen und Belegung). Neue Positionen bekommen Kurztext = Spalte „Kurztext“ (sonst Bezeichnung bzw. Typname); der Langtext beginnt mit dem Inhalt der Spalte „Langtext“, danach Typ, Befestigungstyp/Abschottungsart, Bauteil, Brandschutz, Materialquelle und Herkunft. Die Vorschau zeigt Kurztext und Langtext.
+- **Erneuter Import:** Kurz- und Langtext werden nachgezogen, solange sie noch dem letzten Import entsprechen; von Hand geänderte Texte bleiben.
+- Ältere Pakete ohne diese Spalten werden wie bisher übernommen.
+
 ## V10.1.14 · 16.12.2026 · DEV
 Positionen je LG/ULG auswählen, verschieben und Gruppen löschen (A-227).
 
