@@ -3,6 +3,24 @@
 Leistungsverzeichnisse nach ÖNORM A 2063 mit Materiallisten, Bieterangeboten und ONLV-Export · #ritl_lv
 Neueste Version oben. Versionen ≤ V9.2 nachträglich rekonstruiert (aus `tool_versions` und den Quellen-ZIPs).
 
+## V10.1.15 · 16.12.2026 · DEV
+Materialpaket: Kurztext und Langtext aus Revit übernehmen (A-229).
+
+**Neu**
+- **Kurztext/Langtext:** Das Materialpaket (V4dev ≥ 1.3.10) liefert im Blatt „Typen“ die Spalten „Kurztext“ (z. B. Platzhalter_0001, Durchbruch_0001) und „Langtext“ (z. B. Abmessungen und Belegung). Neue Positionen bekommen Kurztext = Spalte „Kurztext“ (sonst Bezeichnung bzw. Typname); der Langtext beginnt mit dem Inhalt der Spalte „Langtext“, danach Typ, Befestigungstyp/Abschottungsart, Bauteil, Brandschutz, Materialquelle und Herkunft. Die Vorschau zeigt Kurztext und Langtext.
+- **Erneuter Import:** Kurz- und Langtext werden nachgezogen, solange sie noch dem letzten Import entsprechen; von Hand geänderte Texte bleiben.
+- Ältere Pakete ohne diese Spalten werden wie bisher übernommen.
+
+## V10.1.14 · 16.12.2026 · DEV
+Positionen je LG/ULG auswählen, verschieben und Gruppen löschen (A-227).
+
+**Neu**
+- **Ausschreibungs-LV › Positionen:** Kontrollkästchen an jedem **LG- und ULG-Kopf** wählt alle Positionen darunter aus (bzw. hebt die Auswahl auf; teilweise Auswahl ist erkennbar).
+- **„LG/ULG ändern“** in der Auswahlleiste verschiebt die ausgewählten Positionen in eine andere Leistungsgruppe/Unterleistungsgruppe – so lassen sich Gruppen auch umnummerieren. Belegte Positionsnummern im Ziel werden automatisch neu vergeben (oder auf Wunsch alle fortlaufend); Überschriften der Herkunft wandern mit, wenn das Ziel noch keine hat, und lassen sich im selben Schritt neu setzen.
+- **Ganze Gruppe löschen:** Papierkorb am LG-/ULG-Kopf, mit Bestätigung. Leere LG-/ULG-Überschriften werden mit entfernt.
+- **Rückgängig** für Verschieben, Gruppe löschen und das Löschen ausgewählter Positionen (letzter Schritt, in der Leiste über der Liste).
+- Bei „Positionen schreibgeschützt“ und im Bieterangebot (Positionen gehören dem Ausschreibungs-LV) gibt es diese Funktionen nicht.
+
 ## V10.1.13 · 16.12.2026 · DEV
 Gesamtstückliste als XLSX mit Verkettung (A-226).
 
