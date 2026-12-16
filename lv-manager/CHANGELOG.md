@@ -3,6 +3,15 @@
 Leistungsverzeichnisse nach ÖNORM A 2063 mit Materiallisten, Bieterangeboten und ONLV-Export · #ritl_lv
 Neueste Version oben. Versionen ≤ V9.2 nachträglich rekonstruiert (aus `tool_versions` und den Quellen-ZIPs).
 
+## V10.1.25 · 16.12.2026 · DEV
+Keine Preise im Ausschreibungs-LV (A-240).
+
+**Behoben**
+- Im Ausschreibungs-LV (und in Vorlagen-LVs) zeigte die Positionsliste die Spalte „GP-Gesamt [EUR]“ mit Beträgen, sobald eine Kundenpreisliste geladen war – das LV rechnete dafür mit der ersten Kundenpreisliste. Preise gibt es jetzt nur noch im Bieterangebot.
+- Die Kennzahl „Artikel in Preisliste“ im Reiter Positionen ist im LV durch „Positionen mit Materialliste“ ersetzt.
+- Reiter Export: „HTML Angebot“ und „XLS Angebot“ (Ausgaben mit Preisen) werden nur noch im Bieterangebot angeboten.
+- Die Daten bleiben unverändert; das LV-Formblatt (TXT) behält wie bisher die leeren Preisfelder für den Bieter.
+
 ## V10.1.24 · 16.12.2026 · DEV
 Befestigungsabstände in der OneDrive/SharePoint-Synchronisation VORLAGEN (A-239).
 
