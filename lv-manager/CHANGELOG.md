@@ -3,6 +3,13 @@
 Leistungsverzeichnisse nach ÖNORM A 2063 mit Materiallisten, Bieterangeboten und ONLV-Export · #ritl_lv
 Neueste Version oben. Versionen ≤ V9.2 nachträglich rekonstruiert (aus `tool_versions` und den Quellen-ZIPs).
 
+## V10.1.19 · 16.12.2026 · DEV
+KI-Analyse: Kennwerte und LB-HT im Antwortformat, Anzeige in der Treffer-Zeile (A-231, Nachtrag).
+
+**Geändert**
+- **Antwortformat (bleibt Version 1)** je Treffer optional: `vorlage` (Id einer Positionsvorlage, leer erlaubt), `kennwerte` mit `rohrmaterial`, `dn` (beide wörtlich aus dem LV-Text), `abstand_m`, `feuerwiderstand`, `untergrund` – nur wenn sie im Text stehen, nichts erfinden – und `lbht` (LB-HT-Positionsnummer, auf die sich Copilot stützt). Prompt und Agent-Anleitung beschreiben die Felder.
+- Die Treffer-Zeile zeigt vorhandene Kennwerte, Vorlage und LB-HT als Hinweis; für den Abgleich werden sie nicht verwendet. Unbekannte Felder in der Antwort werden toleriert.
+
 ## V10.1.18 · 16.12.2026 · DEV
 KI-Analyse: Antwortformat für eine spätere Ausbaustufe vorbereitet (A-231, Nachtrag).
 
