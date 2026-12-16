@@ -3,6 +3,16 @@
 Leistungsverzeichnisse nach ÖNORM A 2063 mit Materiallisten, Bieterangeboten und ONLV-Export · #ritl_lv
 Neueste Version oben. Versionen ≤ V9.2 nachträglich rekonstruiert (aus `tool_versions` und den Quellen-ZIPs).
 
+## V10.1.14 · 16.12.2026 · DEV
+Positionen je LG/ULG auswählen, verschieben und Gruppen löschen (A-227).
+
+**Neu**
+- **Ausschreibungs-LV › Positionen:** Kontrollkästchen an jedem **LG- und ULG-Kopf** wählt alle Positionen darunter aus (bzw. hebt die Auswahl auf; teilweise Auswahl ist erkennbar).
+- **„LG/ULG ändern“** in der Auswahlleiste verschiebt die ausgewählten Positionen in eine andere Leistungsgruppe/Unterleistungsgruppe – so lassen sich Gruppen auch umnummerieren. Belegte Positionsnummern im Ziel werden automatisch neu vergeben (oder auf Wunsch alle fortlaufend); Überschriften der Herkunft wandern mit, wenn das Ziel noch keine hat, und lassen sich im selben Schritt neu setzen.
+- **Ganze Gruppe löschen:** Papierkorb am LG-/ULG-Kopf, mit Bestätigung. Leere LG-/ULG-Überschriften werden mit entfernt.
+- **Rückgängig** für Verschieben, Gruppe löschen und das Löschen ausgewählter Positionen (letzter Schritt, in der Leiste über der Liste).
+- Bei „Positionen schreibgeschützt“ und im Bieterangebot (Positionen gehören dem Ausschreibungs-LV) gibt es diese Funktionen nicht.
+
 ## V10.1.13 · 16.12.2026 · DEV
 Gesamtstückliste als XLSX mit Verkettung (A-226).
 
