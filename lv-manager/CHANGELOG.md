@@ -3,6 +3,18 @@
 Leistungsverzeichnisse nach ÖNORM A 2063 mit Materiallisten, Bieterangeboten und ONLV-Export · #ritl_lv
 Neueste Version oben. Versionen ≤ V9.2 nachträglich rekonstruiert (aus `tool_versions` und den Quellen-ZIPs).
 
+## V10.1.21 · 16.12.2026 · DEV
+LB-HT-Zuordnung (Positionsnummer → Rohrmaterial/DN) und LB-HT als Copilot-Wissensquelle (A-233).
+
+**Neu**
+- **VORLAGEN › Befestigungsabstände › LB-HT-Zuordnung** (startet leer, im Backup VORLAGEN, Blatt „LB-HT-Zuordnung“ im XLSX-Export/-Import): LB-HT-Nummer bzw. Bereich (LG, ULG, Grundtext oder Folgeposition) → Rohrmaterial, optional DN und Produktbereich. Der längste passende Bereich gewinnt; gleich lange Bereiche mit verschiedenen Werten gelten als mehrdeutig (⚠, keine Rechnung). Nummern werden vereinheitlicht (61.2.3a → 61.02.03A).
+- **„Aus LB-HT vorschlagen“:** liest eine geladene LB-HT (VORLAGEN › Leistungsbeschreibungen, ONLB) und schlägt über eure Synonyme Rohrmaterialien je ULG bzw. Grundtext vor – Vorschau, Übernahme nur nach Bestätigung, vorhandene Einträge bleiben. Gespeichert wird nur Nummer → Material; die LB-HT-Texte bleiben unverändert.
+- **Kennwert-Quelle „LB-HT“:** Reihenfolge Hand → Vorlage → LB-HT → Text → Copilot.
+- **LB-HT-Nummer je Position:** beim ONLV-Import einer Ausschreibung auf Basis LB-HT automatisch (nicht bei frei formulierten Z-Positionen), beim Einfügen aus einer geladenen LB-HT ebenso; im Kennwerte-Feld (Position, Prüfen › Befestigungsabstände) sichtbar und änderbar.
+
+**Geändert**
+- KI-Analyse: Agent-Anleitung nennt die LB-HT-Standardtexte als optionale Wissensquelle und das Feld `lbht`; das Copilot-Paket hat die Spalte „LB-HT-Nr.“. Der Abgleich vergleicht `lbht` mit der LB-HT-Nummer der Position: gleich → „✓ LB-HT“, abweichend → Hinweis „⚠ LB-HT weicht ab“. Antwortformat bleibt Version 1.
+
 ## V10.1.20 · 16.12.2026 · DEV
 Befestigungsabstände je Rohrmaterial und Nennweite, Synonyme, Materialzeile „je Abstand“ (A-232, Idee I-075).
 
