@@ -3,6 +3,23 @@
 Leistungsverzeichnisse nach ÖNORM A 2063 mit Materiallisten, Bieterangeboten und ONLV-Export · #ritl_lv
 Neueste Version oben. Versionen ≤ V9.2 nachträglich rekonstruiert (aus `tool_versions` und den Quellen-ZIPs).
 
+## V10.1.20 · 16.12.2026 · DEV
+Befestigungsabstände je Rohrmaterial und Nennweite, Synonyme, Materialzeile „je Abstand“ (A-232, Idee I-075).
+
+**Neu**
+- **VORLAGEN › Befestigungsabstände** (fester Ordner, zentral für alle LVs, im Backup VORLAGEN): vier Tabellen zum Bearbeiten – **Rohrmaterialien**, **Synonyme** (ein Begriff gehört nur einem Material; Doppel werden beim Speichern abgelehnt), **Nennweiten-Zuordnung** (Außendurchmesser bzw. Zoll → DN je Material) und **Befestigungsabstände** (Material, DN von, DN bis, Abstand m, Quelle). Abstände und Nennweiten starten leer.
+- **XLSX-Export und -Import** mit je einem Blatt pro Tabelle; beim Import ersetzt jedes vorhandene Blatt seine Tabelle, Konflikte werden vor dem Übernehmen gemeldet und übersprungen.
+- **„Synonym-Vorschlag“** lädt einen Startvorschlag (11 Rohrmaterialien mit Begriffen, keine Maße) nur nach Vorschau und Bestätigung; vorhandene oder widersprüchliche Begriffe werden übersprungen.
+- **Materialzeile „je Abstand“** (Schalter neben der Menge, auch in Positionsvorlagen): Stück = aufrunden(LV-Menge lfm ÷ Befestigungsabstand) × Menge je Position, ohne Zuschlag. Die Menge der Zeile ist die Stückzahl je Befestigungspunkt (normal 1).
+- **Kennwerte je Position** (Rohrmaterial, Nennweite) aus einer erweiterbaren Quellen-Liste: Hand → Vorlage → Text (Kurz- und Langtext über die Synonyme) → Copilot-Kennwerte aus der KI-Analyse; Hand gewinnt. Erkennung: normalisiert, längster Treffer, Werkstoffnummer vor Wort, auch in zusammengesetzten Wörtern (z. B. „Kupferrohr“); Nennweiten DN 50, DN50, Ø 54, d 63, 54×1,5, 2", 1 1/2". LB-HT ist als Quelle vorbereitet, aber noch nicht aktiv.
+- **Status je Position** ✓ erkannt · ✎ von Hand · ⚠ mehrdeutig · ✗ fehlt. Bei ⚠/✗ wird nie gerechnet: die Zeile ist rot, ohne Preis und ohne Menge in der Gesamtstückliste.
+- **Prüfen › Befestigungsabstände:** alle Positionen mit „je Abstand“, Filter „Abstand ungeklärt“, Rohrmaterial/DN von Hand setzen, „Begriff als Synonym“ zuordnen, Rechenweg (z. B. 23 lfm ÷ 2,5 m → 10 Stk) und „Zur Position“.
+- Positionseditor: Kennwerte-Feld über der Materialtabelle, sobald eine Zeile „je Abstand“ rechnet; Positionsvorlagen haben eigene Kennwerte (Rohrmaterial, DN).
+
+**Geändert**
+- Angebot und Gesamtstückliste rechnen „je Abstand“ mit derselben Regel; im Angebot steht unter der Menge „je 2,5 m → 10 Stk“ bzw. „Abstand ungeklärt“.
+- KI-Analyse: Beim Einlesen der Antwort werden Copilot-Kennwerte (Rohrmaterial, DN) je Position gemerkt.
+
 ## V10.1.19 · 16.12.2026 · DEV
 KI-Analyse: Kennwerte und LB-HT im Antwortformat, Anzeige in der Treffer-Zeile (A-231, Nachtrag).
 
