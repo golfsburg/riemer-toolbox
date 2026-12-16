@@ -3,6 +3,16 @@
 Leistungsverzeichnisse nach ÖNORM A 2063 mit Materiallisten, Bieterangeboten und ONLV-Export · #ritl_lv
 Neueste Version oben. Versionen ≤ V9.2 nachträglich rekonstruiert (aus `tool_versions` und den Quellen-ZIPs).
 
+## V10.1.27 · 16.12.2026 · DEV
+KI-Import von Ausschreibungs-LVs aus PDF oder Excel mit Copilot (A-244, Idee I-074 ②).
+
+**Neu**
+- **Positionen › Importe › KI-Import:** „Prompt kopieren“ und „Agent-Anleitung kopieren“ für einen eigenen Copilot-Agenten „RIEMER LV-Import“ (Agent Builder). Copilot liest das LV – ÖNORM-gegliedert (LG/ULG/Pos) oder mit freier Nummerierung – wörtlich ein: Nummer, Kurztext, Langtext, Menge, Einheit, Textpositionen, Materiallisten, LG/ULG-Überschriften und die Fundstelle (Seite/Zeile). Regeln: Texte wörtlich, nichts erfinden, Unklares markieren.
+- **Festes Antwortformat** `RIEMER-LV-IMPORT` Version 1, auch in mehreren Teilen; das Tool prüft die Antwort und meldet Fehler klar (kein JSON, fehlerhaft, ohne Positionen, falsche Version, Antwort des falschen Agenten).
+- **Vorschau vor der Übernahme:** Struktur, Positionen mit neuer und ursprünglicher Nummer, Menge/Einheit, Material, Fundstelle und Warnungen (Menge oder Einheit fehlt, doppelte bzw. im LV schon vorhandene Nummer, unklare Struktur, Hinweise von Copilot).
+- **Übernahme erst nach Bestätigung** – in dieses LV (Positionen anhängen) oder als neues Ausschreibungs-LV im Projekt. Freie Nummern: LG/ULG-Vorschlag aus der Nummer (z. B. „2.1.4“ → 02.01.04) oder alle in eine Sammel-LG (Vorgabe 90). Die Nummer im LV bleibt an der Position gespeichert und ist im Positionseditor sichtbar („Nr. im LV“).
+- Agent-Anleitung und Prompt liegen versioniert auch als Datei im Repo (`ki/lv-import-anleitung.md`).
+
 ## V10.1.26 · 16.12.2026 · DEV
 Reiter Positionen: Box „Importe“, Drop-Zone auch für Materialpakete (A-243).
 
