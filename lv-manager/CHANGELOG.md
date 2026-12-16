@@ -3,6 +3,14 @@
 Leistungsverzeichnisse nach ÖNORM A 2063 mit Materiallisten, Bieterangeboten und ONLV-Export · #ritl_lv
 Neueste Version oben. Versionen ≤ V9.2 nachträglich rekonstruiert (aus `tool_versions` und den Quellen-ZIPs).
 
+## V10.1.16 · 16.12.2026 · DEV
+Eine Stück/Länge-Regel für Angebot und Gesamtstückliste (A-230).
+
+**Behoben**
+- **Materialzeile mit Länge und Einheit Stück** (Stk/St/PC oder leer – z. B. aus Einfügen, XLSX/CSV oder von Hand): Die Länge gilt als **mm je Stück**. Das Angebot rechnet Menge × Länge in mm und rechnet in die Preiseinheit um (z. B. 2 Stk × 500 mm = 1 m × 20 €/m = 20 €) – vorher Menge × Länge als „Stück“ (1000 × EP). In der Spalte Länge steht dann „Länge als mm gerechnet“. Die Gesamtstückliste zählt genauso.
+- **Konsole/Gewindebolzen:** auch in der Gesamtstückliste immer in Stück (Länge wird nicht gerechnet) – wie im Angebot.
+- Angebot und Gesamtstückliste nutzen dafür eine gemeinsame Regel. Unverändert bleiben Gewindestangen (Stangenlogik), Zeilen mit Längeneinheit (mm/cm/m) und Materialpaket-Zeilen mit „Länge nur Angabe“.
+
 ## V10.1.15 · 16.12.2026 · DEV
 Materialpaket: Kurztext und Langtext aus Revit übernehmen (A-229).
 
