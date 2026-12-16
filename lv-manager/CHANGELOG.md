@@ -3,6 +3,13 @@
 Leistungsverzeichnisse nach ÖNORM A 2063 mit Materiallisten, Bieterangeboten und ONLV-Export · #ritl_lv
 Neueste Version oben. Versionen ≤ V9.2 nachträglich rekonstruiert (aus `tool_versions` und den Quellen-ZIPs).
 
+## V10.1.23 · 16.12.2026 · DEV
+Verkettung als Liste mit aufgerundeten Mengen (A-237); Auswahllisten im Dialog „LG/ULG ändern“ (A-238).
+
+**Geändert**
+- **Gesamtstückliste › Verkettung:** je Artikel eine Zeile `Artikelnummer#Menge` untereinander (statt „; “), Mengen immer auf ganze Zahlen aufgerundet – auch Längen-Artikel in m (z. B. 13,75 m → 14); Rechenrauschen wird vorher abgefangen (12,0000001 → 12). Gleiche Artikelnummer wird vor dem Aufrunden zusammengefasst. Gilt für das Textfeld, „Verkettung kopieren“ und die XLSX (dort je Artikel eine eigene Zeile unter „Verkettung“).
+- **Dialog „LG/ULG ändern“:** Ziel-LG und Ziel-ULG mit Auswahllisten wie im Positionseditor (LB Haustechnik bzw. ULG 00–50/90), oben ergänzt um die LG/ULG dieses LV mit ihren Überschriften; die ULG-Liste richtet sich nach der gewählten LG. Eine neue Nummer lässt sich weiter eintippen. Bei einer bestehenden LG/ULG sind die Überschrift-Felder vorbelegt; geändert wird eine Überschrift nur, wenn man sie ändert.
+
 ## V10.1.22 · 16.12.2026 · DEV
 Gesamtstückliste zeigt ungeklärte Abstände; Leistungsbeschreibungen in Backup und Synchronisation (A-236).
 
