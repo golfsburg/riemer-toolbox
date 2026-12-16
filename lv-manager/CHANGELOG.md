@@ -3,6 +3,15 @@
 Leistungsverzeichnisse nach ÖNORM A 2063 mit Materiallisten, Bieterangeboten und ONLV-Export · #ritl_lv
 Neueste Version oben. Versionen ≤ V9.2 nachträglich rekonstruiert (aus `tool_versions` und den Quellen-ZIPs).
 
+## V10.1.13 · 16.12.2026 · DEV
+Gesamtstückliste als XLSX mit Verkettung (A-226).
+
+**Neu**
+- **Export › Gesamtstückliste** (im Ausschreibungs-LV und im Bieterangebot): je Artikelnummer die Summe über alle Positionen – Materialmenge × Positionsmenge (kg-Positionen wie im Angebot: × Positionsmenge / Gewicht). Zeilen mit Länge zählen als **Gesamtlänge in m** (Menge × Länge × Positionsmenge) mit der Zahl der Zuschnitte; Artikel in Einheit m/mm ohne Länge ebenfalls in m; Stück-Artikel in ihrer Einheit. Gleiche Artikelnummer in m und in Stück ergibt zwei Zeilen.
+- **Im Bieterangebot** zusätzlich EP lt. Kundenpreisliste, Preiseinheit, Stufe und GP – die GP-Summe entspricht dem Materialwert der Angebotsrechnung; Artikel ohne Preis stehen als „nicht in Kundenpreisliste“.
+- **„Gesamtstückliste (XLSX)“** mit Kopf (Projekt, LV bzw. Bieterangebot, Stand) und am Ende der Zeile **„Verkettung“**: `Artikelnummer#Gesamtmenge; …` in der Reihenfolge der Tabelle (Längen-Artikel mit der Gesamtlänge in m, z. B. `2268365#40.5`; Dezimalpunkt, ganze Zahlen ohne Nachkommastellen). Knopf **„Verkettung kopieren“** (Zwischenablage) und Textfeld zum Markieren.
+- **Gesamt-Export:** neue Gruppe AUSGABE › Gesamtstückliste (XLSX/PPTX) mit der Zeile „Verkettung“.
+
 ## V10.1.12 · 16.12.2026 · DEV
 Materialpaket direkt im Ausschreibungs-LV importieren; Umfang und Materialquelle (A-225).
 
