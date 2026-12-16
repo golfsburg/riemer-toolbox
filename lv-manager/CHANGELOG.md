@@ -3,6 +3,18 @@
 Leistungsverzeichnisse nach ÖNORM A 2063 mit Materiallisten, Bieterangeboten und ONLV-Export · #ritl_lv
 Neueste Version oben. Versionen ≤ V9.2 nachträglich rekonstruiert (aus `tool_versions` und den Quellen-ZIPs).
 
+## V10.1.17 · 16.12.2026 · DEV
+Box „KI-Analyse“ im Reiter Prüfen – Copilot findet Hilti-relevante Positionen, das Tool gleicht mit dem Angebot ab (A-231, Idee I-074 ①).
+
+**Neu**
+- **Reiter Prüfen › KI-Analyse** (Ausschreibungs-LV und Bieterangebot) mit Hinweis: Der Copilot-Agent „RIEMER LV-Prüfung“ findet Positionen für Dübel, Schienen, Schellen und Brandschutz im ganzen LV; der Abgleich passiert im Tool ohne KI.
+- **„Copilot-Paket erstellen“:** XLSX mit allen Positionen (Pos.-Nr., LG/ULG mit Bezeichnung, Kurztext, gekürzter Langtext, Menge, Einheit) und einem Blatt „Anleitung“ mit dem Prompt – ohne Preise und Kundendaten. Große LVs werden in Teile geteilt („Positionen je Datei“, Vorgabe 400).
+- **„Prompt kopieren“ und „Agent-Anleitung kopieren“** (Name, Beschreibung, Anweisungen, Antwortformat, Starter-Prompts für den Agent Builder in Microsoft 365 Copilot); beides aufklappbar in der Box. Prompt, Agent-Anleitung und Antwortformat sind gemeinsam versioniert (Version 1).
+- **„Antwort einlesen“:** JSON-Block aus Copilot einfügen oder als Datei laden; fehlerhafte Antworten werden klar gemeldet (kein JSON-Block, JSON fehlerhaft, abweichende Version). Positionsnummern werden auch ohne führende Nullen erkannt; unbekannte Nummern werden gemeldet.
+- **Abgleich in drei Gruppen:** „Fehlt im Angebot“ (relevant, noch ohne Materialliste), „Im Angebot, aber unvollständig“ (weiterer Produktbereich oder Artikel aus der Kundenpreisliste), „Schon im Angebot“. Positionen mit Material, die Copilot nicht nennt, stehen als Hinweis. „Zur Position“ springt in die Position.
+- **Übernahme per Häkchen** (im Ausschreibungs-LV): vorgeschlagene Artikel werden gegen die Kundenpreisliste geprüft – vorausgewählt sind nur Artikel aus der Kundenpreisliste; „nicht in Kundenpreisliste“ ist markiert und nur bewusst übernehmbar. Übernommene Artikel kommen als Materialzeile in die Position.
+- Kein Netzwerkaufruf an Copilot; die LV-Daten gehen nur in das firmeneigene Copilot.
+
 ## V10.1.16 · 16.12.2026 · DEV
 Eine Stück/Länge-Regel für Angebot und Gesamtstückliste (A-230).
 
