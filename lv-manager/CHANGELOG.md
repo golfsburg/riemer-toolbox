@@ -3,6 +3,13 @@
 Leistungsverzeichnisse nach ÖNORM A 2063 mit Materiallisten, Bieterangeboten und ONLV-Export · #ritl_lv
 Neueste Version oben. Versionen ≤ V9.2 nachträglich rekonstruiert (aus `tool_versions` und den Quellen-ZIPs).
 
+## V10.1.12 · 16.12.2026 · DEV
+Materialpaket direkt im Ausschreibungs-LV importieren; Umfang und Materialquelle (A-225).
+
+**Neu**
+- **Ausschreibungs-LV › Positionen › „Materialpaket importieren“:** dieselbe Funktion wie unter Projekt › Import/Export (Vorschau, neu/aktualisieren über Quelle + TypId, Einheiten wie bisher), Ziel ist fest dieses Ausschreibungs-LV – der aktuelle Stand wird vorher gespeichert und danach neu geladen. Im Bieterangebot gibt es den Knopf nicht.
+- **Umfang und Materialquelle** (Materialpaket aus V4dev ≥ 1.3.5): „Umfang“ aus dem Kopfblock und die Spalte „Materialquelle“ (Anhang | Baugruppen | Befestigungstyp) werden gelesen, in der Vorschau gezeigt und im Langtext neuer Positionen vermerkt. Ältere Pakete ohne diese Angaben bleiben lesbar.
+
 ## V10.1.11 · 15.12.2026 · DEV
 Materialpaket: Zuschnitte mit Einheit mm (A-219, Präzisierung Peter 15.12.2026).
 
