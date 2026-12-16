@@ -3,6 +3,13 @@
 Leistungsverzeichnisse nach ÖNORM A 2063 mit Materiallisten, Bieterangeboten und ONLV-Export · #ritl_lv
 Neueste Version oben. Versionen ≤ V9.2 nachträglich rekonstruiert (aus `tool_versions` und den Quellen-ZIPs).
 
+## V10.1.24 · 16.12.2026 · DEV
+Befestigungsabstände in der OneDrive/SharePoint-Synchronisation VORLAGEN (A-239).
+
+**Neu**
+- **Synchronisation VORLAGEN** gleicht jetzt auch die Befestigungs-Datenbank ab (Rohrmaterialien, Synonyme, Nennweiten-Zuordnung, Befestigungsabstände, LB-HT-Zuordnung) – als ein Datensatz im Unterordner `befestigungsabstaende`: hochladen, auf anderen Geräten übernehmen, Konflikte (lokal und zentral geändert) mit Auswahl wie bei den Vorlagen.
+- Eine leere Datenbank auf einem Gerät löscht nie den zentralen Stand – sie übernimmt ihn.
+
 ## V10.1.23 · 16.12.2026 · DEV
 Verkettung als Liste mit aufgerundeten Mengen (A-237); Auswahllisten im Dialog „LG/ULG ändern“ (A-238).
 
