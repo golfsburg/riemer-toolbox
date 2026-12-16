@@ -3,6 +3,15 @@
 Leistungsverzeichnisse nach ÖNORM A 2063 mit Materiallisten, Bieterangeboten und ONLV-Export · #ritl_lv
 Neueste Version oben. Versionen ≤ V9.2 nachträglich rekonstruiert (aus `tool_versions` und den Quellen-ZIPs).
 
+## V10.1.22 · 16.12.2026 · DEV
+Gesamtstückliste zeigt ungeklärte Abstände; Leistungsbeschreibungen in Backup und Synchronisation (A-236).
+
+**Neu**
+- **Gesamtstückliste:** Hinweis „n Zeilen „je Abstand“ ungeklärt (m Positionen) – mit 0 gezählt“; ein Klick öffnet Prüfen › Befestigungsabstände mit dem Filter „Abstand ungeklärt“. Die XLSX bekommt dazu eine Hinweiszeile.
+- **Backup VORLAGEN** enthält die geladenen Leistungsbeschreibungen (z. B. LB-HT 014) unverändert, so wie sie aus der ONLB gelesen wurden. Wiederherstellen „Ergänzen“ fügt hinzu bzw. ersetzt gleiche Kennung/Version, „Ersetzen“ übernimmt genau die LB aus dem Backup; ältere Backups ohne LB lassen die vorhandenen unberührt.
+- **OneDrive/SharePoint-Synchronisation VORLAGEN:** Leistungsbeschreibungen sind eigene Datensätze im Unterordner `leistungsbeschreibungen` (hochladen, übernehmen, löschen wie Vorlagen).
+- **Backup-Datenquelle „Ordner“ (B):** zusätzlich je Leistungsbeschreibung eine eigene Datei `LV-ritl_LB_<Kennung-Version>.json` im Ordner – nur bei Änderung geschrieben; fehlt eine LB auf einem Gerät, wird sie aus dem Ordner geholt. Die Ordner-Datei des Backups bleibt dadurch klein; am Server liegen wie bisher keine LB-Daten.
+
 ## V10.1.21 · 16.12.2026 · DEV
 LB-HT-Zuordnung (Positionsnummer → Rohrmaterial/DN) und LB-HT als Copilot-Wissensquelle (A-233).
 
