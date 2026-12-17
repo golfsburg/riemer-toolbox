@@ -3,6 +3,21 @@
 Leistungsverzeichnisse nach ÖNORM A 2063 mit Materiallisten, Bieterangeboten und ONLV-Export · #ritl_lv
 Neueste Version oben. Versionen ≤ V9.2 nachträglich rekonstruiert (aus `tool_versions` und den Quellen-ZIPs).
 
+## V10.1.34 · 17.12.2026 · DEV
+Einmal-Aktion „für alle passenden m-Positionen“ entfernt, Rohrmaterial auch als Wortteil erkannt (A-252).
+
+**Entfernt**
+- Die einmalige Aktion „Befestigungsabstand für alle passenden m-Positionen …“ (V10.1.31) samt „Rückgängig“ und „Alle wieder aus“ ist weg. Der LV-Schalter (V10.1.33) ersetzt sie.
+  - Positionen, die über die alte Aktion eingeschaltet wurden, bleiben „von Hand an“. Die Mengen ändern sich nicht; das alte Kennzeichen wird beim Öffnen still entfernt.
+
+**Geändert**
+- Rohrmaterial-Erkennung findet Synonyme auch als Wortteil, z. B. Kupferrohr, Gussrohr, Edelstahlrohr, Heizungskupferrohr, Trinkwasserkupferrohr, Präzisionsstahlrohre, Stahlrohrleitungen, Edelstahlausführung. PP-Rohr war schon als eigenes Wort erkannt.
+  - Ein Wortteil zählt nur, wenn danach im selben Wort ein Rohr- bzw. Leitungsbegriff folgt (Rohr, Rohre, Rohrleitung, Leitung, Rohrbogen, Ausführung …).
+  - Davor ist nichts erlaubt, ein Fugen-s-Wort (Heizungs-, Präzisions-) oder ein Wasser-Wort (Trinkwasser-, Kaltwasser- …).
+  - Keine Fehltreffer mehr wie Stahlbeton, Stahlträger, Kupferdraht, Gussasphalt, Ausguss oder Gusseisenfuß. „Edelstahlrohr“ wird nie zu „Stahl“.
+  - Der spezifischste Treffer gewinnt: Werkstoffnummer → Norm → Handelsname → Wort, dann der längste Begriff.
+  - Schwache Begriffe (verzinkt …) bleiben auch als Wortteil nur ein Hinweis.
+
 ## V10.1.33 · 17.12.2026 · DEV
 Dauerhafter LV-Schalter „Befestigungsabstand automatisch für alle passenden m-Positionen“ (A-251).
 
