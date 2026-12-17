@@ -3,6 +3,19 @@
 Quelle: `lizenz/admin.html` (Baustein `admin`) und die SQL-Funktionen am Lizenzserver (Baustein `server`: `verify_license`, `admin_theme`).
 Frühere Änderungen am Admin stehen im CHANGELOG des Loaders (`lizenz/CHANGELOG.md`). Neueste Version oben.
 
+## 1.1.6 · 17.12.2026 · Dev (Vorschau, A-249 „Protokoll filtern/blättern/exportieren“)
+**Neu**
+- **Reiter Protokoll:** Filter nach **Kunde/Lizenz, Tool, Ergebnis** (auch „alle Fehler“), **Zeitraum** (Von/Bis, Schnellwahl Heute · 7 Tage · 30 Tage · Alle), **Gerät** (Anfang der Kennung) und **Suche** (E-Mail oder Kunde). Kunde oder Gerät in der Tabelle anklicken = danach filtern.
+- **Weiterblättern:** „Weitere 200 laden“, Anzeige „n von gesamt Einträgen“ (statt fest „Letzte 100 Zugriffe“).
+- **XLSX-Export** aller Einträge der aktuellen Filter (bis 50 000) über den Baustein **ritl-export** (S-27) mit Blatt „Export-Info“ (Filter, Stand).
+- **Mehr Spalten:** E-Mail, Version, Kanal · Edition, Browser · System, Herkunft, Loader, Grund (z. B. „3/3 Geräte belegt“). Erfasst ab dem Server-Stand A-249, ältere Einträge bleiben leer. Keine IP-Adressen, kein Ort.
+- Ergebnisse auf Deutsch (Gerätelimit, Schlüssel ungültig, Anmeldung falsch …), Code im Tooltip und im Export.
+
+**Lizenzserver (Baustein `server`)**
+- Migration **`20261217_a249_license_log`**: `license_log` + Spalten `email`, `channel`, `edition`, `loader`, `client`, `origin`, `reason`; `verify_license_core`, `portal_login`, `license_logout` schreiben sie mit; neue Funktion `_admin_log` (Filter, Blättern, Gesamtzahl) hinter `admin_action('log')`.
+- **Aufbewahrung:** `license_log_aufraeumen(12)` per pg_cron täglich – Einträge älter als 12 Monate werden gelöscht.
+- Edge Function **`license-check` v19**: ergänzt Loader, Browser/OS grob (aus dem User-Agent gekürzt) und Herkunft (Host bzw. „datei“).
+
 ## 1.1.5 · 09.12.2026 · Dev (Vorschau, A-138 / Idee I-010 ① „Direkt-Posting aus SCORE“)
 **Neu**
 - **Vereine › Verein bearbeiten › „Instagram & Facebook (Direkt-Posting)“:** „Mit Meta verbinden“ öffnet die Meta-Anmeldung im eigenen Fenster; danach Facebook-Seite wählen (bei genau einer Seite automatisch). Anzeige: Seite, Instagram-Konto, verbunden seit, Anmeldung gültig bis.
