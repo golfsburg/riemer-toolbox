@@ -3,6 +3,16 @@
 Leistungsverzeichnisse nach ÖNORM A 2063 mit Materiallisten, Bieterangeboten und ONLV-Export · #ritl_lv
 Neueste Version oben. Versionen ≤ V9.2 nachträglich rekonstruiert (aus `tool_versions` und den Quellen-ZIPs).
 
+## V10.1.35 · 17.12.2026 · DEV
+Lüftung: Blechdicke/Ø wie „verz.0,6/200mm“ wird als Ø erkannt (A-252 Nachtrag).
+
+**Neu**
+- Nennweiten-Erkennung versteht die Lüftungs-Schreibweise „Blechdicke/Ø“ in beiden Reihenfolgen: „verz.0,6/200mm“, „0,6 / 200 mm“, „0,6/200“, „200/0,6“ → Ø 200.
+  - Erkannt wird nur, wenn eine Zahl eine Blechdicke mit Komma bis 3 mm ist und die andere ein Ø von 50 bis 2000 mm.
+  - Kein Ø bei Datum (17.12/2026), Brüchen und Zoll (1/2", 3/4 Zoll, 0,6/200"), Mengen und Preisen (2,50/100 Stk, 0,5/100 m), Ketten (0,6/200/300) oder Rechteckmaßen (200/100mm).
+- Bei Wickelfalzrohr, Spiralfalzrohr und Luftleitung gilt der Ø direkt als Nennweite; eine DN-Zuordnung ist nicht nötig.
+- Startvorschlag für Synonyme um „Wickelfalzrohr (Lüftung)“ ergänzt: Wickelfalzrohr, Wickelfalz, Spiralfalzrohr, Luftleitung rund. Abstände sind keine hinterlegt, weil es noch keine Quelle gibt. Ohne Tabellenzeile bzw. ohne Abstandswert meldet das Tool „Abstand offen“ und erfindet keinen Wert.
+
 ## V10.1.34 · 17.12.2026 · DEV
 Einmal-Aktion „für alle passenden m-Positionen“ entfernt, Rohrmaterial auch als Wortteil erkannt (A-252).
 
