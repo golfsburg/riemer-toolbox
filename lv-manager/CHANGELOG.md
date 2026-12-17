@@ -3,6 +3,19 @@
 Leistungsverzeichnisse nach ÖNORM A 2063 mit Materiallisten, Bieterangeboten und ONLV-Export · #ritl_lv
 Neueste Version oben. Versionen ≤ V9.2 nachträglich rekonstruiert (aus `tool_versions` und den Quellen-ZIPs).
 
+## V10.1.29 · 17.12.2026 · DEV
+KI-Antwort aus Datei und per Drag & Drop, LG/ULG klappbar, Filter und Prüftreffer-Markierung, schärfere Rohrmaterial-Erkennung (A-246).
+
+**Neu**
+- **KI-Analyse (Prüfen) und KI-Import (Positionen › Importe):** Antwort per eingefügtem JSON-Block, über „Aus Datei (.json/.txt)“ (auch mehrere Dateien) oder per Drag & Drop einer .json/.txt-Datei ins Antwortfeld. Mehrere JSON-Blöcke bzw. Teile – auch reine JSON-Dateien ohne ```-Rahmen – werden zusammengeführt.
+- **Positionen: LG und ULG klappbar** (Pfeil in der Gruppenzeile); der Zustand wird gemerkt, „Alles auf/zu“ wirkt mit.
+- **Positionen: Filter „nur mit Materialliste“** und **„nur markierte“** (reine Ansicht).
+- **Prüftreffer markieren:** Prüfen › Treffer › „Treffer markieren“ markiert die angezeigten Treffer als Positionsmerkmal (ersetzt die bisherige Markierung, „Markierung aufheben“). Markierte Positionen tragen ein Lesezeichen; im Angebot filtert „Nur markierte Positionen“ Angebot und Exporte.
+
+**Behoben**
+- **Rohrmaterial-Erkennung (Befestigungsabstand):** „C-Stahl Pressrohr DN 20 … verzinkt“ ergab „mehrere Rohrmaterialien: Stahlrohr (Gewinde), C-Stahl (Pressrohr)“. Ursache: das Synonym „verzinkt“ (ebenso „schwarz“, „nahtlos“) bei Stahlrohr (Gewinde) – Oberflächen-/Herstellmerkmale wurden wie Materialbegriffe gewertet. Jetzt haben Synonyme eine **Gewichtung stark/schwach**: nur starke Begriffe bestimmen das Material, der **Kurztext gewinnt vor dem Langtext**; schwache Begriffe erscheinen nur als Hinweis, wenn kein starker greift. Die zentrale Tabelle wird beim Laden migriert (verzinkt, feuerverzinkt, schwarz, nahtlos, schallgedämmt … = schwach), es wird nichts gelöscht; Spalte „Gewichtung“ in der Synonym-Tabelle und im XLSX.
+- Ablegen einer Datei auf eine Drop-Zone (KI-Antwortfeld, Box „Importe“, Preisliste) öffnet nicht mehr zusätzlich den allgemeinen Import-Assistenten.
+
 ## V10.1.28 · 16.12.2026 · DEV
 Positionsmenge mit Nachkommastellen; Befestigungsabstand je Position mit sofortiger Mengenanzeige (A-245).
 
