@@ -3,6 +3,12 @@
 Leistungsverzeichnisse nach ÖNORM A 2063 mit Materiallisten, Bieterangeboten und ONLV-Export · #ritl_lv
 Neueste Version oben. Versionen ≤ V9.2 nachträglich rekonstruiert (aus `tool_versions` und den Quellen-ZIPs).
 
+## V10.1.38 · 17.12.2026 · DEV
+Positions-Modal: Scrollen über den ganzen Inhalt (Peter 17.12., A-254).
+
+**Behoben**
+- Im Bearbeiten-Modal von LG/ULG/Position scrollte das Mausrad bzw. Wischen nur am Rand, nicht über Eingabefeldern, Auswahllisten, Textfeldern und der Materialtabelle. Jetzt scrollt der ganze Inhaltsbereich; die Seite dahinter bleibt gesperrt.
+
 ## V10.1.37 · 17.12.2026 · DEV
 Positionen: LG, ULG und Position werden im Modal bearbeitet statt in der aufklappenden Box (A-254).
 
