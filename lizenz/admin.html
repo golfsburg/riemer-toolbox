@@ -6,7 +6,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<meta name="ritl-admin" content="1.1.6">
+<meta name="ritl-admin" content="1.1.7">
 <title>Lizenz-Admin – RIEMER Toolbox</title>
 <script>
   /* Theme vor dem ersten Zeichnen setzen (kein Aufblitzen) */
@@ -77,6 +77,12 @@
   .p-warn{background:color-mix(in srgb,var(--alt-orange) 16%,transparent);color:var(--warn-tx)}
   .p-bad{background:color-mix(in srgb,var(--danger) 16%,transparent);color:var(--bad-tx)}
   .p-arch{background:var(--surface-muted);color:var(--ink-2,var(--ink))}
+  /* A-250 Nutzer je Lizenz */
+  .lu-add{display:grid;grid-template-columns:2fr 90px 2fr auto;gap:8px;align-items:end;margin-top:8px}
+  @media (max-width:640px){.lu-add{grid-template-columns:1fr 1fr}}
+  .lu-add label{margin:0 0 4px}
+  #lu-rows td{vertical-align:middle}#lu-rows td.mono,#lu-rows td:first-child{white-space:nowrap}#lu-rows .acts{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+  #lu-key{margin-top:12px;padding:16px}
   /* A-249 Protokoll: Filterleiste, Nachladen */
   .lgf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px 12px;margin:0 0 8px}
   .lgf label{margin:0 0 4px}
@@ -538,6 +544,24 @@
         <div><label>Status</label><label class="chk" style="margin-top:8px"><input type="checkbox" name="active" checked> Lizenz aktiv</label></div>
       </div>
       <label for="lf-note">Notiz</label><input id="lf-note" name="note" placeholder="z. B. Rechnung 2026-041">
+      <div id="lu-box" class="hide">
+      <div class="sect"><h3>Nutzer · eigener Schlüssel</h3><span class="hint">je Person (E-Mail) ein eigener Schlüssel mit eigenem Gerätelimit – Tools, Kanal, Edition und Ablauf gelten aus dieser Lizenz. Wird sofort gesichert, unabhängig von „Speichern“.</span></div>
+      <div class="wrap"><table data-rz="lic-users">
+        <thead><tr><th>E-Mail</th><th>Schlüssel</th><th>Geräte</th><th>Zuletzt</th><th>Status</th><th>Notiz</th><th></th></tr></thead>
+        <tbody id="lu-rows"></tbody>
+      </table></div>
+      <div class="lu-add">
+        <div><label for="lu-email">Neuer Nutzer · E-Mail</label><input id="lu-email" type="email" autocomplete="off" spellcheck="false" placeholder="max@firma.at"></div>
+        <div><label for="lu-max">Geräte</label><input id="lu-max" type="number" min="1" max="99" value="2"></div>
+        <div><label for="lu-note">Notiz</label><input id="lu-note" autocomplete="off"></div>
+        <div><button type="button" class="b pri" id="lu-add">+ Nutzer anlegen</button></div>
+      </div>
+      <p class="hint" id="lu-hint">Die E-Mail muss zur E-Mail-Liste der Lizenz passen. Der Hauptschlüssel bleibt für alle Adressen der Lizenz gültig.</p>
+      <div id="lu-key" class="keybox hide" role="status">
+        <div class="hint" id="lu-key-lbl">Schlüssel</div>
+        <div class="keyline"><div class="mono" id="lu-key-val"></div><button class="ib" id="lu-key-copy" type="button" aria-label="Schlüssel kopieren" title="Kopieren"></button><button class="ib" id="lu-key-x" type="button" aria-label="Schlüssel ausblenden" title="Ausblenden">✕</button></div>
+      </div>
+      </div>
       <div class="sect"><h3>Tools</h3><label class="chk"><input type="checkbox" name="all"> <b>Alle Tools</b>&nbsp;– auch künftige</label></div>
       <div class="wrap"><table class="ttab" data-rz="dlg-tools">
         <thead><tr><th></th><th>Tool</th><th>Kanal</th><th>Edition</th><th>Bekommt</th><th>Ordner B</th></tr></thead>
@@ -1956,7 +1980,7 @@
             '<button class="ib" data-a="copykey" data-id="' + l.id + '" aria-label="Schlüssel kopieren" title="Kopieren">' + COPY + "</button></span>") + "</td>" +
         "<td>" + toolTags(l) + "</td>" +
         "<td>" + (l.expires_at ? fmtD(l.expires_at) : "unbefristet") + "</td>" +
-        "<td>" + l.devices + " / " + l.max_devices + "</td>" +
+        "<td>" + l.devices + " / " + l.max_devices + luCount(l.id) + "</td>" +
         "<td>" + dqCell(l) + "</td>" +
         "<td>" + fmtDT(l.last_use) + "</td>" +
         "<td>" + status(l) + "</td>" +
@@ -1977,8 +2001,83 @@
   function load() {
     return Promise.all([api("list"), api("typ_list")]).then(function (a) {
       var r = a[0]; state.typ = a[1].ok ? (a[1].typ || {}) : null; state.typen = a[1].ok && a[1].typen ? a[1].typen : null;
-      if (r.ok) { state.licenses = r.licenses; state.tools = r.tools; renderAll(); loadClubs(); relLoad(); } return r; });
+      if (r.ok) { state.licenses = r.licenses; state.tools = r.tools; renderAll(); loadClubs(); relLoad(); luLoad(); } return r; });
   }
+  /* ── Nutzer je Lizenz (A-250): eigener Schlüssel + eigenes Gerätelimit ── */
+  var LU = { list: [], lic: null };
+  function luApi(op, d) { d = d || {}; d.user_op = op; return api("update", d); }
+  function luLoad() {
+    return luApi("list").then(function (r) {
+      if (!r.ok || !Array.isArray(r.users)) return;
+      LU.list = r.users; renderAll(); if (LU.lic) luRender();
+    });
+  }
+  function luCount(id) {
+    var n = LU.list.filter(function (u) { return u.license_id === id; }).length;
+    return n ? '<br><span class="hint">' + n + (n === 1 ? " Nutzer" : " Nutzer") + "</span>" : "";
+  }
+  function luOpen(l) {
+    LU.lic = l; $("lu-box").classList.toggle("hide", !l); luKey(null);
+    $("lu-email").value = ""; $("lu-note").value = ""; $("lu-max").value = 2;
+    if (l) luRender();
+  }
+  function luRender() {
+    var id = LU.lic && LU.lic.id, rows = LU.list.filter(function (u) { return u.license_id === id; });
+    $("lu-rows").innerHTML = rows.map(function (u) {
+      return '<tr data-uid="' + esc(u.id) + '"><td>' + esc(u.email) + '</td><td class="mono">' + esc(masked(u.key_hint)) + "</td>" +
+        "<td>" + (u.devices || 0) + " / " + '<input type="number" min="1" max="99" value="' + (u.max_devices | 0) + '" data-lu="max" aria-label="Max. Geräte ' + esc(u.email) + '" style="width:64px;padding:4px 6px">' + "</td>" +
+        "<td>" + (u.last_seen ? fmtDT(u.last_seen) : "–") + "</td>" +
+        '<td><span class="pill ' + (u.active ? "p-ok" : "p-bad") + '">' + (u.active ? "aktiv" : "gesperrt") + "</span></td>" +
+        "<td>" + esc(u.note || "") + "</td>" +
+        '<td><div class="acts"><button type="button" class="ib" data-lu="reveal" title="Schlüssel anzeigen" aria-label="Schlüssel anzeigen">' + EYE + "</button>" +
+        '<button type="button" class="b" data-lu="rekey" title="Neuen Schlüssel erzeugen – der alte gilt sofort nicht mehr">Neu</button>' +
+        '<button type="button" class="b" data-lu="free" title="Alle Geräte dieses Nutzers freigeben">Geräte frei</button>' +
+        '<button type="button" class="b" data-lu="toggle">' + (u.active ? "Sperren" : "Entsperren") + "</button>" +
+        '<button type="button" class="b dan" data-lu="del" title="Nutzer löschen">Löschen</button></div></td></tr>';
+    }).join("") || '<tr><td colspan="7" class="hint">Noch keine Nutzer – alle melden sich mit dem Hauptschlüssel an.</td></tr>';
+  }
+  function luKey(k, lbl) {
+    $("lu-key").classList.toggle("hide", !k);
+    $("lu-key-val").textContent = k || ""; $("lu-key-lbl").textContent = lbl || "Schlüssel";
+  }
+  var LU_ERR = { email_not_allowed: "Die E-Mail passt nicht zur E-Mail-Liste der Lizenz.", email_exists: "Für diese E-Mail gibt es schon einen Nutzer.",
+    invalid_email: "Bitte eine gültige E-Mail eingeben.", not_found: "Nutzer nicht gefunden." };
+  function luRes(r) { if (!r.ok && LU_ERR[r.error]) toast(LU_ERR[r.error]); return r; }
+  $("lu-add").addEventListener("click", function () {
+    if (!LU.lic) return;
+    var em = $("lu-email").value.trim().toLowerCase();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { toast(LU_ERR.invalid_email); $("lu-email").focus(); return; }
+    var b = this; b.disabled = true;
+    luApi("create", { license_id: LU.lic.id, email: em, max_devices: Number($("lu-max").value) || 2, note: $("lu-note").value.trim() }).then(luRes).then(function (r) {
+      b.disabled = false; if (!r.ok) return;
+      $("lu-email").value = ""; $("lu-note").value = "";
+      luKey(r.key, "Neuer Schlüssel für " + em + " – jetzt kopieren und weitergeben (später über 👁 abrufbar):");
+      toast("Nutzer angelegt ✓"); luLoad();
+    });
+  });
+  ["lu-email", "lu-note", "lu-max"].forEach(function (id) { $(id).addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); $("lu-add").click(); } }); });
+  $("lu-key-copy").innerHTML = COPY;
+  $("lu-key-copy").addEventListener("click", function () { copyText($("lu-key-val").textContent, "Schlüssel kopiert ✓"); });
+  $("lu-key-x").addEventListener("click", function () { luKey(null); });
+  $("lu-rows").addEventListener("change", function (e) {
+    var inp = e.target.closest("input[data-lu='max']"); if (!inp) return;
+    var uid = inp.closest("tr").dataset.uid, v = Number(inp.value);
+    if (!(v >= 1)) return;
+    luApi("update", { user_id: uid, max_devices: v }).then(luRes).then(function (r) { if (r.ok) { toast("Gerätelimit gespeichert ✓"); luLoad(); } });
+  });
+  $("lu-rows").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-lu]"); if (!b) return;
+    var uid = b.closest("tr").dataset.uid, u = LU.list.filter(function (x) { return x.id === uid; })[0]; if (!u) return;
+    var a = b.dataset.lu, p;
+    if (a === "reveal") p = luApi("reveal", { user_id: uid }).then(luRes).then(function (r) { if (r.ok) luKey(r.key, "Schlüssel von " + u.email + ":"); return null; });
+    else if (a === "rekey") { if (!confirm("Neuen Schlüssel für " + u.email + " erzeugen?\n\nDer bisherige Schlüssel gilt sofort nicht mehr; angemeldete Geräte bleiben.")) return;
+      p = luApi("rekey", { user_id: uid }).then(luRes).then(function (r) { if (r.ok) luKey(r.key, "Neuer Schlüssel für " + u.email + " – jetzt kopieren und weitergeben:"); return r; }); }
+    else if (a === "free") { if (!confirm("Alle Geräte von " + u.email + " freigeben?")) return; p = luApi("free", { user_id: uid }); }
+    else if (a === "toggle") p = luApi("update", { user_id: uid, active: !u.active });
+    else if (a === "del") { if (!confirm("Nutzer " + u.email + " löschen?\n\nSein Schlüssel gilt sofort nicht mehr, seine Geräte werden freigegeben.")) return; p = luApi("delete", { user_id: uid }); }
+    if (p) p.then(function (r) { if (r && r.ok) luLoad(); });
+  });
+
   /* ── Protokoll (A-249): Filter, Nachladen, XLSX ── */
   var LG = { rows: [], total: null, results: [], busy: false, seq: 0 };
   var LG_RES = { ok: "ok", logout: "Abmelden", invalid_key: "Schlüssel ungültig", invalid_login: "Anmeldung falsch", email_required: "E-Mail fehlt",
@@ -2014,7 +2113,7 @@
     var ce = [g.channel, g.edition && g.edition !== "standard" ? g.edition : ""].filter(Boolean).join(" · ");
     return "<tr><td>" + fmtDT(g.created_at) + "</td>" +
       "<td>" + (g.license_id ? '<button type="button" class="lgk" data-lgf="lic" data-v="' + esc(g.license_id) + '" title="Nach dieser Lizenz filtern">' + esc(g.customer || "–") + "</button>" : esc(g.customer || "–")) + "</td>" +
-      "<td>" + esc(g.email || "–") + '</td><td class="mono">' + esc(g.tool_id || "–") + '</td><td class="mono">' + esc(g.version || "–") + "</td>" +
+      "<td>" + esc(g.email || "–") + (g.user_id ? ' <span class="pill p-arch" title="Anmeldung mit eigenem Nutzer-Schlüssel' + (g.user_email ? " (" + esc(g.user_email) + ")" : "") + '">Nutzer</span>' : "") + '</td><td class="mono">' + esc(g.tool_id || "–") + '</td><td class="mono">' + esc(g.version || "–") + "</td>" +
       "<td>" + esc(ce || "–") + '</td><td class="mono">' + (g.device ? '<button type="button" class="lgk" data-lgf="dev" data-v="' + esc(g.device) + '" title="Nach diesem Gerät filtern">' + esc(g.device) + "</button>" : "–") + "</td>" +
       "<td>" + esc(g.client || "–") + "</td><td>" + esc(g.origin || "–") + '</td><td class="mono">' + esc(g.loader || "–") + "</td>" +
       '<td><span class="pill ' + cls + '" title="' + esc(g.result) + '">' + esc(lgResName(g.result)) + '</span></td><td class="lg-why">' + esc(g.reason || "") + "</td></tr>";
@@ -2112,12 +2211,12 @@
             var d = g.created_at ? new Date(g.created_at) : null;
             return [d ? lgIso(d) : "", d ? d.toLocaleTimeString("de-AT", { hour: "2-digit", minute: "2-digit", second: "2-digit" }) : "", g.customer || "", g.email || "",
               g.tool_id || "", g.version || "", g.channel || "", g.edition || "", g.device || "", g.client || "", g.origin || "", g.loader || "",
-              lgResName(g.result), g.result || "", g.reason || "", g.license_id || "", g.id];
+              lgResName(g.result), g.result || "", g.reason || "", g.user_id ? "Nutzer" + (g.user_email ? " " + g.user_email : "") : "Hauptschlüssel", g.license_id || "", g.id];
           });
           return { cols: [{ h: "Datum", w: 11, t: "d" }, { h: "Uhrzeit", w: 9 }, { h: "Kunde", w: 26 }, { h: "E-Mail", w: 28 }, { h: "Tool", w: 18 },
             { h: "Version", w: 10 }, { h: "Kanal", w: 8 }, { h: "Edition", w: 10 }, { h: "Gerät", w: 10 }, { h: "Browser · System", w: 20 },
             { h: "Herkunft", w: 20 }, { h: "Loader", w: 8 }, { h: "Ergebnis", w: 18 }, { h: "Ergebnis (Code)", w: 18 }, { h: "Grund", w: 24 },
-            { h: "Lizenz-ID", w: 38 }, { h: "Eintrag", w: 9, t: "n" }], rows: rows };
+            { h: "Schlüssel", w: 26 }, { h: "Lizenz-ID", w: 38 }, { h: "Eintrag", w: 9, t: "n" }], rows: rows };
         } }]; } });
     return true;
   }
@@ -2192,6 +2291,7 @@
     $("lic-title").textContent = l ? "Lizenz bearbeiten: " + l.customer : "Neue Lizenz";
     $("lic-save").textContent = l ? "Speichern" : "Lizenz erzeugen"; $("lic-save").classList.remove("hide");
     $("newkey").classList.add("hide");
+    luOpen(l || null);
     lf.customer.value = l ? l.customer : ""; lf.email.value = l ? emList(l.email).join("\n") : ""; emCheck();
     lf.note.value = l ? (l.note || "") : "";
     lf.expires_at.value = l && l.expires_at ? l.expires_at.slice(0, 10) : "";

@@ -3,6 +3,17 @@
 Quelle: `lizenz/admin.html` (Baustein `admin`) und die SQL-Funktionen am Lizenzserver (Baustein `server`: `verify_license`, `admin_theme`).
 Frühere Änderungen am Admin stehen im CHANGELOG des Loaders (`lizenz/CHANGELOG.md`). Neueste Version oben.
 
+## 1.1.7 · 17.12.2026 · Dev (Vorschau, A-250 „eigener Schlüssel je Nutzer“)
+**Neu**
+- **Lizenz-Dialog › „Nutzer · eigener Schlüssel“:** je Person (E-Mail) ein eigener Schlüssel mit **eigenem Gerätelimit** (Standard 2). Tools, Kanal, Edition und Ablauf gelten aus der Lizenz; der **Hauptschlüssel bleibt** für alle Adressen der Lizenz gültig.
+- Nutzer **anlegen** (E-Mail muss zur E-Mail-Liste der Lizenz passen; Schlüssel wird angezeigt + Kopieren), **👁 anzeigen**, **Neu** (alter Schlüssel sofort ungültig), **Geräte frei**, **Sperren/Entsperren**, **Löschen**, Gerätelimit direkt in der Tabelle ändern. Wird sofort gesichert.
+- Lizenzliste: „n Nutzer“ unter den Geräten. Protokoll: Kennzeichen **Nutzer** an der E-Mail, im XLSX Spalte „Schlüssel“ (Hauptschlüssel / Nutzer …).
+
+**Lizenzserver (Baustein `server`)**
+- Migration **`20261217_a250_license_users`**: Tabelle `license_users` (RLS an, nur service_role), `license_devices.user_id`, `license_log.user_id`; `_check_license` erkennt Nutzer-Schlüssel (E-Mail muss genau passen), `_register_device` zählt Nutzergeräte gegen das Nutzerlimit und Hauptschlüssel-Geräte wie bisher; Admin-Funktion `_admin_users` (über `admin_action('update', { user_op })` – die Admin-Edge-Function bleibt unverändert). Rückweg-SQL liegt im privaten Repo.
+- Edge Function **`license-check` v20**: Wasserzeichen auch bei Nutzer-Schlüsseln (Lizenz-ID der Eltern-Lizenz).
+- Loader, myTOOLBOX und Tools unverändert.
+
 ## 1.1.6 · 17.12.2026 · Dev (Vorschau, A-249 „Protokoll filtern/blättern/exportieren“)
 **Neu**
 - **Reiter Protokoll:** Filter nach **Kunde/Lizenz, Tool, Ergebnis** (auch „alle Fehler“), **Zeitraum** (Von/Bis, Schnellwahl Heute · 7 Tage · 30 Tage · Alle), **Gerät** (Anfang der Kennung) und **Suche** (E-Mail oder Kunde). Kunde oder Gerät in der Tabelle anklicken = danach filtern.
