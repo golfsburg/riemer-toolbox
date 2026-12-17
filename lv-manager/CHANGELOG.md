@@ -3,6 +3,12 @@
 Leistungsverzeichnisse nach ÖNORM A 2063 mit Materiallisten, Bieterangeboten und ONLV-Export · #ritl_lv
 Neueste Version oben. Versionen ≤ V9.2 nachträglich rekonstruiert (aus `tool_versions` und den Quellen-ZIPs).
 
+## V10.1.36 · 17.12.2026 · DEV
+Startvorschlag: vorhandenes Material „Wickelfalzrohr“ wird genutzt statt doppelt angelegt (A-252).
+
+**Behoben**
+- „Synonym-Vorschlag“ erkennt ein vorhandenes Material jetzt auch ohne Klammerzusatz, z. B. „Wickelfalzrohr“ für „Wickelfalzrohr (Lüftung)“. Die Synonyme landen beim vorhandenen Material, ein zweites wird nicht angelegt. Dort gilt der Ø direkt als Nennweite.
+
 ## V10.1.35 · 17.12.2026 · DEV
 Lüftung: Blechdicke/Ø wie „verz.0,6/200mm“ wird als Ø erkannt (A-252 Nachtrag).
 
