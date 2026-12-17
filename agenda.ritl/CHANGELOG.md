@@ -4,6 +4,12 @@ Meetings planen (TIMING.ritl) und Präsentationen aus Abschnitten zusammenstelle
 Bis V3.8.11 hieß das Tool **PPTX.ritl** (Tool-ID `pptx-ritl`).
 Neueste Version oben. Ältere Versionen siehe Admin › Tools › Versionen (Tabelle `tool_versions`); dieser CHANGELOG beginnt mit V2.9.
 
+## V3.10.2 · 17.12.2026 · DEV
+**Neu**
+- **Zielgruppen-Präsentationen (DECK › 03 Ausgabe):** Mit „+ Präsentation“ legst du benannte Folienauswahlen an (z. B. „Kurzfassung Vorstand“). Über „Folien …“ wählst du per Klick, welche Folien der erzeugten PPTX dazugehören (Deckblatt, Inhaltsverzeichnis, Datenfolien und Inhaltsfolien; Abschnitts-Agenden gehören zum Inhaltsverzeichnis). Die Auswahlen landen in der PPTX als PowerPoint-*Benutzerdefinierte Bildschirmpräsentation* (Bildschirmpräsentation › Benutzerdefinierte Bildschirmpräsentation) und werden im Projekt (`.agenda.ritl`) gespeichert.
+- **Start-Link auf Folien:** Je Auswahl optional eine Schaltfläche „► Name“ auf dem Deckblatt oder im Inhaltsverzeichnis, die in der Bildschirmpräsentation genau diese Auswahl startet – wahlweise mit Rückkehr zur Ausgangsfolie.
+- Hinweis: volle Unterstützung nur in PowerPoint für Windows und Mac; PowerPoint im Web, Keynote und Google Slides zeigen Auswahlen bzw. Start-Links nicht oder nur eingeschränkt.
+
 ## V3.10.1 · 15.12.2026 · DEV
 **Geändert**
 - Dev-Folgeversion nach der Freigabe-Fassung V3.10 (Stabil): Inhalt wie V3.10, nur Versionsnummer – Ausgangspunkt für die weitere Entwicklung.
