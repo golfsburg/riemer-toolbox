@@ -3,6 +3,17 @@
 Leistungsverzeichnisse nach ÖNORM A 2063 mit Materiallisten, Bieterangeboten und ONLV-Export · #ritl_lv
 Neueste Version oben. Versionen ≤ V9.2 nachträglich rekonstruiert (aus `tool_versions` und den Quellen-ZIPs).
 
+## V10.1.31 · 17.12.2026 · DEV
+Befestigungsabstand für alle passenden m-Positionen, Handwerte in die Vorlage, Guss 1,5 m (A-248, Nachtrag A-247).
+
+**Neu**
+- **Prüfen › Befestigungsabstände › „Befestigungsabstand für alle passenden m-Positionen …“:** Vorschau aller Positionen in m mit eindeutig erkanntem Rohrmaterial und Abstand aus der Vorlage – je Position Material/DN, Abstand, Befestigungspunkte und die Mengen der Materialzeilen vorher → nachher; nicht passende (mehrdeutig, keine DN, kein Rohrmaterial) mit Grund. Positionen mit Abstand von Hand bleiben immer unverändert, einzeln abgeschaltete nur mit eigener Rückfrage. Anwenden nach Bestätigung, **Rückgängig** und **Alle wieder aus** (nur die über den Sammelschalter eingeschalteten).
+- **Abstand von Hand → „In Vorlage übernehmen“:** übernimmt Rohrmaterial, DN bzw. Außen-Ø und den Abstand nach Vorschau in die zentrale Abstandstabelle; ein bestehender Vorlagenwert wird nur nach Rückfrage (alt → neu) überschrieben. Quelle: „Manuelle Eingabe in LV-Position (Name, JJJJMMTT-HH:MM)“, Bemerkung LV und Positionsnummer. Läuft über die OneDrive/SharePoint-Synchronisation VORLAGEN wie die übrige Tabelle.
+
+**Geändert**
+- Eine Zeile genau für eine DN (DN von = DN bis) geht vor einer Bereichszeile.
+- **Guss DIN EN 877** (Hilti-Tabelle): 1,5 m für DN 40–600 (Peter 17.12.), Hinweis „1,5–2,0 m je nach Hersteller; jede Rohrlänge mindestens 2× abstützen, zusätzlich jedes Formstück – festgelegt 1,5 m“. „Ergänzen“ füllt bisher offene Guss-Zeilen nach.
+
 ## V10.1.30 · 17.12.2026 · DEV
 Befestigungsabstände aus der Hilti-Tabelle 4.53/4.54 als bestätigbarer Vorschlag (A-247).
 
