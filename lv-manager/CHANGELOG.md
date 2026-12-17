@@ -3,6 +3,19 @@
 Leistungsverzeichnisse nach ÖNORM A 2063 mit Materiallisten, Bieterangeboten und ONLV-Export · #ritl_lv
 Neueste Version oben. Versionen ≤ V9.2 nachträglich rekonstruiert (aus `tool_versions` und den Quellen-ZIPs).
 
+## V10.1.30 · 17.12.2026 · DEV
+Befestigungsabstände aus der Hilti-Tabelle 4.53/4.54 als bestätigbarer Vorschlag (A-247).
+
+**Neu**
+- **VORLAGEN › Befestigungsabstände › „Hilti-Tabelle 4.53/4.54“:** Vorschlag aus dem Hilti-Katalog „Rohrleitungen: Masse, Gewichte, Befestigungsabstände“ (max. Stützabstand, Richtwerte – Angaben der Rohrhersteller beachten): 15 Tabellen mit 282 Zeilen (Stahl EN 10255/10220, Edelstahl EN 10296/10312, Kupfer EN 1057, Guss EN 877, PVC-U DIN 8062, PP SDR 17,6, PE 100 SDR 17, Geberit Mapress Edelstahl/C-Stahl, Geberit Mepla, Uponor Unipipe MLC, Rehau RAUPEX, Rehau RAUTITAN stabil). Vorschau je Tabelle (neue Materialien, Abstände, Nennweiten, Synonyme, Hinweise), wahlweise **Ergänzen** oder **Ersetzen** (nur die Materialien der Tabelle), Übernahme erst nach Bestätigung.
+- Bestehende Rohrmaterialien werden genutzt; neu angelegt nur, wo die Tabelle eigene Werte hat (Stahlrohr EN 10220, Edelstahl dünnwandig EN 10312, Geberit Mapress Edelstahl, Uponor Unipipe MLC, Rehau RAUTITAN stabil). Nennweiten-Zuordnung DN ↔ Außen-Ø je Material, Synonyme für Normen und Systemnamen (Markennamen nur eindeutig, z. B. „Mapress C-Stahl“, nicht „Mapress“ allein).
+- **Abstand auch je Außen-Ø:** neue Spalte „Ø mm“ in der Abstandstabelle (und im XLSX „Außen-Ø mm“); nennt der Text genau einen Außendurchmesser (z. B. „Ø 54“, „22 × 1,5“), gilt die Zeile dieses Ø – auch ohne DN.
+- Unklare Stellen werden nicht geraten: „⚠ prüfen“ (EN 10220 Ø 32 = 4,25 m; Kupfer DN 50 und DN 125 doppelt gedruckt – bei DN-Angabe mehrdeutig), Guss EN 877 „offen“ (1,5–2,0 m je Hersteller) – angezeigt als „Abstand offen“ statt einer Rechnung.
+- Abstandstabelle nach Material filterbar.
+
+**Geändert**
+- Rohrmaterial-Erkennung: spezifische Begriffe gewinnen in der Reihenfolge Werkstoffnummer → Norm → Handelsname → Wort (z. B. „Stahlrohr … EN 10220“ → Stahlrohr EN 10220).
+
 ## V10.1.29 · 17.12.2026 · DEV
 KI-Antwort aus Datei und per Drag & Drop, LG/ULG klappbar, Filter und Prüftreffer-Markierung, schärfere Rohrmaterial-Erkennung (A-246).
 
