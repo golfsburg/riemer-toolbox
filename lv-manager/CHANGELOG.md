@@ -3,6 +3,243 @@
 Leistungsverzeichnisse nach ÖNORM A 2063 mit Materiallisten, Bieterangeboten und ONLV-Export · #ritl_lv
 Neueste Version oben. Versionen ≤ V9.2 nachträglich rekonstruiert (aus `tool_versions` und den Quellen-ZIPs).
 
+## V10.1.38 · 17.12.2026 · DEV
+Positions-Modal: Scrollen über den ganzen Inhalt (Peter 17.12., A-254).
+
+**Behoben**
+- Im Bearbeiten-Modal von LG/ULG/Position scrollte das Mausrad bzw. Wischen nur am Rand, nicht über Eingabefeldern, Auswahllisten, Textfeldern und der Materialtabelle. Jetzt scrollt der ganze Inhaltsbereich; die Seite dahinter bleibt gesperrt.
+
+## V10.1.37 · 17.12.2026 · DEV
+Positionen: LG, ULG und Position werden im Modal bearbeitet statt in der aufklappenden Box (A-254).
+
+**Geändert**
+- Ein Klick auf eine LG-, ULG- oder Positionszeile öffnet den Bearbeiten-Inhalt in einem Modal. Die Liste bleibt kompakt.
+  - Im Modal ist alles wie bisher in der Box: Einordnung, Texte, Mengen, Materialblatt, Befestigungsabstand, KI-Kennwerte, Vorlage, Entfernen.
+  - Das Modal sperrt die Seite dahinter (Overlay-Sperre). Auf dem Handy läuft es im Vollbild.
+- **Speichern** übernimmt und schließt. **Schließen**, ✕ und Esc schließen direkt, solange nichts geändert ist.
+  - Bei ungespeicherten Änderungen kommt eine Rückfrage. „Verwerfen“ stellt den Stand beim Öffnen wieder her, auch die LG/ULG-Texte.
+- **Vor/Zurück** (‹ ›, Alt+← / Alt+→) springt zur vorigen bzw. nächsten Position in der Listenreihenfolge, bei LG/ULG zur vorigen bzw. nächsten Gruppe. Änderungen bleiben dabei übernommen.
+- Die Klapp-Pfeile von LG und ULG klappen weiterhin die Gruppe ein und aus; sie öffnen kein Modal.
+- „Zur Position“ aus Prüfen öffnet das Modal der Position.
+- „Position hinzufügen“ öffnet die neue Position gleich im Modal. Verwerfen entfernt sie wieder.
+
+## V10.1.36 · 17.12.2026 · DEV
+Startvorschlag: vorhandenes Material „Wickelfalzrohr“ wird genutzt statt doppelt angelegt (A-252).
+
+**Behoben**
+- „Synonym-Vorschlag“ erkennt ein vorhandenes Material jetzt auch ohne Klammerzusatz, z. B. „Wickelfalzrohr“ für „Wickelfalzrohr (Lüftung)“. Die Synonyme landen beim vorhandenen Material, ein zweites wird nicht angelegt. Dort gilt der Ø direkt als Nennweite.
+
+## V10.1.35 · 17.12.2026 · DEV
+Lüftung: Blechdicke/Ø wie „verz.0,6/200mm“ wird als Ø erkannt (A-252 Nachtrag).
+
+**Neu**
+- Nennweiten-Erkennung versteht die Lüftungs-Schreibweise „Blechdicke/Ø“ in beiden Reihenfolgen: „verz.0,6/200mm“, „0,6 / 200 mm“, „0,6/200“, „200/0,6“ → Ø 200.
+  - Erkannt wird nur, wenn eine Zahl eine Blechdicke mit Komma bis 3 mm ist und die andere ein Ø von 50 bis 2000 mm.
+  - Kein Ø bei Datum (17.12/2026), Brüchen und Zoll (1/2", 3/4 Zoll, 0,6/200"), Mengen und Preisen (2,50/100 Stk, 0,5/100 m), Ketten (0,6/200/300) oder Rechteckmaßen (200/100mm).
+- Bei Wickelfalzrohr, Spiralfalzrohr und Luftleitung gilt der Ø direkt als Nennweite; eine DN-Zuordnung ist nicht nötig.
+- Startvorschlag für Synonyme um „Wickelfalzrohr (Lüftung)“ ergänzt: Wickelfalzrohr, Wickelfalz, Spiralfalzrohr, Luftleitung rund. Abstände sind keine hinterlegt, weil es noch keine Quelle gibt. Ohne Tabellenzeile bzw. ohne Abstandswert meldet das Tool „Abstand offen“ und erfindet keinen Wert.
+
+## V10.1.34 · 17.12.2026 · DEV
+Einmal-Aktion „für alle passenden m-Positionen“ entfernt, Rohrmaterial auch als Wortteil erkannt (A-252).
+
+**Entfernt**
+- Die einmalige Aktion „Befestigungsabstand für alle passenden m-Positionen …“ (V10.1.31) samt „Rückgängig“ und „Alle wieder aus“ ist weg. Der LV-Schalter (V10.1.33) ersetzt sie.
+  - Positionen, die über die alte Aktion eingeschaltet wurden, bleiben „von Hand an“. Die Mengen ändern sich nicht; das alte Kennzeichen wird beim Öffnen still entfernt.
+
+**Geändert**
+- Rohrmaterial-Erkennung findet Synonyme auch als Wortteil, z. B. Kupferrohr, Gussrohr, Edelstahlrohr, Heizungskupferrohr, Trinkwasserkupferrohr, Präzisionsstahlrohre, Stahlrohrleitungen, Edelstahlausführung. PP-Rohr war schon als eigenes Wort erkannt.
+  - Ein Wortteil zählt nur, wenn danach im selben Wort ein Rohr- bzw. Leitungsbegriff folgt (Rohr, Rohre, Rohrleitung, Leitung, Rohrbogen, Ausführung …).
+  - Davor ist nichts erlaubt, ein Fugen-s-Wort (Heizungs-, Präzisions-) oder ein Wasser-Wort (Trinkwasser-, Kaltwasser- …).
+  - Keine Fehltreffer mehr wie Stahlbeton, Stahlträger, Kupferdraht, Gussasphalt, Ausguss oder Gusseisenfuß. „Edelstahlrohr“ wird nie zu „Stahl“.
+  - Der spezifischste Treffer gewinnt: Werkstoffnummer → Norm → Handelsname → Wort, dann der längste Begriff.
+  - Schwache Begriffe (verzinkt …) bleiben auch als Wortteil nur ein Hinweis.
+
+## V10.1.33 · 17.12.2026 · DEV
+Dauerhafter LV-Schalter „Befestigungsabstand automatisch für alle passenden m-Positionen“ (A-251).
+
+**Neu**
+- Prüfen › Befestigungsabstände: Schalter je LV. Er wird im LV gespeichert und geht damit in Backup und Sync mit.
+- Bei eingeschaltetem Schalter rechnet jede passende Position automatisch mit Befestigungsabstand. Das gilt auch für neue, geänderte und importierte Positionen.
+  - Passend heißt: Einheit m/lfm, Rohrmaterial eindeutig und Abstand aus der Vorlage.
+  - Passt eine Position nicht mehr (z. B. Einheit auf Stk geändert), fällt sie automatisch wieder heraus.
+- Kennzeichnung **„automatisch (LV-Schalter)“** am Positions-Schalter und in der Prüfen-Tabelle.
+- Einschalten zeigt zuerst eine Vorschau: Material/DN, Abstand, Punkte, Mengen vorher → nachher. Positionen, die nicht automatisch rechnen, sind mit Grund aufgelistet.
+- Ausschalten zeigt eine Liste mit den Mengen vorher → nachher und fragt nach. Danach rechnen nur die automatisch eingeschalteten Positionen wieder ohne Abstand.
+
+**Geändert**
+- Ein Abstand von Hand gewinnt immer: Die Position rechnet mit dem Handwert.
+- Eine einzeln abgeschaltete Position bleibt aus. Die Ausnahme wird gemerkt und ist mit „Wieder automatisch“ zurücknehmbar.
+- Einzeln eingeschaltete Positionen bleiben an.
+- Angebot, Gesamtstückliste und Exporte rechnen mit genau denselben Mengen.
+- Die einmalige Aktion „für alle passenden m-Positionen …“ (V10.1.31) wird bei eingeschaltetem LV-Schalter ausgeblendet. „Rückgängig“ und „Alle wieder aus“ bleiben für den Altbestand.
+
+## V10.1.32 · 17.12.2026 · DEV
+Hilti-Tabelle 4.53/4.54: Druckfehler korrigiert (Peter 17.12., A-248 Nachtrag).
+
+**Geändert**
+- Korrigierte Werte (Bemerkung „korrigiert – Peter 17.12. (Hilti-Druck: …)“): Stahlrohr EN 10220 Ø 32,0 = 3,25 m (gedruckt 4,25); Kupfer EN 1057 Ø 64 ohne DN, 4,00 m (gedruckt DN 50 – DN 50 ist damit eindeutig Ø 54 / 3,50 m); Kupfer Ø 159 = DN 150, 5,00 m (gedruckt DN 125). Guss EN 877: „festgelegt – Peter 17.12.“ 1,5 m. Keine ⚠-Zeilen mehr.
+- „Hilti-Tabelle 4.53/4.54“ mit „Ergänzen“ auf eine schon übernommene Tabelle: die korrigierten Zeilen erscheinen in der Vorschau als **„geändert (alt → neu)“** und werden nach Bestätigung aktualisiert (inkl. Nennweiten-Zuordnung). Zeilen, die jemand selbst geändert hat, werden nie überschrieben, sondern als „selbst geändert – nicht überschrieben“ gemeldet.
+
+## V10.1.31 · 17.12.2026 · DEV
+Befestigungsabstand für alle passenden m-Positionen, Handwerte in die Vorlage, Guss 1,5 m (A-248, Nachtrag A-247).
+
+**Neu**
+- **Prüfen › Befestigungsabstände › „Befestigungsabstand für alle passenden m-Positionen …“:** Vorschau aller Positionen in m mit eindeutig erkanntem Rohrmaterial und Abstand aus der Vorlage – je Position Material/DN, Abstand, Befestigungspunkte und die Mengen der Materialzeilen vorher → nachher; nicht passende (mehrdeutig, keine DN, kein Rohrmaterial) mit Grund. Positionen mit Abstand von Hand bleiben immer unverändert, einzeln abgeschaltete nur mit eigener Rückfrage. Anwenden nach Bestätigung, **Rückgängig** und **Alle wieder aus** (nur die über den Sammelschalter eingeschalteten).
+- **Abstand von Hand → „In Vorlage übernehmen“:** übernimmt Rohrmaterial, DN bzw. Außen-Ø und den Abstand nach Vorschau in die zentrale Abstandstabelle; ein bestehender Vorlagenwert wird nur nach Rückfrage (alt → neu) überschrieben. Quelle: „Manuelle Eingabe in LV-Position (Name, JJJJMMTT-HH:MM)“, Bemerkung LV und Positionsnummer. Läuft über die OneDrive/SharePoint-Synchronisation VORLAGEN wie die übrige Tabelle.
+
+**Geändert**
+- Eine Zeile genau für eine DN (DN von = DN bis) geht vor einer Bereichszeile.
+- **Guss DIN EN 877** (Hilti-Tabelle): 1,5 m für DN 40–600 (Peter 17.12.), Hinweis „1,5–2,0 m je nach Hersteller; jede Rohrlänge mindestens 2× abstützen, zusätzlich jedes Formstück – festgelegt 1,5 m“. „Ergänzen“ füllt bisher offene Guss-Zeilen nach.
+
+## V10.1.30 · 17.12.2026 · DEV
+Befestigungsabstände aus der Hilti-Tabelle 4.53/4.54 als bestätigbarer Vorschlag (A-247).
+
+**Neu**
+- **VORLAGEN › Befestigungsabstände › „Hilti-Tabelle 4.53/4.54“:** Vorschlag aus dem Hilti-Katalog „Rohrleitungen: Masse, Gewichte, Befestigungsabstände“ (max. Stützabstand, Richtwerte – Angaben der Rohrhersteller beachten): 15 Tabellen mit 282 Zeilen (Stahl EN 10255/10220, Edelstahl EN 10296/10312, Kupfer EN 1057, Guss EN 877, PVC-U DIN 8062, PP SDR 17,6, PE 100 SDR 17, Geberit Mapress Edelstahl/C-Stahl, Geberit Mepla, Uponor Unipipe MLC, Rehau RAUPEX, Rehau RAUTITAN stabil). Vorschau je Tabelle (neue Materialien, Abstände, Nennweiten, Synonyme, Hinweise), wahlweise **Ergänzen** oder **Ersetzen** (nur die Materialien der Tabelle), Übernahme erst nach Bestätigung.
+- Bestehende Rohrmaterialien werden genutzt; neu angelegt nur, wo die Tabelle eigene Werte hat (Stahlrohr EN 10220, Edelstahl dünnwandig EN 10312, Geberit Mapress Edelstahl, Uponor Unipipe MLC, Rehau RAUTITAN stabil). Nennweiten-Zuordnung DN ↔ Außen-Ø je Material, Synonyme für Normen und Systemnamen (Markennamen nur eindeutig, z. B. „Mapress C-Stahl“, nicht „Mapress“ allein).
+- **Abstand auch je Außen-Ø:** neue Spalte „Ø mm“ in der Abstandstabelle (und im XLSX „Außen-Ø mm“); nennt der Text genau einen Außendurchmesser (z. B. „Ø 54“, „22 × 1,5“), gilt die Zeile dieses Ø – auch ohne DN.
+- Unklare Stellen werden nicht geraten: „⚠ prüfen“ (EN 10220 Ø 32 = 4,25 m; Kupfer DN 50 und DN 125 doppelt gedruckt – bei DN-Angabe mehrdeutig), Guss EN 877 „offen“ (1,5–2,0 m je Hersteller) – angezeigt als „Abstand offen“ statt einer Rechnung.
+- Abstandstabelle nach Material filterbar.
+
+**Geändert**
+- Rohrmaterial-Erkennung: spezifische Begriffe gewinnen in der Reihenfolge Werkstoffnummer → Norm → Handelsname → Wort (z. B. „Stahlrohr … EN 10220“ → Stahlrohr EN 10220).
+
+## V10.1.29 · 17.12.2026 · DEV
+KI-Antwort aus Datei und per Drag & Drop, LG/ULG klappbar, Filter und Prüftreffer-Markierung, schärfere Rohrmaterial-Erkennung (A-246).
+
+**Neu**
+- **KI-Analyse (Prüfen) und KI-Import (Positionen › Importe):** Antwort per eingefügtem JSON-Block, über „Aus Datei (.json/.txt)“ (auch mehrere Dateien) oder per Drag & Drop einer .json/.txt-Datei ins Antwortfeld. Mehrere JSON-Blöcke bzw. Teile – auch reine JSON-Dateien ohne ```-Rahmen – werden zusammengeführt.
+- **Positionen: LG und ULG klappbar** (Pfeil in der Gruppenzeile); der Zustand wird gemerkt, „Alles auf/zu“ wirkt mit.
+- **Positionen: Filter „nur mit Materialliste“** und **„nur markierte“** (reine Ansicht).
+- **Prüftreffer markieren:** Prüfen › Treffer › „Treffer markieren“ markiert die angezeigten Treffer als Positionsmerkmal (ersetzt die bisherige Markierung, „Markierung aufheben“). Markierte Positionen tragen ein Lesezeichen; im Angebot filtert „Nur markierte Positionen“ Angebot und Exporte.
+
+**Behoben**
+- **Rohrmaterial-Erkennung (Befestigungsabstand):** „C-Stahl Pressrohr DN 20 … verzinkt“ ergab „mehrere Rohrmaterialien: Stahlrohr (Gewinde), C-Stahl (Pressrohr)“. Ursache: das Synonym „verzinkt“ (ebenso „schwarz“, „nahtlos“) bei Stahlrohr (Gewinde) – Oberflächen-/Herstellmerkmale wurden wie Materialbegriffe gewertet. Jetzt haben Synonyme eine **Gewichtung stark/schwach**: nur starke Begriffe bestimmen das Material, der **Kurztext gewinnt vor dem Langtext**; schwache Begriffe erscheinen nur als Hinweis, wenn kein starker greift. Die zentrale Tabelle wird beim Laden migriert (verzinkt, feuerverzinkt, schwarz, nahtlos, schallgedämmt … = schwach), es wird nichts gelöscht; Spalte „Gewichtung“ in der Synonym-Tabelle und im XLSX.
+- Ablegen einer Datei auf eine Drop-Zone (KI-Antwortfeld, Box „Importe“, Preisliste) öffnet nicht mehr zusätzlich den allgemeinen Import-Assistenten.
+
+## V10.1.28 · 16.12.2026 · DEV
+Positionsmenge mit Nachkommastellen; Befestigungsabstand je Position mit sofortiger Mengenanzeige (A-245).
+
+**Behoben**
+- **Positionsmenge exakt:** Die Positionsliste zeigt die Menge genau wie in der Position – mit Nachkommastellen, ohne Rundung (z. B. 12,50 m, 0,75 h, 1.234,56 m). Ursache: Das Feld „LV-Menge“ war als ganze Zahl angelegt und rundete beim Bearbeiten, die Liste rundete zusätzlich. Das Feld nimmt jetzt Dezimalwerte (12,5 oder 1.234,56). Ebenso exakt: Angebot (Positionszeile, XLS-Zahlenformat), TXT-Formblatt, Kopie einer Position, ONLV-Ausgabe (lvmenge ohne Rundung) und die Angebots-ONLV-Rechnung.
+
+**Geändert**
+- **Befestigungsabstand je Position:** Der Schalter sitzt über der Materialtabelle und gilt für die ganze Position und alle Materialzeilen – Befestigungspunkte = aufrunden(LV-Menge lfm ÷ Abstand), jede Materialzeile × Menge je Punkt. Keine Einstellung mehr je Materialzeile (auch in Positionsvorlagen ein Schalter je Vorlage).
+- **Sofort sichtbar beim Einschalten:** Abstand mit Quelle (Abstandstabelle mit Material/DN oder von Hand), Anzahl der Befestigungspunkte und je Materialzeile die tatsächliche Menge („je Punkt → 10 Stk“). Ist der Abstand ungeklärt (⚠/✗), steht dort klar der Hinweis statt einer 0.
+- **Abstand von Hand** je Position möglich (gilt vor der Abstandstabelle).
+- **Altbestand:** Positionen, bei denen „je Abstand“ an einzelnen Materialzeilen gesetzt war, werden beim Laden auf die Position gehoben; galt es nur für einen Teil der Zeilen, erscheint ein Hinweis zum Prüfen der Mengen je Befestigungspunkt.
+
+## V10.1.27 · 16.12.2026 · DEV
+KI-Import von Ausschreibungs-LVs aus PDF oder Excel mit Copilot (A-244, Idee I-074 ②).
+
+**Neu**
+- **Positionen › Importe › KI-Import:** „Prompt kopieren“ und „Agent-Anleitung kopieren“ für einen eigenen Copilot-Agenten „RIEMER LV-Import“ (Agent Builder). Copilot liest das LV – ÖNORM-gegliedert (LG/ULG/Pos) oder mit freier Nummerierung – wörtlich ein: Nummer, Kurztext, Langtext, Menge, Einheit, Textpositionen, Materiallisten, LG/ULG-Überschriften und die Fundstelle (Seite/Zeile). Regeln: Texte wörtlich, nichts erfinden, Unklares markieren.
+- **Festes Antwortformat** `RIEMER-LV-IMPORT` Version 1, auch in mehreren Teilen; das Tool prüft die Antwort und meldet Fehler klar (kein JSON, fehlerhaft, ohne Positionen, falsche Version, Antwort des falschen Agenten).
+- **Vorschau vor der Übernahme:** Struktur, Positionen mit neuer und ursprünglicher Nummer, Menge/Einheit, Material, Fundstelle und Warnungen (Menge oder Einheit fehlt, doppelte bzw. im LV schon vorhandene Nummer, unklare Struktur, Hinweise von Copilot).
+- **Übernahme erst nach Bestätigung** – in dieses LV (Positionen anhängen) oder als neues Ausschreibungs-LV im Projekt. Freie Nummern: LG/ULG-Vorschlag aus der Nummer (z. B. „2.1.4“ → 02.01.04) oder alle in eine Sammel-LG (Vorgabe 90). Die Nummer im LV bleibt an der Position gespeichert und ist im Positionseditor sichtbar („Nr. im LV“).
+- Agent-Anleitung und Prompt liegen versioniert auch als Datei im Repo (`ki/lv-import-anleitung.md`).
+
+## V10.1.26 · 16.12.2026 · DEV
+Reiter Positionen: Box „Importe“, Drop-Zone auch für Materialpakete (A-243).
+
+**Geändert**
+- **Box „Importe“** im Reiter Positionen: „PMSE mehrere Lösungen – XLSX“ und „Positionen aus Excel einfügen“ stehen nebeneinander (mobil untereinander) in einer aufklappbaren Box; der Zustand wird gemerkt. Die Drop-Zone ist deutlich kleiner.
+- **Drop-Zone erkennt die Datei:** ein Materialpaket (Blatt „Typen“) geht an den Materialpaket-Import (Vorschau wie bisher, nur im Ausschreibungs-LV eines Projekts), jede andere XLSX an den PMSE-Import. In Vorlagen-LVs gibt es bei einem Materialpaket einen Hinweis statt eines Imports. Die Importe selbst sind unverändert.
+
+## V10.1.25 · 16.12.2026 · DEV
+Keine Preise im Ausschreibungs-LV (A-240).
+
+**Behoben**
+- Im Ausschreibungs-LV (und in Vorlagen-LVs) zeigte die Positionsliste die Spalte „GP-Gesamt [EUR]“ mit Beträgen, sobald eine Kundenpreisliste geladen war – das LV rechnete dafür mit der ersten Kundenpreisliste. Preise gibt es jetzt nur noch im Bieterangebot.
+- Die Kennzahl „Artikel in Preisliste“ im Reiter Positionen ist im LV durch „Positionen mit Materialliste“ ersetzt.
+- Reiter Export: „HTML Angebot“ und „XLS Angebot“ (Ausgaben mit Preisen) werden nur noch im Bieterangebot angeboten.
+- Die Daten bleiben unverändert; das LV-Formblatt (TXT) behält wie bisher die leeren Preisfelder für den Bieter.
+
+## V10.1.24 · 16.12.2026 · DEV
+Befestigungsabstände in der OneDrive/SharePoint-Synchronisation VORLAGEN (A-239).
+
+**Neu**
+- **Synchronisation VORLAGEN** gleicht jetzt auch die Befestigungs-Datenbank ab (Rohrmaterialien, Synonyme, Nennweiten-Zuordnung, Befestigungsabstände, LB-HT-Zuordnung) – als ein Datensatz im Unterordner `befestigungsabstaende`: hochladen, auf anderen Geräten übernehmen, Konflikte (lokal und zentral geändert) mit Auswahl wie bei den Vorlagen.
+- Eine leere Datenbank auf einem Gerät löscht nie den zentralen Stand – sie übernimmt ihn.
+
+## V10.1.23 · 16.12.2026 · DEV
+Verkettung als Liste mit aufgerundeten Mengen (A-237); Auswahllisten im Dialog „LG/ULG ändern“ (A-238).
+
+**Geändert**
+- **Gesamtstückliste › Verkettung:** je Artikel eine Zeile `Artikelnummer#Menge` untereinander (statt „; “), Mengen immer auf ganze Zahlen aufgerundet – auch Längen-Artikel in m (z. B. 13,75 m → 14); Rechenrauschen wird vorher abgefangen (12,0000001 → 12). Gleiche Artikelnummer wird vor dem Aufrunden zusammengefasst. Gilt für das Textfeld, „Verkettung kopieren“ und die XLSX (dort je Artikel eine eigene Zeile unter „Verkettung“).
+- **Dialog „LG/ULG ändern“:** Ziel-LG und Ziel-ULG mit Auswahllisten wie im Positionseditor (LB Haustechnik bzw. ULG 00–50/90), oben ergänzt um die LG/ULG dieses LV mit ihren Überschriften; die ULG-Liste richtet sich nach der gewählten LG. Eine neue Nummer lässt sich weiter eintippen. Bei einer bestehenden LG/ULG sind die Überschrift-Felder vorbelegt; geändert wird eine Überschrift nur, wenn man sie ändert.
+
+## V10.1.22 · 16.12.2026 · DEV
+Gesamtstückliste zeigt ungeklärte Abstände; Leistungsbeschreibungen in Backup und Synchronisation (A-236).
+
+**Neu**
+- **Gesamtstückliste:** Hinweis „n Zeilen „je Abstand“ ungeklärt (m Positionen) – mit 0 gezählt“; ein Klick öffnet Prüfen › Befestigungsabstände mit dem Filter „Abstand ungeklärt“. Die XLSX bekommt dazu eine Hinweiszeile.
+- **Backup VORLAGEN** enthält die geladenen Leistungsbeschreibungen (z. B. LB-HT 014) unverändert, so wie sie aus der ONLB gelesen wurden. Wiederherstellen „Ergänzen“ fügt hinzu bzw. ersetzt gleiche Kennung/Version, „Ersetzen“ übernimmt genau die LB aus dem Backup; ältere Backups ohne LB lassen die vorhandenen unberührt.
+- **OneDrive/SharePoint-Synchronisation VORLAGEN:** Leistungsbeschreibungen sind eigene Datensätze im Unterordner `leistungsbeschreibungen` (hochladen, übernehmen, löschen wie Vorlagen).
+- **Backup-Datenquelle „Ordner“ (B):** zusätzlich je Leistungsbeschreibung eine eigene Datei `LV-ritl_LB_<Kennung-Version>.json` im Ordner – nur bei Änderung geschrieben; fehlt eine LB auf einem Gerät, wird sie aus dem Ordner geholt. Die Ordner-Datei des Backups bleibt dadurch klein; am Server liegen wie bisher keine LB-Daten.
+
+## V10.1.21 · 16.12.2026 · DEV
+LB-HT-Zuordnung (Positionsnummer → Rohrmaterial/DN) und LB-HT als Copilot-Wissensquelle (A-233).
+
+**Neu**
+- **VORLAGEN › Befestigungsabstände › LB-HT-Zuordnung** (startet leer, im Backup VORLAGEN, Blatt „LB-HT-Zuordnung“ im XLSX-Export/-Import): LB-HT-Nummer bzw. Bereich (LG, ULG, Grundtext oder Folgeposition) → Rohrmaterial, optional DN und Produktbereich. Der längste passende Bereich gewinnt; gleich lange Bereiche mit verschiedenen Werten gelten als mehrdeutig (⚠, keine Rechnung). Nummern werden vereinheitlicht (61.2.3a → 61.02.03A).
+- **„Aus LB-HT vorschlagen“:** liest eine geladene LB-HT (VORLAGEN › Leistungsbeschreibungen, ONLB) und schlägt über eure Synonyme Rohrmaterialien je ULG bzw. Grundtext vor – Vorschau, Übernahme nur nach Bestätigung, vorhandene Einträge bleiben. Gespeichert wird nur Nummer → Material; die LB-HT-Texte bleiben unverändert.
+- **Kennwert-Quelle „LB-HT“:** Reihenfolge Hand → Vorlage → LB-HT → Text → Copilot.
+- **LB-HT-Nummer je Position:** beim ONLV-Import einer Ausschreibung auf Basis LB-HT automatisch (nicht bei frei formulierten Z-Positionen), beim Einfügen aus einer geladenen LB-HT ebenso; im Kennwerte-Feld (Position, Prüfen › Befestigungsabstände) sichtbar und änderbar.
+
+**Geändert**
+- KI-Analyse: Agent-Anleitung nennt die LB-HT-Standardtexte als optionale Wissensquelle und das Feld `lbht`; das Copilot-Paket hat die Spalte „LB-HT-Nr.“. Der Abgleich vergleicht `lbht` mit der LB-HT-Nummer der Position: gleich → „✓ LB-HT“, abweichend → Hinweis „⚠ LB-HT weicht ab“. Antwortformat bleibt Version 1.
+
+## V10.1.20 · 16.12.2026 · DEV
+Befestigungsabstände je Rohrmaterial und Nennweite, Synonyme, Materialzeile „je Abstand“ (A-232, Idee I-075).
+
+**Neu**
+- **VORLAGEN › Befestigungsabstände** (fester Ordner, zentral für alle LVs, im Backup VORLAGEN): vier Tabellen zum Bearbeiten – **Rohrmaterialien**, **Synonyme** (ein Begriff gehört nur einem Material; Doppel werden beim Speichern abgelehnt), **Nennweiten-Zuordnung** (Außendurchmesser bzw. Zoll → DN je Material) und **Befestigungsabstände** (Material, DN von, DN bis, Abstand m, Quelle). Abstände und Nennweiten starten leer.
+- **XLSX-Export und -Import** mit je einem Blatt pro Tabelle; beim Import ersetzt jedes vorhandene Blatt seine Tabelle, Konflikte werden vor dem Übernehmen gemeldet und übersprungen.
+- **„Synonym-Vorschlag“** lädt einen Startvorschlag (11 Rohrmaterialien mit Begriffen, keine Maße) nur nach Vorschau und Bestätigung; vorhandene oder widersprüchliche Begriffe werden übersprungen.
+- **Materialzeile „je Abstand“** (Schalter neben der Menge, auch in Positionsvorlagen): Stück = aufrunden(LV-Menge lfm ÷ Befestigungsabstand) × Menge je Position, ohne Zuschlag. Die Menge der Zeile ist die Stückzahl je Befestigungspunkt (normal 1).
+- **Kennwerte je Position** (Rohrmaterial, Nennweite) aus einer erweiterbaren Quellen-Liste: Hand → Vorlage → Text (Kurz- und Langtext über die Synonyme) → Copilot-Kennwerte aus der KI-Analyse; Hand gewinnt. Erkennung: normalisiert, längster Treffer, Werkstoffnummer vor Wort, auch in zusammengesetzten Wörtern (z. B. „Kupferrohr“); Nennweiten DN 50, DN50, Ø 54, d 63, 54×1,5, 2", 1 1/2". LB-HT ist als Quelle vorbereitet, aber noch nicht aktiv.
+- **Status je Position** ✓ erkannt · ✎ von Hand · ⚠ mehrdeutig · ✗ fehlt. Bei ⚠/✗ wird nie gerechnet: die Zeile ist rot, ohne Preis und ohne Menge in der Gesamtstückliste.
+- **Prüfen › Befestigungsabstände:** alle Positionen mit „je Abstand“, Filter „Abstand ungeklärt“, Rohrmaterial/DN von Hand setzen, „Begriff als Synonym“ zuordnen, Rechenweg (z. B. 23 lfm ÷ 2,5 m → 10 Stk) und „Zur Position“.
+- Positionseditor: Kennwerte-Feld über der Materialtabelle, sobald eine Zeile „je Abstand“ rechnet; Positionsvorlagen haben eigene Kennwerte (Rohrmaterial, DN).
+
+**Geändert**
+- Angebot und Gesamtstückliste rechnen „je Abstand“ mit derselben Regel; im Angebot steht unter der Menge „je 2,5 m → 10 Stk“ bzw. „Abstand ungeklärt“.
+- KI-Analyse: Beim Einlesen der Antwort werden Copilot-Kennwerte (Rohrmaterial, DN) je Position gemerkt.
+
+## V10.1.19 · 16.12.2026 · DEV
+KI-Analyse: Kennwerte und LB-HT im Antwortformat, Anzeige in der Treffer-Zeile (A-231, Nachtrag).
+
+**Geändert**
+- **Antwortformat (bleibt Version 1)** je Treffer optional: `vorlage` (Id einer Positionsvorlage, leer erlaubt), `kennwerte` mit `rohrmaterial`, `dn` (beide wörtlich aus dem LV-Text), `abstand_m`, `feuerwiderstand`, `untergrund` – nur wenn sie im Text stehen, nichts erfinden – und `lbht` (LB-HT-Positionsnummer, auf die sich Copilot stützt). Prompt und Agent-Anleitung beschreiben die Felder.
+- Die Treffer-Zeile zeigt vorhandene Kennwerte, Vorlage und LB-HT als Hinweis; für den Abgleich werden sie nicht verwendet. Unbekannte Felder in der Antwort werden toleriert.
+
+## V10.1.18 · 16.12.2026 · DEV
+KI-Analyse: Antwortformat für eine spätere Ausbaustufe vorbereitet (A-231, Nachtrag).
+
+**Geändert**
+- Das Antwortformat der KI-Analyse kennt zwei optionale Felder je Treffer: **„vorlage“** (später: Id einer Positionsvorlage aus einer mitgegebenen Liste) und **„kennwerte“** (später: z. B. DN, Abstand, EI, Untergrund). Sie werden gelesen, leer gelassen bzw. vorerst ignoriert; Prompt und Agent-Anleitung nennen sie. Das Format bleibt Version 1 – bestehende Agenten und Antworten funktionieren weiter.
+
+## V10.1.17 · 16.12.2026 · DEV
+Box „KI-Analyse“ im Reiter Prüfen – Copilot findet Hilti-relevante Positionen, das Tool gleicht mit dem Angebot ab (A-231, Idee I-074 ①).
+
+**Neu**
+- **Reiter Prüfen › KI-Analyse** (Ausschreibungs-LV und Bieterangebot) mit Hinweis: Der Copilot-Agent „RIEMER LV-Prüfung“ findet Positionen für Dübel, Schienen, Schellen und Brandschutz im ganzen LV; der Abgleich passiert im Tool ohne KI.
+- **„Copilot-Paket erstellen“:** XLSX mit allen Positionen (Pos.-Nr., LG/ULG mit Bezeichnung, Kurztext, gekürzter Langtext, Menge, Einheit) und einem Blatt „Anleitung“ mit dem Prompt – ohne Preise und Kundendaten. Große LVs werden in Teile geteilt („Positionen je Datei“, Vorgabe 400).
+- **„Prompt kopieren“ und „Agent-Anleitung kopieren“** (Name, Beschreibung, Anweisungen, Antwortformat, Starter-Prompts für den Agent Builder in Microsoft 365 Copilot); beides aufklappbar in der Box. Prompt, Agent-Anleitung und Antwortformat sind gemeinsam versioniert (Version 1).
+- **„Antwort einlesen“:** JSON-Block aus Copilot einfügen oder als Datei laden; fehlerhafte Antworten werden klar gemeldet (kein JSON-Block, JSON fehlerhaft, abweichende Version). Positionsnummern werden auch ohne führende Nullen erkannt; unbekannte Nummern werden gemeldet.
+- **Abgleich in drei Gruppen:** „Fehlt im Angebot“ (relevant, noch ohne Materialliste), „Im Angebot, aber unvollständig“ (weiterer Produktbereich oder Artikel aus der Kundenpreisliste), „Schon im Angebot“. Positionen mit Material, die Copilot nicht nennt, stehen als Hinweis. „Zur Position“ springt in die Position.
+- **Übernahme per Häkchen** (im Ausschreibungs-LV): vorgeschlagene Artikel werden gegen die Kundenpreisliste geprüft – vorausgewählt sind nur Artikel aus der Kundenpreisliste; „nicht in Kundenpreisliste“ ist markiert und nur bewusst übernehmbar. Übernommene Artikel kommen als Materialzeile in die Position.
+- Kein Netzwerkaufruf an Copilot; die LV-Daten gehen nur in das firmeneigene Copilot.
+
+## V10.1.16 · 16.12.2026 · DEV
+Eine Stück/Länge-Regel für Angebot und Gesamtstückliste (A-230).
+
+**Behoben**
+- **Materialzeile mit Länge und Einheit Stück** (Stk/St/PC oder leer – z. B. aus Einfügen, XLSX/CSV oder von Hand): Die Länge gilt als **mm je Stück**. Das Angebot rechnet Menge × Länge in mm und rechnet in die Preiseinheit um (z. B. 2 Stk × 500 mm = 1 m × 20 €/m = 20 €) – vorher Menge × Länge als „Stück“ (1000 × EP). In der Spalte Länge steht dann „Länge als mm gerechnet“. Die Gesamtstückliste zählt genauso.
+- **Konsole/Gewindebolzen:** auch in der Gesamtstückliste immer in Stück (Länge wird nicht gerechnet) – wie im Angebot.
+- Angebot und Gesamtstückliste nutzen dafür eine gemeinsame Regel. Unverändert bleiben Gewindestangen (Stangenlogik), Zeilen mit Längeneinheit (mm/cm/m) und Materialpaket-Zeilen mit „Länge nur Angabe“.
+
 ## V10.1.15 · 16.12.2026 · DEV
 Materialpaket: Kurztext und Langtext aus Revit übernehmen (A-229).
 
