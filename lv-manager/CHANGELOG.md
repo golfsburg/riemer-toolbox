@@ -3,6 +3,25 @@
 Leistungsverzeichnisse nach ÖNORM A 2063 mit Materiallisten, Bieterangeboten und ONLV-Export · #ritl_lv
 Neueste Version oben. Versionen ≤ V9.2 nachträglich rekonstruiert (aus `tool_versions` und den Quellen-ZIPs).
 
+## V10.1.33 · 17.12.2026 · DEV
+Dauerhafter LV-Schalter „Befestigungsabstand automatisch für alle passenden m-Positionen“ (A-251).
+
+**Neu**
+- Prüfen › Befestigungsabstände: Schalter je LV. Er wird im LV gespeichert und geht damit in Backup und Sync mit.
+- Bei eingeschaltetem Schalter rechnet jede passende Position automatisch mit Befestigungsabstand. Das gilt auch für neue, geänderte und importierte Positionen.
+  - Passend heißt: Einheit m/lfm, Rohrmaterial eindeutig und Abstand aus der Vorlage.
+  - Passt eine Position nicht mehr (z. B. Einheit auf Stk geändert), fällt sie automatisch wieder heraus.
+- Kennzeichnung **„automatisch (LV-Schalter)“** am Positions-Schalter und in der Prüfen-Tabelle.
+- Einschalten zeigt zuerst eine Vorschau: Material/DN, Abstand, Punkte, Mengen vorher → nachher. Positionen, die nicht automatisch rechnen, sind mit Grund aufgelistet.
+- Ausschalten zeigt eine Liste mit den Mengen vorher → nachher und fragt nach. Danach rechnen nur die automatisch eingeschalteten Positionen wieder ohne Abstand.
+
+**Geändert**
+- Ein Abstand von Hand gewinnt immer: Die Position rechnet mit dem Handwert.
+- Eine einzeln abgeschaltete Position bleibt aus. Die Ausnahme wird gemerkt und ist mit „Wieder automatisch“ zurücknehmbar.
+- Einzeln eingeschaltete Positionen bleiben an.
+- Angebot, Gesamtstückliste und Exporte rechnen mit genau denselben Mengen.
+- Die einmalige Aktion „für alle passenden m-Positionen …“ (V10.1.31) wird bei eingeschaltetem LV-Schalter ausgeblendet. „Rückgängig“ und „Alle wieder aus“ bleiben für den Altbestand.
+
 ## V10.1.32 · 17.12.2026 · DEV
 Hilti-Tabelle 4.53/4.54: Druckfehler korrigiert (Peter 17.12., A-248 Nachtrag).
 
