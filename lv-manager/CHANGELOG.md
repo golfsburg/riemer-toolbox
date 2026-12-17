@@ -3,6 +3,13 @@
 Leistungsverzeichnisse nach ÖNORM A 2063 mit Materiallisten, Bieterangeboten und ONLV-Export · #ritl_lv
 Neueste Version oben. Versionen ≤ V9.2 nachträglich rekonstruiert (aus `tool_versions` und den Quellen-ZIPs).
 
+## V10.1.32 · 17.12.2026 · DEV
+Hilti-Tabelle 4.53/4.54: Druckfehler korrigiert (Peter 17.12., A-248 Nachtrag).
+
+**Geändert**
+- Korrigierte Werte (Bemerkung „korrigiert – Peter 17.12. (Hilti-Druck: …)“): Stahlrohr EN 10220 Ø 32,0 = 3,25 m (gedruckt 4,25); Kupfer EN 1057 Ø 64 ohne DN, 4,00 m (gedruckt DN 50 – DN 50 ist damit eindeutig Ø 54 / 3,50 m); Kupfer Ø 159 = DN 150, 5,00 m (gedruckt DN 125). Guss EN 877: „festgelegt – Peter 17.12.“ 1,5 m. Keine ⚠-Zeilen mehr.
+- „Hilti-Tabelle 4.53/4.54“ mit „Ergänzen“ auf eine schon übernommene Tabelle: die korrigierten Zeilen erscheinen in der Vorschau als **„geändert (alt → neu)“** und werden nach Bestätigung aktualisiert (inkl. Nennweiten-Zuordnung). Zeilen, die jemand selbst geändert hat, werden nie überschrieben, sondern als „selbst geändert – nicht überschrieben“ gemeldet.
+
 ## V10.1.31 · 17.12.2026 · DEV
 Befestigungsabstand für alle passenden m-Positionen, Handwerte in die Vorlage, Guss 1,5 m (A-248, Nachtrag A-247).
 
