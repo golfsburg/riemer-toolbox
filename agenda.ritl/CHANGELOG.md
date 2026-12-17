@@ -4,6 +4,13 @@ Meetings planen (TIMING.ritl) und Präsentationen aus Abschnitten zusammenstelle
 Bis V3.8.11 hieß das Tool **PPTX.ritl** (Tool-ID `pptx-ritl`).
 Neueste Version oben. Ältere Versionen siehe Admin › Tools › Versionen (Tabelle `tool_versions`); dieser CHANGELOG beginnt mit V2.9.
 
+## V3.10.3 · 17.12.2026 · DEV
+**Neu**
+- **Zielgruppen-Präsentationen aus einer PPTX übernehmen:** Lädst du eine PowerPoint-Datei, die schon benutzerdefinierte Bildschirmpräsentationen enthält, übernimmt DECK sie samt ihren Folien in „Zielgruppen-Präsentationen“. Das gilt auch beim Einlesen bzw. Ziehen in die Bibliothek und beim Öffnen einer vom Tool erzeugten PPTX. Gleichnamige Auswahlen werden um die Folien ergänzt. Deckblatt und Inhaltsverzeichnis zählen dazu, wenn die Auswahl mit der ersten Folie der Datei beginnt.
+
+**Behoben**
+- **Gespeicherte Zielgruppen-Präsentationen beim Wiederöffnen einer erzeugten PPTX:** Ohne mitgenommene Quell-Präsentationen erschienen sie mit 0 Folien. Jetzt zeigen sie auf die Folien der geöffneten PPTX.
+
 ## V3.10.2 · 17.12.2026 · DEV
 **Neu**
 - **Zielgruppen-Präsentationen (DECK › 03 Ausgabe):** Mit „+ Präsentation“ legst du benannte Folienauswahlen an (z. B. „Kurzfassung Vorstand“). Über „Folien …“ wählst du per Klick, welche Folien der erzeugten PPTX dazugehören (Deckblatt, Inhaltsverzeichnis, Datenfolien und Inhaltsfolien; Abschnitts-Agenden gehören zum Inhaltsverzeichnis). Die Auswahlen landen in der PPTX als PowerPoint-*Benutzerdefinierte Bildschirmpräsentation* (Bildschirmpräsentation › Benutzerdefinierte Bildschirmpräsentation) und werden im Projekt (`.agenda.ritl`) gespeichert.
