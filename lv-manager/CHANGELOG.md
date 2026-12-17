@@ -3,6 +3,20 @@
 Leistungsverzeichnisse nach ÖNORM A 2063 mit Materiallisten, Bieterangeboten und ONLV-Export · #ritl_lv
 Neueste Version oben. Versionen ≤ V9.2 nachträglich rekonstruiert (aus `tool_versions` und den Quellen-ZIPs).
 
+## V10.1.37 · 17.12.2026 · DEV
+Positionen: LG, ULG und Position werden im Modal bearbeitet statt in der aufklappenden Box (A-254).
+
+**Geändert**
+- Ein Klick auf eine LG-, ULG- oder Positionszeile öffnet den Bearbeiten-Inhalt in einem Modal. Die Liste bleibt kompakt.
+  - Im Modal ist alles wie bisher in der Box: Einordnung, Texte, Mengen, Materialblatt, Befestigungsabstand, KI-Kennwerte, Vorlage, Entfernen.
+  - Das Modal sperrt die Seite dahinter (Overlay-Sperre). Auf dem Handy läuft es im Vollbild.
+- **Speichern** übernimmt und schließt. **Schließen**, ✕ und Esc schließen direkt, solange nichts geändert ist.
+  - Bei ungespeicherten Änderungen kommt eine Rückfrage. „Verwerfen“ stellt den Stand beim Öffnen wieder her, auch die LG/ULG-Texte.
+- **Vor/Zurück** (‹ ›, Alt+← / Alt+→) springt zur vorigen bzw. nächsten Position in der Listenreihenfolge, bei LG/ULG zur vorigen bzw. nächsten Gruppe. Änderungen bleiben dabei übernommen.
+- Die Klapp-Pfeile von LG und ULG klappen weiterhin die Gruppe ein und aus; sie öffnen kein Modal.
+- „Zur Position“ aus Prüfen öffnet das Modal der Position.
+- „Position hinzufügen“ öffnet die neue Position gleich im Modal. Verwerfen entfernt sie wieder.
+
 ## V10.1.36 · 17.12.2026 · DEV
 Startvorschlag: vorhandenes Material „Wickelfalzrohr“ wird genutzt statt doppelt angelegt (A-252).
 
