@@ -4,6 +4,28 @@ Meetings planen (TIMING.ritl) und Präsentationen aus Abschnitten zusammenstelle
 Bis V3.8.11 hieß das Tool **PPTX.ritl** (Tool-ID `pptx-ritl`).
 Neueste Version oben. Ältere Versionen siehe Admin › Tools › Versionen (Tabelle `tool_versions`); dieser CHANGELOG beginnt mit V2.9.
 
+## V3.10.4 · 18.12.2026 · DEV
+**Neu**
+- **Folie „Präsentationen“ (optional):** Unter „Zielgruppen-Präsentationen“ legt „Eigene Folie mit allen Start-Links“ eine Folie im Stil des Inhaltsverzeichnisses an. Sie listet alle Auswahlen untereinander mit Name und Beschreibung, und ein Klick startet die Auswahl und kehrt danach zu dieser Folie zurück. Titel und Platz sind wählbar: nach dem Deckblatt, nach dem Inhaltsverzeichnis (Standard) oder am Ende. Die Folie bekommt einen eigenen PowerPoint-Abschnitt.
+- **Beschreibung je Zielgruppen-Präsentation:** neues Feld, wird mit dem Projekt gespeichert.
+
+**Geändert**
+- **Hinweise in DECK › 03 Ausgabe als (i):** Die Erklärungen je Teilbereich (Inhaltsverzeichnis, Design der Quellfolien, Tool-Daten in der PPTX, Zielgruppen-Präsentationen) stehen nicht mehr dauerhaft im Bereich. Sie stehen hinter einem (i) neben der Überschrift und erscheinen beim Darüberfahren mit der Maus, beim Antippen und beim Fokus mit der Tastatur.
+- **Inhalt- und Haus-Symbol standardmäßig unten rechts** (bisher oben rechts). Bestehende Projekte behalten ihre gespeicherte Position.
+
+## V3.10.3 · 17.12.2026 · DEV
+**Neu**
+- **Zielgruppen-Präsentationen aus einer PPTX übernehmen:** Lädst du eine PowerPoint-Datei, die schon benutzerdefinierte Bildschirmpräsentationen enthält, übernimmt DECK sie samt ihren Folien in „Zielgruppen-Präsentationen“. Das gilt auch beim Einlesen bzw. Ziehen in die Bibliothek und beim Öffnen einer vom Tool erzeugten PPTX. Gleichnamige Auswahlen werden um die Folien ergänzt. Deckblatt und Inhaltsverzeichnis zählen dazu, wenn die Auswahl mit der ersten Folie der Datei beginnt.
+
+**Behoben**
+- **Gespeicherte Zielgruppen-Präsentationen beim Wiederöffnen einer erzeugten PPTX:** Ohne mitgenommene Quell-Präsentationen erschienen sie mit 0 Folien. Jetzt zeigen sie auf die Folien der geöffneten PPTX.
+
+## V3.10.2 · 17.12.2026 · DEV
+**Neu**
+- **Zielgruppen-Präsentationen (DECK › 03 Ausgabe):** Mit „+ Präsentation“ legst du benannte Folienauswahlen an (z. B. „Kurzfassung Vorstand“). Über „Folien …“ wählst du per Klick, welche Folien der erzeugten PPTX dazugehören (Deckblatt, Inhaltsverzeichnis, Datenfolien und Inhaltsfolien; Abschnitts-Agenden gehören zum Inhaltsverzeichnis). Die Auswahlen landen in der PPTX als PowerPoint-*Benutzerdefinierte Bildschirmpräsentation* (Bildschirmpräsentation › Benutzerdefinierte Bildschirmpräsentation) und werden im Projekt (`.agenda.ritl`) gespeichert.
+- **Start-Link auf Folien:** Je Auswahl optional eine Schaltfläche „► Name“ auf dem Deckblatt oder im Inhaltsverzeichnis, die in der Bildschirmpräsentation genau diese Auswahl startet – wahlweise mit Rückkehr zur Ausgangsfolie.
+- Hinweis: volle Unterstützung nur in PowerPoint für Windows und Mac; PowerPoint im Web, Keynote und Google Slides zeigen Auswahlen bzw. Start-Links nicht oder nur eingeschränkt.
+
 ## V3.10.1 · 15.12.2026 · DEV
 **Geändert**
 - Dev-Folgeversion nach der Freigabe-Fassung V3.10 (Stabil): Inhalt wie V3.10, nur Versionsnummer – Ausgangspunkt für die weitere Entwicklung.
