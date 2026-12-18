@@ -4,6 +4,10 @@ Meetings planen (TIMING.ritl) und Präsentationen aus Abschnitten zusammenstelle
 Bis V3.8.11 hieß das Tool **PPTX.ritl** (Tool-ID `pptx-ritl`).
 Neueste Version oben. Ältere Versionen siehe Admin › Tools › Versionen (Tabelle `tool_versions`); dieser CHANGELOG beginnt mit V2.9.
 
+## V3.10.5 · 18.12.2026 · DEV
+**Geändert**
+- **Hinweis bei fehlenden Quellen (Zielgruppen-Präsentationen):** Öffnest du eine erzeugte PPTX ohne mitgenommene Quell-Präsentationen, zeigt DECK › 03 Ausgabe bei jeder betroffenen Auswahl „⚠ n Folien in der PPTX · Quellen fehlen – Abschnitte ins Storyboard nehmen oder Quellen nachladen“, statt nur „0 Folien“. Der Hinweis verschwindet, sobald Folien der Auswahl im Storyboard stehen oder die Quellen nachgeladen sind.
+
 ## V3.10.4 · 18.12.2026 · DEV
 **Neu**
 - **Folie „Präsentationen“ (optional):** Unter „Zielgruppen-Präsentationen“ legt „Eigene Folie mit allen Start-Links“ eine Folie im Stil des Inhaltsverzeichnisses an. Sie listet alle Auswahlen untereinander mit Name und Beschreibung, und ein Klick startet die Auswahl und kehrt danach zu dieser Folie zurück. Titel und Platz sind wählbar: nach dem Deckblatt, nach dem Inhaltsverzeichnis (Standard) oder am Ende. Die Folie bekommt einen eigenen PowerPoint-Abschnitt.
