@@ -3,6 +3,14 @@
 Fardriver-Controller einstellen und simulieren – Ströme, Gänge, Kurven und Funktionen mit Wirkung auf Tempo, Beschleunigung und Reichweite · #ritl_foc
 Neueste Version oben. Versionen ≤ V1.2 waren Entwürfe im Chat und wurden nicht veröffentlicht.
 
+## V1.7.13 · 21.12.2026 · DEV
+**Entfernt**
+- Fahrzeugklasse „Mofa – 25 km/h“ (die HMW FoxE ist ein Moped L1e). Gespeicherte Stände und Backups mit Klasse „Mofa“ werden beim Laden auf „Moped (L1e)“ umgestellt; es wird nichts gelöscht. Beispiel im Setup-Dialog jetzt „Straße 45“ statt „Mofa 25“.
+
+**Geändert**
+- BIKE.ritl › Kalibrierung: Hinweis auf das Ziel Gang L / M / H = 45 / 70 / 70 km/h – nach dem Kalibrieren je Gang mit „Gang auf Geschwindigkeit begrenzen“ setzen. Die Startwerte der Gänge bleiben bis dahin unverändert, die Basis bleibt der Controller-Stand (.heb vom 17.11.2026).
+- Die Prüfung „Moped (L1e) – 45 km/h“ bleibt: Gänge über 45 km/h werden weiter als „nicht für öffentliche Straßen“ gemeldet.
+
 ## V1.7.12 · 21.12.2026 · DEV
 **Geändert**
 - **HEB.ritl mit echter Datei abgeglichen (T-291):** Export „20261117 Basis Config.heb“ und App-Screenshots desselben Stands (Firmware YJ72V150AB_17_1_H90). 180 von 188 sichtbaren Feldern stimmen mit der App überein, 6 zeigen den richtigen Rohwert bei anderer Anzeige der App, 2 passen nicht (siehe unten).
