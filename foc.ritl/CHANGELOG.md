@@ -3,22 +3,6 @@
 Fardriver-Controller einstellen und simulieren – Ströme, Gänge, Kurven und Funktionen mit Wirkung auf Tempo, Beschleunigung und Reichweite · #ritl_foc
 Neueste Version oben. Versionen ≤ V1.2 waren Entwürfe im Chat und wurden nicht veröffentlicht.
 
-## V1.7.14 · 21.12.2026 · DEV
-**Neu**
-- **Schritt-Leiste** unter den Reitern: „1 · .heb einlesen · 2 · Kalibrieren · 3 · Ändern · 4 · Prüfen · 5 · Übertragen“ – je Schritt ein Status (✓ erledigt, orange Warnung, rot Fehler, grau offen) mit Kurztext (z. B. „noch nicht kalibriert“, „1 Fehler · 5 Warnungen“, „Liste kopiert“). Ein Klick öffnet den passenden Bereich (Kalibrierung, Prüfung, Änderungsliste direkt angesprungen). Am Handy kompakt mit Kreis und Kurzname.
-- **TUNE „Einfach / Experte“:** Einfach zeigt nur Ströme, Gänge und die Drehmomentkurve; Gas & Feldschwächung, Rekuperation und „nur Doku“-Werte stehen unter „Experte“. Hinweis „N weitere Werte unter Experte – davon M geändert“. Die Wahl wird mitgesichert.
-- Gang-Drehzahlen zeigen daneben die Geschwindigkeit (≈ km/h, mit * solange nicht kalibriert).
-- **Begriffe:** kurze Erklärungen (Akku-/Phasenstrom, rpm, Drehmomentkurve, Feldschwächung, Rekuperation, KI/KP, Basis, nur Doku) in der Anleitung, Knopf „Begriffe“ in TUNE.
-
-**Geändert**
-- Reiter in Ablauf-Reihenfolge: HEB · BIKE · TUNE · SIM · FUNC · CHECK (auch in der Tab-Leiste am Handy). Neue Geräte starten mit HEB.
-- **CHECK nach Schwere:** Gruppen „Fehler“, „Warnungen“, „Hinweise“ und eingeklappt „In Ordnung“; Fehler mit ✕, Warnungen mit !. Kopf, Reiter und Schritt-Leiste nennen dieselben Zahlen („1 Fehler · 5 Warnungen“).
-- Änderungsliste: der Hinweis vor dem Übertragen ist neutral statt orange; nur noch eine Spalte „Basis (im Controller)“ – weicht sie von der eingelesenen .heb ab, steht der .heb-Wert als Hinweis darunter.
-- **FUNC Weg C:** „Gangkonzept 45 / 70 / 70 km/h“ statt „alle Gänge 45 km/h“ – Gang L 45 km/h (Straße), M/H 70 km/h (nur Privatgrund); Knopf übernimmt das Ziel in die Änderungsliste, mit Rückfrage, solange nicht kalibriert.
-- HEB zeigt anfangs nur die Felder mit Zuordnung in FOC (Filter „Alle Felder“ weiter wählbar).
-- „↺ Basis …“ ist als klickbar erkennbar (zum Zurücksetzen).
-- Kleinigkeiten: Ergebnis-Kasten ohne doppelte Nummer, „v max“ rechts in der Reiterleiste nur noch auf breiten Bildschirmen, leere Statuszeilen ausgeblendet, „Akku & Schutz (Controller-Werte)“ benannt, Einleitung in TUNE ohne „rechts“; am Handy „Alle auf/zu“ ausgeblendet und Kennzahl-Leiste kompakter.
-
 ## V1.7.13 · 21.12.2026 · DEV
 **Entfernt**
 - Fahrzeugklasse „Mofa – 25 km/h“ (die HMW FoxE ist ein Moped L1e). Gespeicherte Stände und Backups mit Klasse „Mofa“ werden beim Laden auf „Moped (L1e)“ umgestellt; es wird nichts gelöscht. Beispiel im Setup-Dialog jetzt „Straße 45“ statt „Mofa 25“.
