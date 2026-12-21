@@ -3,6 +3,20 @@
 Fardriver-Controller einstellen und simulieren – Ströme, Gänge, Kurven und Funktionen mit Wirkung auf Tempo, Beschleunigung und Reichweite · #ritl_foc
 Neueste Version oben. Versionen ≤ V1.2 waren Entwürfe im Chat und wurden nicht veröffentlicht.
 
+## V1.7.11 · 21.12.2026 · DEV
+**Neu**
+- **Modul HEB.ritl – Fardriver-Konfiguration (.heb) einlesen, nur lesen:** die in der Fardriver-App unter Comm › Export gesicherte `.heb` per Datei oder Drag & Drop einlesen. Kein Schreiben von `.heb`, kein Bluetooth – Verbinden, Auslesen und Einspielen bleiben in der Fardriver-App. Die Datei bleibt lokal im Browser (Zustand + Backup Stufe datenbank).
+- Prüfung beim Einlesen: Länge laut Quelle 696 Byte (26 Parameterblöcke à 12 Byte + 384 Byte CAN-Konfiguration), klare Meldung bei unbekanntem Format (zu kurz/zu groß, Text/JSON/ZIP/PDF); abweichende Länge wird als Hinweis gezeigt. Eine Prüfsumme der `.heb` ist in der Quelle nicht dokumentiert und wird deshalb nicht geprüft.
+- Ansicht „Konfiguration (.heb)“: alle Werte als Tabelle mit Gruppe, Name, Wert, Einheit, Rohwert, Adresse (Wort-Adresse, Byte, Bit) und Quelle; Suche, Gruppenfilter, Anzeige „bekannt/unbekannt/mit Zuordnung in FOC/nur Unterschiede“. Felder, die die Quelle nicht benennt, stehen als „unbekannt (Name, Adresse, Rohwert)“ – nichts wird geraten; Einheiten nur, wo die Quelle sie nennt.
+- Vergleich zweier `.heb` (Basis vs. geändert) mit markierten Unterschieden.
+- „In TUNE/BIKE übernehmen …“ mit Vorschau vorher/nachher: Zuordnungen mit eindeutiger Einheit (z. B. MaxLineCurr / 4 → Max. Akkustrom, Gang-Prozente, Spannungsgrenzen, Boost-Zeiten) sind vorausgewählt; unsichere Zuordnungen (Kurven-Ratios, Rückspeiseströme, Temperaturen, Gas-Spannung, Pins, Reifen) sind als „prüfen“ markiert und abgewählt. Ziel wählbar: Basis + aktueller Stand oder nur Basis.
+- Export (ritl-export): „Konfiguration (.heb)“ und „Vergleich“ als XLSX/PPTX.
+
+**Geändert**
+- Änderungsliste für die Fardriver-App: zeigt die Basis aus der eingelesenen `.heb` (Spalte „Basis (.heb)“, Hinweis bei Abweichung) und nennt die Basis-Datei; der fest verdrahtete Hinweis auf „20261117 Basis Config.heb“ entfällt. Auch im kopierten Text und im XLSX/PPTX.
+
+**Quelle des Formats:** Community-Reverse-Engineering [jackhumbert/fardriver-controllers](https://github.com/jackhumbert/fardriver-controllers) (MIT-Lizenz, © 2024 Jack Humbert) – `HEB.bt` (010-Editor-Template) und `fardriver.hpp` (Datenstrukturen, Parameter-Adressen), Stand 30.01.2026. Noch nicht gegen echte Dateien und App-Werte geprüft (folgt mit T-291).
+
 ## V1.7.10 · 03.12.2026 · DEV
 **Neu**
 - **Home-Bildschirm-App (Regel S-29, Rollout R-25, Mobil-Umfang voll):** FOC startet vom iPhone-Home-Bildschirm wie eine App – eigenes Symbol, Manifest im Loader-Ordner, Statusleiste `black-translucent`, kein Weißblitz (Hintergrund hell/dunkel), Zurück-Chip beim Modulwechsel, Ziehen-zum-Aktualisieren, Installationshinweis (Safari), Erststart in der App (Lizenz + „Daten aus Backup übernehmen“).
