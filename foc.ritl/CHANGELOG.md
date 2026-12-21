@@ -3,6 +3,10 @@
 Fardriver-Controller einstellen und simulieren – Ströme, Gänge, Kurven und Funktionen mit Wirkung auf Tempo, Beschleunigung und Reichweite · #ritl_foc
 Neueste Version oben. Versionen ≤ V1.2 waren Entwürfe im Chat und wurden nicht veröffentlicht.
 
+## V1.8.2 · 21.12.2026 · DEV
+**Behoben**
+- Dev-Kanal lädt wieder die aktuelle Dev-Fassung (Neu-Upload nach Beta V1.8). Inhalt unverändert wie V1.8.1.
+
 ## V1.8.1 · 21.12.2026 · DEV
 Inhalt wie die zurückgezogene Dev V1.7.14, jetzt auf Basis der Beta V1.8.
 
