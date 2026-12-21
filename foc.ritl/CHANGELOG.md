@@ -3,6 +3,22 @@
 Fardriver-Controller einstellen und simulieren – Ströme, Gänge, Kurven und Funktionen mit Wirkung auf Tempo, Beschleunigung und Reichweite · #ritl_foc
 Neueste Version oben. Versionen ≤ V1.2 waren Entwürfe im Chat und wurden nicht veröffentlicht.
 
+## V1.7.12 · 21.12.2026 · DEV
+**Geändert**
+- **HEB.ritl mit echter Datei abgeglichen (T-291):** Export „20261117 Basis Config.heb“ und App-Screenshots desselben Stands (Firmware YJ72V150AB_17_1_H90). 180 von 188 sichtbaren Feldern stimmen mit der App überein, 6 zeigen den richtigen Rohwert bei anderer Anzeige der App, 2 passen nicht (siehe unten).
+- Zuordnungen nach TUNE/FUNC/BIKE: jetzt mit der App bestätigt und vorausgewählt – Gas-Spannungen (Rohwert / 20 = V), Drehmomentkurve (Ratios in Speed), Rückspeiseströme (A), Akkukapazität (Ah), Temperaturgrenzen (°C), Pins, Seitenständer (BCEnable), Reifen, Motor-Nennleistung (W). Neu zugeordnet: Throttle Acc/Dec Step, ECOAccCoeff, LowVolRestore (LowVolProtect + 2 V). Weiter „prüfen“ (mit Grund): Rekuperationskurve (Werte passen, Drehzahl-Zuordnung bei überall −25 % nicht prüfbar), DeepWeak, RE-Funktion, Schiebehilfe, Boost-Ströme.
+- Pins zeigen zusätzlich die Nummer der App (z. B. „6 – PIN3 (App 2-PIN3)“, „13-Invalid“) – nach der Tabelle `PIN_lut` der Quelle.
+- Einheiten aus der App ergänzt (rpm, W, A, Ah, °C, s, km, ms), Hinweise auf die App-Bezeichnung (z. B. Max_Acc = Throttle Acc Step, Stage1Curr = TurtleSpeedCurrCoeff), CAN Detect in ms.
+
+**Behoben**
+- LowSpeed und BackSpeed waren in der Quelle vertauscht: Adresse 0x28 ist LowSpeed (4500 rpm), 0x29 ist BackSpeed (1000 rpm) – laut App.
+- BackPTime: Die Umrechnung „× 10“ der Quelle stimmt nicht (App: 18 = 240 s) und wird nicht mehr angewendet.
+- Brake 7 und Park 2 heißen in der App „Disabled“ – angezeigt statt der abweichenden Namen der Quelle.
+- Version im Datei-Kopf wie in der App (z. B. „H90“).
+
+**Offen**
+- CurveTime (App 100 ms bei Rohwert 49) und MaxKP (App MaxKC 169, Rohwert 120) passen nicht zur Quelle – als Hinweis am Feld vermerkt.
+
 ## V1.7.11 · 21.12.2026 · DEV
 **Neu**
 - **Modul HEB.ritl – Fardriver-Konfiguration (.heb) einlesen, nur lesen:** die in der Fardriver-App unter Comm › Export gesicherte `.heb` per Datei oder Drag & Drop einlesen. Kein Schreiben von `.heb`, kein Bluetooth – Verbinden, Auslesen und Einspielen bleiben in der Fardriver-App. Die Datei bleibt lokal im Browser (Zustand + Backup Stufe datenbank).
